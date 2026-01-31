@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="General Security Concepts Interview Questions & Answers - Core Fundamentals">
+    <title>General Security Concepts Interview Questions - EthicalHackHub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .questions-hero {
+            padding: 10rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(103, 58, 183, 0.1) 0%, rgba(156, 39, 176, 0.05) 100%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(103, 58, 183, 0.1);
+            border: 1px solid rgba(103, 58, 183, 0.3);
+            border-radius: 2rem;
+            color: #673ab7;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #673ab7, #9c27b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            color: var(--color-text-secondary);
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 4rem 0 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #673ab7;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .qa-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .qa-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #673ab7;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .qa-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(103, 58, 183, 0.15);
+        }
+
+        .question {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .question-number {
+            color: #673ab7;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .answer-label {
+            color: #673ab7;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .answer {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .answer ul {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .answer li {
+            margin: 0.5rem 0;
+        }
+
+        .answer strong {
+            color: var(--color-text-primary);
+        }
+
+        .comparison-grid {
+            background: rgba(103, 58, 183, 0.05);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .comparison-item {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comparison-item:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-label {
+            color: #673ab7;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .comparison-value {
+            color: var(--color-text-secondary);
+        }
+
+        .cia-triad {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 3px solid #4caf50;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .cia-triad ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .cia-triad li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .aaa-box {
+            background: rgba(103, 58, 183, 0.1);
+            border-left: 3px solid #673ab7;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .aaa-box ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .aaa-box li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .access-control {
+            background: rgba(33, 150, 243, 0.1);
+            border-left: 3px solid #2196f3;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .access-control ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .access-control li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .auth-factors {
+            background: rgba(255, 152, 0, 0.1);
+            border-left: 3px solid #ff9800;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .auth-factors ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .auth-factors li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .attack-types {
+            background: rgba(244, 67, 54, 0.1);
+            border-left: 3px solid #f44336;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .ir-phases {
+            background: rgba(156, 39, 176, 0.1);
+            border-left: 3px solid #9c27b0;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .ir-phases ol {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .ir-phases li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .standards-box {
+            background: rgba(0, 188, 212, 0.1);
+            border-left: 3px solid #00bcd4;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .standards-box ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .standards-box li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .scenario-card {
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.1), rgba(255, 87, 34, 0.05));
+            border: 2px solid rgba(255, 152, 0, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .scenario-question {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ff9800;
+            margin-bottom: 1.5rem;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1), rgba(0, 229, 255, 0.05));
+            border: 2px solid rgba(0, 255, 135, 0.3);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .tips-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent-green);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            padding: 0.75rem 0;
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .tips-list li::before {
+            content: '✔';
+            color: var(--color-accent-green);
+            font-weight: 700;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(103, 58, 183, 0.2);
+            border-radius: 0.5rem;
+            color: #673ab7;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .level-badge.intermediate {
+            background: rgba(33, 150, 243, 0.2);
+            color: #2196f3;
+        }
+
+        .level-badge.advanced {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .question {
+                font-size: 1.2rem;
+            }
+
+            .comparison-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../learn.html" class="nav-link">Learn</a>
+                <a href="../roadmaps.html" class="nav-link">Roadmaps</a>
+                <a href="../dashboard.html" class="nav-link active">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='../login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="questions-hero">
+        <div class="container">
+            <div class="hero-badge">🔐 CORE FUNDAMENTALS FOR ALL ROLES</div>
+            <h1 class="hero-title">General Security Concepts Interview Questions</h1>
+            <p class="hero-subtitle">
+                Core fundamentals that are asked in almost every cybersecurity interview (SOC, Pentest, Cloud, GRC, Red
+                Team).
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <!-- Basic Security Fundamentals -->
+            <div class="section-header">
+                <span class="level-badge">BASIC SECURITY FUNDAMENTALS</span>
+                <h2 class="section-title">🔰 Core Security Principles</h2>
+                <p class="section-desc">Essential concepts every cybersecurity professional must know</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 1 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣</span>
+                        <span>What is Information Security?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Information Security is the practice of protecting data from unauthorized access, disclosure,
+                        alteration, and destruction.
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣</span>
+                        <span>CIA Triad?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="cia-triad">
+                            <ul>
+                                <li><strong>Confidentiality</strong> – Prevent unauthorized access</li>
+                                <li><strong>Integrity</strong> – Prevent unauthorized modification</li>
+                                <li><strong>Availability</strong> – Ensure access when needed</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣</span>
+                        <span>What is Authentication vs Authorization?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <div class="comparison-label">Authentication:</div>
+                                <div class="comparison-value">Who you are</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Authorization:</div>
+                                <div class="comparison-value">What you can access</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">4️⃣</span>
+                        <span>What is AAA?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="aaa-box">
+                            <ul>
+                                <li>Authentication</li>
+                                <li>Authorization</li>
+                                <li>Accounting</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">5️⃣</span>
+                        <span>What is Least Privilege?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Users should have only the permissions necessary to perform tasks.
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">6️⃣</span>
+                        <span>What is Defense in Depth?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Multiple layers of security controls to protect assets.
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">7️⃣</span>
+                        <span>What is Risk?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Risk = Threat × Vulnerability × Impact
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">8️⃣</span>
+                        <span>What is Threat, Vulnerability, and Asset?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li><strong>Threat:</strong> Potential cause of harm</li>
+                            <li><strong>Vulnerability:</strong> Weakness</li>
+                            <li><strong>Asset:</strong> Valuable resource</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Access Control & Identity -->
+            <div class="section-header">
+                <span class="level-badge">ACCESS CONTROL & IDENTITY</span>
+                <h2 class="section-title">🟡 Access Control & Identity</h2>
+                <p class="section-desc">Managing who can access what</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 9 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">9️⃣</span>
+                        <span>Types of Access Control?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="access-control">
+                            <ul>
+                                <li>DAC (Discretionary)</li>
+                                <li>MAC (Mandatory)</li>
+                                <li>RBAC (Role-Based)</li>
+                                <li>ABAC (Attribute-Based)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">🔟</span>
+                        <span>What is MFA?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Using multiple factors to verify identity.
+                    </div>
+                </div>
+
+                <!-- Question 11 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣1️⃣</span>
+                        <span>What are Authentication Factors?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="auth-factors">
+                            <ul>
+                                <li>Something you know (password)</li>
+                                <li>Something you have (OTP)</li>
+                                <li>Something you are (biometric)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣2️⃣</span>
+                        <span>What is Single Sign-On (SSO)?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        One login for multiple applications.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Network & System Security -->
+            <div class="section-header">
+                <span class="level-badge intermediate">NETWORK & SYSTEM SECURITY</span>
+                <h2 class="section-title">🟢 Network & System Security</h2>
+                <p class="section-desc">Protecting networks and systems</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 13 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣3️⃣</span>
+                        <span>What is Firewall?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Controls traffic based on predefined rules.
+                    </div>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣4️⃣</span>
+                        <span>IDS vs IPS?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <div class="comparison-label">IDS:</div>
+                                <div class="comparison-value">Detects attacks</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">IPS:</div>
+                                <div class="comparison-value">Blocks attacks</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 15 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣5️⃣</span>
+                        <span>What is VPN?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Encrypted tunnel over public networks.
+                    </div>
+                </div>
+
+                <!-- Question 16 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣6️⃣</span>
+                        <span>What is Hardening?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Reducing attack surface by disabling unnecessary services.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application Security -->
+            <div class="section-header">
+                <h2 class="section-title">🔵 Application Security</h2>
+                <p class="section-desc">Securing software and applications</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 17 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣7️⃣</span>
+                        <span>What is Secure SDLC?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Integrating security at every phase of development.
+                    </div>
+                </div>
+
+                <!-- Question 18 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣8️⃣</span>
+                        <span>What is Input Validation?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Ensuring user input is safe and expected.
+                    </div>
+                </div>
+
+                <!-- Question 19 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣9️⃣</span>
+                        <span>What is Patch Management?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Updating systems to fix vulnerabilities.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cryptography Basics -->
+            <div class="section-header">
+                <h2 class="section-title">🟣 Cryptography Basics</h2>
+                <p class="section-desc">Essential encryption concepts</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 20 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣0️⃣</span>
+                        <span>What is Encryption?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Protecting data by converting it into unreadable format.
+                    </div>
+                </div>
+
+                <!-- Question 21 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣1️⃣</span>
+                        <span>Encryption vs Hashing?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <div class="comparison-label">Encryption:</div>
+                                <div class="comparison-value">Reversible</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Hashing:</div>
+                                <div class="comparison-value">One-way</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 22 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣2️⃣</span>
+                        <span>What is Salting?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Adding randomness to passwords before hashing.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attack Types -->
+            <div class="section-header">
+                <span class="level-badge advanced">ATTACK TYPES</span>
+                <h2 class="section-title">🔴 Attack Types (Very Important)</h2>
+                <p class="section-desc">Common security threats</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 23 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣3️⃣</span>
+                        <span>What is Malware?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Malicious software designed to harm systems.
+                    </div>
+                </div>
+
+                <!-- Question 24 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣4️⃣</span>
+                        <span>What is Phishing?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Tricking users to steal sensitive information.
+                    </div>
+                </div>
+
+                <!-- Question 25 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣5️⃣</span>
+                        <span>What is DoS vs DDoS?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <div class="comparison-label">DoS:</div>
+                                <div class="comparison-value">Single attacker</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">DDoS:</div>
+                                <div class="comparison-value">Multiple attackers</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 26 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣6️⃣</span>
+                        <span>What is Man-in-the-Middle?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Intercepting communication between two parties.
+                    </div>
+                </div>
+
+                <!-- Question 27 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣7️⃣</span>
+                        <span>What is Social Engineering?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Psychological manipulation to trick users.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Incident Response & Logging -->
+            <div class="section-header">
+                <h2 class="section-title">🟠 Incident Response & Logging</h2>
+                <p class="section-desc">Detecting and responding to incidents</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 28 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣8️⃣</span>
+                        <span>What is Incident Response?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Process of handling security incidents.
+                    </div>
+                </div>
+
+                <!-- Question 29 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣9️⃣</span>
+                        <span>Phases of Incident Response?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="ir-phases">
+                            <ol>
+                                <li>Preparation</li>
+                                <li>Identification</li>
+                                <li>Containment</li>
+                                <li>Eradication</li>
+                                <li>Recovery</li>
+                                <li>Lessons Learned</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 30 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣0️⃣</span>
+                        <span>What is Logging?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Recording system and security events.
+                    </div>
+                </div>
+
+                <!-- Question 31 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣1️⃣</span>
+                        <span>What is SIEM?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Security Information and Event Management system.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Governance, Risk & Compliance -->
+            <div class="section-header">
+                <h2 class="section-title">🟤 Governance, Risk & Compliance (GRC)</h2>
+                <p class="section-desc">Regulatory and compliance frameworks</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 32 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣2️⃣</span>
+                        <span>What is Compliance?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Following laws and regulations.
+                    </div>
+                </div>
+
+                <!-- Question 33 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣3️⃣</span>
+                        <span>Examples of Security Standards?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="standards-box">
+                            <ul>
+                                <li>ISO 27001</li>
+                                <li>PCI-DSS</li>
+                                <li>HIPAA</li>
+                                <li>GDPR</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 34 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣4️⃣</span>
+                        <span>What is Risk Assessment?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Identifying and evaluating risks.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenario-Based Questions -->
+            <div class="section-header">
+                <h2 class="section-title">🔥 Scenario-Based Questions</h2>
+                <p class="section-desc">Real-world security scenarios</p>
+            </div>
+
+            <div class="qa-container">
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: User clicks phishing link. What next?</div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Isolate system</li>
+                            <li>Reset credentials</li>
+                            <li>Investigate logs</li>
+                            <li>User awareness</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: Why security awareness is important?</div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Humans are weakest link; awareness reduces risk.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interview Tips -->
+            <div class="tips-section">
+                <h2 class="tips-title">🧠 INTERVIEW TIPS</h2>
+                <ul class="tips-list">
+                    <li>Always relate answers to CIA triad</li>
+                    <li>Give real examples</li>
+                    <li>Don't overcomplicate basics</li>
+                    <li>Speak clearly and confidently</li>
+                </ul>
+            </div>
+
+            <!-- Back Button -->
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="index.html" class="btn btn-primary">← Back to Interview Questions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Your career path starts here</p>
+            </div>
+            <div class="footer-section">
+                <h4>Interview Prep</h4>
+                <a href="index.html">All Categories</a>
+                <a href="general-security.html">General Security</a>
+                <a href="soc-analyst.html">SOC Analyst</a>
+                <a href="cryptography.html">Cryptography</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="../disclaimer.html">Disclaimer</a>
+                <a href="../terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

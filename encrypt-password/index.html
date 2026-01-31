@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Encryption Demo - EthicalHackHub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <style>
+        .demo-page {
+            padding: 8rem 0 4rem;
+            min-height: 100vh;
+        }
+
+        .demo-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .warning-banner {
+            background: rgba(255, 193, 7, 0.1);
+            border: 2px solid #ffc107;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .warning-banner svg {
+            width: 32px;
+            height: 32px;
+            color: #ffc107;
+            flex-shrink: 0;
+        }
+
+        .demo-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .demo-card h2 {
+            color: var(--color-accent-cyan);
+            margin-bottom: 1.5rem;
+            font-size: 1.75rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            color: var(--color-text-primary);
+            font-size: 1rem;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--color-accent-cyan);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .toggle-visibility {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--color-text-muted);
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .toggle-visibility:hover {
+            color: var(--color-accent-cyan);
+        }
+
+        .output-box {
+            background: rgba(0, 229, 255, 0.05);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            color: var(--color-accent-cyan);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        .output-box.empty {
+            color: var(--color-text-muted);
+            font-style: italic;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .info-note {
+            background: rgba(0, 229, 255, 0.05);
+            border-left: 3px solid var(--color-accent-cyan);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .success-message {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            color: var(--color-accent-green);
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .error-message {
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid rgba(255, 68, 68, 0.3);
+            color: #ff4444;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .how-it-works {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .how-it-works h3 {
+            color: var(--color-accent-green);
+            margin-bottom: 1rem;
+        }
+
+        .how-it-works ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .how-it-works li {
+            padding: 0.5rem 0 0.5rem 2rem;
+            position: relative;
+            color: var(--color-text-secondary);
+        }
+
+        .how-it-works li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent-green);
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../learn.html" class="nav-link">Learn</a>
+                <a href="../labs.html" class="nav-link active">Labs</a>
+                <a href="../pricing.html" class="nav-link">Pricing</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='../login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="demo-page">
+        <div class="container demo-container">
+            <!-- Header -->
+            <div class="demo-header">
+                <h1 class="gradient-text">🔐 Password Encryption & Decryption Demo</h1>
+                <p style="color: var(--color-text-secondary); margin-top: 1rem; font-size: 1.125rem;">Educational
+                    demonstration of deterministic AES-256 encryption</p>
+            </div>
+
+            <!-- Warning Banner -->
+            <div class="warning-banner">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z" stroke="currentColor"
+                        stroke-width="2" />
+                    <path d="M12 9v2m0 4h.01" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <div>
+                    <h3 style="color: #ffc107; margin-bottom: 0.5rem; font-size: 1.125rem;">⚠️ Educational Purpose Only
+                    </h3>
+                    <p style="margin: 0; color: var(--color-text-secondary);"><strong>This tool is for educational
+                            purposes only.</strong> Do not use it for real passwords or production systems. This
+                        demonstrates encryption concepts, not secure password storage.</p>
+                </div>
+            </div>
+
+            <!-- Encryption Section -->
+            <div class="demo-card">
+                <h2>🔒 Encrypt Password</h2>
+                <div class="input-group">
+                    <label for="plainPassword">Enter Password to Encrypt:</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="plainPassword" class="input-field" placeholder="e.g., rathore">
+                        <button class="toggle-visibility" onclick="toggleVisibility('plainPassword')"
+                            title="Show/Hide Password">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor"
+                                    stroke-width="2" />
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="encryptPassword()">🔐 Encrypt Password</button>
+                    <button class="btn btn-secondary" onclick="clearEncryption()">Clear</button>
+                </div>
+
+                <div class="input-group" style="margin-top: 2rem;">
+                    <label>Encrypted Output:</label>
+                    <div class="output-box empty" id="encryptedOutput">Encrypted password will appear here...</div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="copyEncrypted()" id="copyEncryptedBtn"
+                        style="display: none;">📋 Copy Encrypted Password</button>
+                </div>
+
+                <div class="info-note">
+                    <strong>ℹ️ Note:</strong> The same input will always generate the same encrypted output
+                    (deterministic encryption).
+                </div>
+
+                <div class="success-message" id="encryptSuccess">✓ Password encrypted successfully!</div>
+                <div class="error-message" id="encryptError">Please enter a password to encrypt.</div>
+            </div>
+
+            <!-- Decryption Section -->
+            <div class="demo-card">
+                <h2>🔓 Decrypt Password</h2>
+                <div class="input-group">
+                    <label for="encryptedPassword">Enter Encrypted Password:</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="encryptedPassword" class="input-field"
+                            placeholder="Paste encrypted password here">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="decryptPassword()">🔓 Decrypt Password</button>
+                    <button class="btn btn-secondary" onclick="clearDecryption()">Clear</button>
+                </div>
+
+                <div class="input-group" style="margin-top: 2rem;">
+                    <label>Decrypted Output:</label>
+                    <div class="output-box empty" id="decryptedOutput">Decrypted password will appear here...</div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="copyDecrypted()" id="copyDecryptedBtn"
+                        style="display: none;">📋 Copy Decrypted Password</button>
+                </div>
+
+                <div class="success-message" id="decryptSuccess">✓ Password decrypted successfully!</div>
+                <div class="error-message" id="decryptError">Invalid encrypted password or decryption failed.</div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="how-it-works">
+                <h3>🧠 How This Works</h3>
+                <ul>
+                    <li><strong>Algorithm:</strong> AES-256 (Advanced Encryption Standard)</li>
+                    <li><strong>Mode:</strong> CBC (Cipher Block Chaining) with fixed IV</li>
+                    <li><strong>Key:</strong> Fixed secret key for deterministic output</li>
+                    <li><strong>Deterministic:</strong> Same input always produces same encrypted output</li>
+                    <li><strong>Reversible:</strong> Encrypted data can be decrypted back to original</li>
+                    <li><strong>Educational:</strong> Demonstrates encryption concepts, NOT for production use</li>
+                </ul>
+                <div class="info-note" style="margin-top: 1.5rem;">
+                    <strong>⚠️ Important:</strong> In production systems, passwords should be hashed (one-way) using
+                    bcrypt, Argon2, or similar algorithms with salt, NOT encrypted (two-way).
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Educational cybersecurity demonstration</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="../index.html">Home</a>
+                <a href="../learn.html">Courses</a>
+                <a href="../labs.html">Labs</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="../disclaimer.html">Disclaimer</a>
+                <a href="../terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fixed secret key and IV for deterministic encryption
+        const SECRET_KEY = 'MySecretKey12345'; // 16 characters for AES
+        const FIXED_IV = 'MyFixedIV1234567'; // 16 characters for IV
+
+        // Encrypt password
+        function encryptPassword() {
+            const plainPassword = document.getElementById('plainPassword').value;
+            const outputBox = document.getElementById('encryptedOutput');
+            const successMsg = document.getElementById('encryptSuccess');
+            const errorMsg = document.getElementById('encryptError');
+            const copyBtn = document.getElementById('copyEncryptedBtn');
+
+            // Hide previous messages
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+
+            if (!plainPassword) {
+                errorMsg.style.display = 'block';
+                setTimeout(() => errorMsg.style.display = 'none', 3000);
+                return;
+            }
+
+            try {
+                // Convert key and IV to WordArray
+                const key = CryptoJS.enc.Utf8.parse(SECRET_KEY);
+                const iv = CryptoJS.enc.Utf8.parse(FIXED_IV);
+
+                // Encrypt using AES with fixed IV
+                const encrypted = CryptoJS.AES.encrypt(plainPassword, key, {
+                    iv: iv,
+                    mode: CryptoJS.mode.CBC,
+                    padding: CryptoJS.pad.Pkcs7
+                });
+
+                // Get base64 encoded ciphertext
+                const encryptedText = encrypted.toString();
+
+                // Display encrypted password
+                outputBox.textContent = encryptedText;
+                outputBox.classList.remove('empty');
+                copyBtn.style.display = 'inline-block';
+
+                // Show success message
+                successMsg.style.display = 'block';
+                setTimeout(() => successMsg.style.display = 'none', 3000);
+            } catch (error) {
+                errorMsg.textContent = 'Encryption failed: ' + error.message;
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // Decrypt password
+        function decryptPassword() {
+            const encryptedPassword = document.getElementById('encryptedPassword').value;
+            const outputBox = document.getElementById('decryptedOutput');
+            const successMsg = document.getElementById('decryptSuccess');
+            const errorMsg = document.getElementById('decryptError');
+            const copyBtn = document.getElementById('copyDecryptedBtn');
+
+            // Hide previous messages
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+
+            if (!encryptedPassword) {
+                errorMsg.textContent = 'Please enter an encrypted password.';
+                errorMsg.style.display = 'block';
+                setTimeout(() => errorMsg.style.display = 'none', 3000);
+                return;
+            }
+
+            try {
+                // Convert key and IV to WordArray
+                const key = CryptoJS.enc.Utf8.parse(SECRET_KEY);
+                const iv = CryptoJS.enc.Utf8.parse(FIXED_IV);
+
+                // Decrypt using AES
+                const decrypted = CryptoJS.AES.decrypt(encryptedPassword, key, {
+                    iv: iv,
+                    mode: CryptoJS.mode.CBC,
+                    padding: CryptoJS.pad.Pkcs7
+                });
+
+                // Convert to UTF8 string
+                const decryptedText = decrypted.toString(CryptoJS.enc.Utf8);
+
+                if (!decryptedText) {
+                    throw new Error('Invalid encrypted password');
+                }
+
+                // Display decrypted password
+                outputBox.textContent = decryptedText;
+                outputBox.classList.remove('empty');
+                copyBtn.style.display = 'inline-block';
+
+                // Show success message
+                successMsg.style.display = 'block';
+                setTimeout(() => successMsg.style.display = 'none', 3000);
+            } catch (error) {
+                errorMsg.textContent = 'Decryption failed. Invalid encrypted password.';
+                errorMsg.style.display = 'block';
+                setTimeout(() => errorMsg.style.display = 'none', 3000);
+                outputBox.textContent = 'Decryption failed...';
+                outputBox.classList.add('empty');
+                copyBtn.style.display = 'none';
+            }
+        }
+
+        // Toggle password visibility
+        function toggleVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        // Copy encrypted password
+        function copyEncrypted() {
+            const text = document.getElementById('encryptedOutput').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById('copyEncryptedBtn');
+                const originalText = btn.textContent;
+                btn.textContent = '✓ Copied!';
+                btn.style.background = 'rgba(0, 255, 135, 0.2)';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                }, 2000);
+            });
+        }
+
+        // Copy decrypted password
+        function copyDecrypted() {
+            const text = document.getElementById('decryptedOutput').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById('copyDecryptedBtn');
+                const originalText = btn.textContent;
+                btn.textContent = '✓ Copied!';
+                btn.style.background = 'rgba(0, 255, 135, 0.2)';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                }, 2000);
+            });
+        }
+
+        // Clear encryption
+        function clearEncryption() {
+            document.getElementById('plainPassword').value = '';
+            document.getElementById('encryptedOutput').textContent = 'Encrypted password will appear here...';
+            document.getElementById('encryptedOutput').classList.add('empty');
+            document.getElementById('copyEncryptedBtn').style.display = 'none';
+            document.getElementById('encryptSuccess').style.display = 'none';
+            document.getElementById('encryptError').style.display = 'none';
+        }
+
+        // Clear decryption
+        function clearDecryption() {
+            document.getElementById('encryptedPassword').value = '';
+            document.getElementById('decryptedOutput').textContent = 'Decrypted password will appear here...';
+            document.getElementById('decryptedOutput').classList.add('empty');
+            document.getElementById('copyDecryptedBtn').style.display = 'none';
+            document.getElementById('decryptSuccess').style.display = 'none';
+            document.getElementById('decryptError').style.display = 'none';
+        }
+
+        // Allow Enter key to encrypt/decrypt
+        document.getElementById('plainPassword').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') encryptPassword();
+        });
+
+        document.getElementById('encryptedPassword').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') decryptPassword();
+        });
+    </script>
+</body>
+
+</html>

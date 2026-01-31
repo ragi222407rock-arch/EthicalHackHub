@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Operating System Interview Questions & Answers - Basic to Advanced">
+    <title>Operating System Interview Questions - EthicalHackHub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .questions-hero {
+            padding: 10rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.1) 0%, rgba(255, 87, 34, 0.05) 100%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(255, 152, 0, 0.1);
+            border: 1px solid rgba(255, 152, 0, 0.3);
+            border-radius: 2rem;
+            color: #ff9800;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ff9800, #ff5722);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--color-text-secondary);
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 4rem 0 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff9800;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .qa-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .qa-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #ff9800;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .qa-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(255, 152, 0, 0.15);
+        }
+
+        .question {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .question-number {
+            color: #ff9800;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .answer-label {
+            color: #ff9800;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .answer {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .answer ul {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .answer li {
+            margin: 0.5rem 0;
+        }
+
+        .answer strong {
+            color: var(--color-text-primary);
+        }
+
+        .comparison-grid {
+            background: rgba(255, 152, 0, 0.05);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .comparison-item {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comparison-item:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-label {
+            color: #ff9800;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .comparison-value {
+            color: var(--color-text-secondary);
+        }
+
+        .list-box {
+            background: rgba(255, 152, 0, 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .list-box ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .list-box li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .scenario-card {
+            background: linear-gradient(135deg, rgba(244, 67, 54, 0.1), rgba(233, 30, 99, 0.05));
+            border: 2px solid rgba(244, 67, 54, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .scenario-question {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ff4444;
+            margin-bottom: 1.5rem;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1), rgba(0, 229, 255, 0.05));
+            border: 2px solid rgba(0, 255, 135, 0.3);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .tips-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent-green);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            padding: 0.75rem 0;
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .tips-list li::before {
+            content: '✔';
+            color: var(--color-accent-green);
+            font-weight: 700;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 152, 0, 0.2);
+            border-radius: 0.5rem;
+            color: #ff9800;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .level-badge.intermediate {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        .level-badge.advanced {
+            background: rgba(255, 87, 34, 0.2);
+            color: #ff5722;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .question {
+                font-size: 1.2rem;
+            }
+
+            .comparison-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../learn.html" class="nav-link">Learn</a>
+                <a href="../roadmaps.html" class="nav-link">Roadmaps</a>
+                <a href="../dashboard.html" class="nav-link active">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='../login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="questions-hero">
+        <div class="container">
+            <div class="hero-badge">💻 SYSTEM FUNDAMENTALS</div>
+            <h1 class="hero-title">Operating System Interview Questions</h1>
+            <p class="hero-subtitle">
+                From basic → advanced. Focused on ethical hacking, SOC, system admin, and cybersecurity roles.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <!-- Basic Level Questions -->
+            <div class="section-header">
+                <span class="level-badge">BASIC LEVEL</span>
+                <h2 class="section-title">🔰 OS Fundamentals</h2>
+                <p class="section-desc">Core concepts every cybersecurity professional should know</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 1 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣</span>
+                        <span>What is an Operating System?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        An Operating System (OS) is system software that manages hardware resources and provides
+                        services to applications.
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣</span>
+                        <span>Main functions of OS?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Process management</li>
+                            <li>Memory management</li>
+                            <li>File system management</li>
+                            <li>Device management</li>
+                            <li>Security & access control</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣</span>
+                        <span>Types of Operating Systems?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Batch OS</li>
+                            <li>Time-sharing OS</li>
+                            <li>Distributed OS</li>
+                            <li>Real-time OS</li>
+                            <li>Multi-user OS</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">4️⃣</span>
+                        <span>What is a Process?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        A process is a program in execution.
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">5️⃣</span>
+                        <span>What is a Thread?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        A thread is the smallest unit of execution within a process.
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">6️⃣</span>
+                        <span>Process vs Thread?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <div class="comparison-label">Process:</div>
+                                <div class="comparison-value">Heavyweight, separate memory</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Thread:</div>
+                                <div class="comparison-value">Lightweight, shared memory</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">7️⃣</span>
+                        <span>What is Kernel?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Kernel is the core of OS that manages system resources.
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">8️⃣</span>
+                        <span>What is User Mode vs Kernel Mode?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <div class="comparison-label">User Mode:</div>
+                                <div class="comparison-value">Limited access</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Kernel Mode:</div>
+                                <div class="comparison-value">Full system access</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">9️⃣</span>
+                        <span>What is Multitasking?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Ability to run multiple processes simultaneously.
+                    </div>
+                </div>
+            </div>
+
+            <!-- File System Basics -->
+            <div class="section-header">
+                <h2 class="section-title">🔰 File System Basics</h2>
+                <p class="section-desc">Understanding file systems and permissions</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 10 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">🔟</span>
+                        <span>What is a File System?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        A file system organizes and stores data on storage devices.
+                    </div>
+                </div>
+
+                <!-- Question 11 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣1️⃣</span>
+                        <span>Types of File Systems?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="list-box">
+                            <ul>
+                                <li><strong>Windows:</strong> NTFS, FAT32</li>
+                                <li><strong>Linux:</strong> ext4, XFS</li>
+                                <li><strong>macOS:</strong> APFS</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣2️⃣</span>
+                        <span>What are file permissions?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Rules that define who can read, write, or execute a file.
+                    </div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣3️⃣</span>
+                        <span>What is Root user?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Root is the superuser with full system privileges.
+                    </div>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣4️⃣</span>
+                        <span>What is a Zombie process?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        A process that has finished execution but still has an entry in process table.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intermediate Level -->
+            <div class="section-header">
+                <span class="level-badge intermediate">INTERMEDIATE LEVEL</span>
+                <h2 class="section-title">🟡 Process & Memory Management</h2>
+                <p class="section-desc">Advanced OS concepts and mechanisms</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 15 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣5️⃣</span>
+                        <span>What is Scheduling?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Scheduling decides which process gets CPU time.
+                    </div>
+                </div>
+
+                <!-- Question 16 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣6️⃣</span>
+                        <span>Types of Scheduling Algorithms?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>FCFS</li>
+                            <li>SJF</li>
+                            <li>Priority Scheduling</li>
+                            <li>Round Robin</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Question 17 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣7️⃣</span>
+                        <span>What is Deadlock?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Deadlock occurs when processes wait indefinitely for resources.
+                    </div>
+                </div>
+
+                <!-- Question 18 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣8️⃣</span>
+                        <span>Deadlock conditions?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Mutual exclusion</li>
+                            <li>Hold and wait</li>
+                            <li>No preemption</li>
+                            <li>Circular wait</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Question 19 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣9️⃣</span>
+                        <span>What is Paging?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Paging divides memory into fixed-size pages.
+                    </div>
+                </div>
+
+                <!-- Question 20 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣0️⃣</span>
+                        <span>What is Virtual Memory?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Virtual memory allows systems to use disk as RAM extension.
+                    </div>
+                </div>
+
+                <!-- Question 21 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣1️⃣</span>
+                        <span>What is Context Switching?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Switching CPU from one process to another.
+                    </div>
+                </div>
+
+                <!-- Question 22 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣2️⃣</span>
+                        <span>What is Semaphore?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        A synchronization mechanism used to control access to shared resources.
+                    </div>
+                </div>
+
+                <!-- Question 23 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣3️⃣</span>
+                        <span>What is Race Condition?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        When multiple processes access shared data simultaneously causing issues.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Level -->
+            <div class="section-header">
+                <span class="level-badge advanced">ADVANCED LEVEL</span>
+                <h2 class="section-title">🔵 Security & System Administration</h2>
+                <p class="section-desc">Security-focused OS concepts</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 24 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣4️⃣</span>
+                        <span>What is Privilege Escalation?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Gaining higher privileges than authorized.
+                    </div>
+                </div>
+
+                <!-- Question 25 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣5️⃣</span>
+                        <span>What is SUID bit in Linux?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Allows users to execute a file with owner's privileges.
+                    </div>
+                </div>
+
+                <!-- Question 26 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣6️⃣</span>
+                        <span>What is Swap Memory?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Disk space used when RAM is full.
+                    </div>
+                </div>
+
+                <!-- Question 27 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣7️⃣</span>
+                        <span>Difference between Hard Link & Soft Link?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <div class="comparison-label">Hard Link:</div>
+                                <div class="comparison-value">Same inode</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Soft Link:</div>
+                                <div class="comparison-value">Shortcut to file</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 28 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣8️⃣</span>
+                        <span>What is Booting?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Process of starting OS from powered-off state.
+                    </div>
+                </div>
+
+                <!-- Question 29 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣9️⃣</span>
+                        <span>What is System Call?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        System call allows programs to request services from kernel.
+                    </div>
+                </div>
+
+                <!-- Question 30 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣0️⃣</span>
+                        <span>What is SELinux?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Security module that enforces mandatory access control.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenario-Based Questions -->
+            <div class="section-header">
+                <h2 class="section-title">🔥 Scenario-Based Questions</h2>
+                <p class="section-desc">Real-world system troubleshooting</p>
+            </div>
+
+            <div class="qa-container">
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: System is slow. What will you check?</div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>CPU usage</li>
+                            <li>Memory usage</li>
+                            <li>Disk I/O</li>
+                            <li>Running processes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: A process consumes high CPU. How to find?</div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Use top / htop</li>
+                            <li>Identify PID</li>
+                            <li>Analyze logs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Tips -->
+            <div class="tips-section">
+                <h2 class="tips-title">🧠 QUICK INTERVIEW TIPS</h2>
+                <ul class="tips-list">
+                    <li>Explain with real examples</li>
+                    <li>Mention security impact</li>
+                    <li>Think like admin + hacker</li>
+                    <li>Stay structured</li>
+                </ul>
+            </div>
+
+            <!-- Back Button -->
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="index.html" class="btn btn-primary">← Back to Interview Questions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Your career path starts here</p>
+            </div>
+            <div class="footer-section">
+                <h4>Interview Prep</h4>
+                <a href="index.html">All Categories</a>
+                <a href="operating-systems.html">Operating Systems</a>
+                <a href="networking.html">Networking</a>
+                <a href="ethical-hacking.html">Ethical Hacking</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="../disclaimer.html">Disclaimer</a>
+                <a href="../terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

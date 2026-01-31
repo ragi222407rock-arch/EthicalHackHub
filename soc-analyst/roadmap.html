@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete SOC Analyst Roadmap - From L1 to L3 Blue Team Career Path">
+    <title>SOC Analyst Roadmap - EthicalHackHub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .roadmap-hero {
+            padding: 10rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.1) 0%, rgba(0, 153, 255, 0.05) 100%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(0, 102, 204, 0.1);
+            border: 1px solid rgba(0, 102, 204, 0.3);
+            border-radius: 2rem;
+            color: #0066cc;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #0066cc, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--color-text-secondary);
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #0066cc, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--color-text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .important-note {
+            background: rgba(0, 102, 204, 0.1);
+            border-left: 4px solid #0066cc;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0.5rem;
+        }
+
+        .important-note strong {
+            color: #0066cc;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .phase-section {
+            margin: 4rem 0;
+        }
+
+        .phase-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #0066cc;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .phase-card:hover {
+            transform: translateX(10px);
+            border-left-width: 6px;
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.2);
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .phase-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0066cc, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .phase-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        .phase-time {
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            background: rgba(0, 102, 204, 0.2);
+            border-radius: 1rem;
+            color: #0066cc;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .phase-description {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .subsection {
+            margin: 1.5rem 0;
+        }
+
+        .subsection-title {
+            color: #0066cc;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .topic-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .topic-list li {
+            padding: 0.5rem 0;
+            color: var(--color-text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .topic-list li::before {
+            content: '▸';
+            color: #0066cc;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .tools-section {
+            background: rgba(0, 102, 204, 0.05);
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tools-label {
+            color: #0066cc;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tools-label::before {
+            content: '🛠️';
+        }
+
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .tool-tag {
+            padding: 0.4rem 1rem;
+            background: rgba(0, 102, 204, 0.2);
+            border: 1px solid rgba(0, 102, 204, 0.3);
+            border-radius: 1rem;
+            color: var(--color-text-primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .levels-box {
+            background: rgba(0, 102, 204, 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .levels-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .levels-box li {
+            padding: 0.5rem 0;
+            color: var(--color-text-secondary);
+        }
+
+        .levels-box strong {
+            color: #0066cc;
+        }
+
+        .goal-box {
+            background: rgba(0, 102, 204, 0.1);
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid #0066cc;
+            margin-top: 1rem;
+        }
+
+        .goal-box strong {
+            color: #0066cc;
+        }
+
+        .certification-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .cert-card {
+            background: rgba(0, 102, 204, 0.1);
+            border: 1px solid rgba(0, 102, 204, 0.3);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 102, 204, 0.2);
+        }
+
+        .cert-name {
+            font-weight: 700;
+            color: #0066cc;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-check {
+            color: #00e676;
+            font-size: 1.2rem;
+        }
+
+        .practice-platforms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .platform-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 102, 204, 0.3);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .platform-card:hover {
+            border-color: #0066cc;
+            box-shadow: 0 10px 20px rgba(0, 102, 204, 0.2);
+        }
+
+        .platform-name {
+            font-weight: 700;
+            color: #0066cc;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .timeline-section {
+            background: rgba(0, 102, 204, 0.05);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 3rem 0;
+        }
+
+        .timeline-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .timeline-table th,
+        .timeline-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 102, 204, 0.2);
+        }
+
+        .timeline-table th {
+            color: #0066cc;
+            font-weight: 700;
+        }
+
+        .timeline-table td {
+            color: var(--color-text-secondary);
+        }
+
+        .daily-routine {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.1), rgba(0, 153, 255, 0.05));
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 3rem 0;
+        }
+
+        .routine-items {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .routine-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid #0066cc;
+        }
+
+        .routine-time {
+            color: #0066cc;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+
+        .ai-prompt-section {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.15), rgba(0, 153, 255, 0.1));
+            padding: 2.5rem;
+            border-radius: 1rem;
+            margin: 3rem 0;
+            border: 2px solid rgba(0, 102, 204, 0.3);
+        }
+
+        .prompt-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--color-text-secondary);
+            white-space: pre-line;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: #0080ff;
+        }
+
+        .responsibilities-box {
+            background: rgba(0, 102, 204, 0.05);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .ir-lifecycle {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .ir-step {
+            background: rgba(0, 102, 204, 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid #0066cc;
+            text-align: center;
+        }
+
+        .ir-step-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0066cc;
+            margin-bottom: 0.5rem;
+        }
+
+        .ir-step-name {
+            color: var(--color-text-primary);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .phase-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .phase-time {
+                margin-left: 0;
+            }
+
+            .prompt-box {
+                font-size: 0.85rem;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../learn.html" class="nav-link">Learn</a>
+                <a href="../roadmaps.html" class="nav-link active">Roadmaps</a>
+                <a href="../dashboard.html" class="nav-link">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='../login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="roadmap-hero">
+        <div class="container">
+            <div class="hero-badge">🛡️ BLUE TEAM / DEFENSIVE SECURITY</div>
+            <h1 class="hero-title">🔵 COMPLETE SOC ANALYST ROADMAP</h1>
+            <p class="hero-subtitle">
+                A solid, in-demand cybersecurity role with a perfect entry → growth path toward Blue Team, DFIR, or even
+                Red Team later. Complete roadmap from L1 → L2 → L3.
+            </p>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">Progressive Phases</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">0-6</span>
+                    <span class="stat-label">Months to SOC L1</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2+</span>
+                    <span class="stat-label">Years to SOC L3/DFIR</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <!-- PHASE 0 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🔰</span>
+                        <h2 class="phase-title">PHASE 0: Understand SOC Role</h2>
+                        <span class="phase-time">3-5 days</span>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">What a SOC Analyst does:</h3>
+                        <ul class="topic-list">
+                            <li>Monitor security alerts 24×7</li>
+                            <li>Investigate suspicious activity</li>
+                            <li>Respond to incidents</li>
+                            <li>Protect organization from real attacks</li>
+                        </ul>
+                    </div>
+
+                    <div class="levels-box">
+                        <h3 class="subsection-title">SOC Levels:</h3>
+                        <ul>
+                            <li><strong>L1</strong> – Monitoring & triage</li>
+                            <li><strong>L2</strong> – Investigation & response</li>
+                            <li><strong>L3</strong> – Threat hunting & IR leadership</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 1 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟢</span>
+                        <h2 class="phase-title">PHASE 1: Core Foundations</h2>
+                        <span class="phase-time">1-2 months</span>
+                    </div>
+
+                    <p class="important-note">
+                        <strong>NON-NEGOTIABLE</strong>
+                    </p>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">1️⃣ Networking (VERY IMPORTANT)</h3>
+                        <ul class="topic-list">
+                            <li>OSI & TCP/IP</li>
+                            <li>TCP vs UDP</li>
+                            <li>DNS, DHCP, ARP</li>
+                            <li>HTTP / HTTPS</li>
+                            <li>Ports & protocols</li>
+                            <li>Firewalls, Proxy, VPN</li>
+                        </ul>
+                        <div class="tools-section">
+                            <div class="tools-label">Tools</div>
+                            <div class="tools-list">
+                                <span class="tool-tag">Wireshark</span>
+                                <span class="tool-tag">tcpdump</span>
+                                <span class="tool-tag">nmap</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">2️⃣ Operating Systems</h3>
+                        <ul class="topic-list">
+                            <li><strong>Windows:</strong> Windows architecture, Event Viewer, Registry, Services, Active
+                                Directory basics</li>
+                            <li><strong>Linux:</strong> Logs (/var/log), Users & permissions, Process monitoring</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">3️⃣ Cybersecurity Basics</h3>
+                        <ul class="topic-list">
+                            <li>CIA Triad</li>
+                            <li>Threat vs Vulnerability vs Risk</li>
+                            <li>Malware types</li>
+                            <li>Attack lifecycle</li>
+                            <li>MITRE ATT&CK framework ⭐</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 2 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟡</span>
+                        <h2 class="phase-title">PHASE 2: SOC Analyst L1 (Entry Level)</h2>
+                        <span class="phase-time">1-2 months</span>
+                    </div>
+
+                    <div class="responsibilities-box">
+                        <h3 class="subsection-title">Responsibilities:</h3>
+                        <ul class="topic-list">
+                            <li>Monitor SIEM alerts</li>
+                            <li>Identify false positives</li>
+                            <li>Escalate real incidents</li>
+                            <li>Follow playbooks</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Skills to Learn:</h3>
+                        <ul class="topic-list">
+                            <li>Log analysis</li>
+                            <li>Alert triage</li>
+                            <li>Basic incident response</li>
+                            <li>Ticketing systems</li>
+                        </ul>
+                    </div>
+
+                    <div class="tools-section">
+                        <div class="tools-label">SIEM Tools</div>
+                        <div class="tools-list">
+                            <span class="tool-tag">Splunk</span>
+                            <span class="tool-tag">QRadar</span>
+                            <span class="tool-tag">Sentinel</span>
+                            <span class="tool-tag">Elastic SIEM</span>
+                        </div>
+                    </div>
+
+                    <div class="goal-box">
+                        <strong>📌 Learn:</strong> Windows logs (4624, 4625, 4688), Firewall logs, IDS/IPS alerts
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 3 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟠</span>
+                        <h2 class="phase-title">PHASE 3: SOC Analyst L2 (Core Investigator)</h2>
+                        <span class="phase-time">2-3 months</span>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Learn:</h3>
+                        <ul class="topic-list">
+                            <li>Incident investigation</li>
+                            <li>Malware analysis (basic)</li>
+                            <li>Network traffic analysis</li>
+                            <li>Email security incidents</li>
+                            <li>Endpoint security alerts</li>
+                        </ul>
+                    </div>
+
+                    <div class="tools-section">
+                        <div class="tools-label">Tools</div>
+                        <div class="tools-list">
+                            <span class="tool-tag">EDR (Defender, CrowdStrike)</span>
+                            <span class="tool-tag">VirusTotal</span>
+                            <span class="tool-tag">Any.Run</span>
+                            <span class="tool-tag">Hybrid Analysis</span>
+                            <span class="tool-tag">Sysmon</span>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">📌 Scenarios:</h3>
+                        <ul class="topic-list">
+                            <li>Brute-force attacks</li>
+                            <li>Phishing emails</li>
+                            <li>Suspicious PowerShell</li>
+                            <li>Lateral movement</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 4 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🔵</span>
+                        <h2 class="phase-title">PHASE 4: Incident Response & DFIR Basics</h2>
+                        <span class="phase-time">1-2 months</span>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Incident Response Lifecycle:</h3>
+                        <div class="ir-lifecycle">
+                            <div class="ir-step">
+                                <div class="ir-step-number">1</div>
+                                <div class="ir-step-name">Preparation</div>
+                            </div>
+                            <div class="ir-step">
+                                <div class="ir-step-number">2</div>
+                                <div class="ir-step-name">Identification</div>
+                            </div>
+                            <div class="ir-step">
+                                <div class="ir-step-number">3</div>
+                                <div class="ir-step-name">Containment</div>
+                            </div>
+                            <div class="ir-step">
+                                <div class="ir-step-number">4</div>
+                                <div class="ir-step-name">Eradication</div>
+                            </div>
+                            <div class="ir-step">
+                                <div class="ir-step-number">5</div>
+                                <div class="ir-step-name">Recovery</div>
+                            </div>
+                            <div class="ir-step">
+                                <div class="ir-step-number">6</div>
+                                <div class="ir-step-name">Lessons Learned</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tools-section">
+                        <div class="tools-label">DFIR Tools</div>
+                        <div class="tools-list">
+                            <span class="tool-tag">Volatility</span>
+                            <span class="tool-tag">Autopsy</span>
+                            <span class="tool-tag">FTK Imager</span>
+                            <span class="tool-tag">KAPE</span>
+                        </div>
+                    </div>
+
+                    <div class="goal-box">
+                        <strong>📌 Focus on:</strong> Disk analysis, Memory analysis, Evidence handling
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 5 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟣</span>
+                        <h2 class="phase-title">PHASE 5: Threat Intelligence & Hunting (L3)</h2>
+                        <span class="phase-time">Ongoing</span>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Learn:</h3>
+                        <ul class="topic-list">
+                            <li>Threat actor profiling</li>
+                            <li>TTP analysis</li>
+                            <li>IOC creation</li>
+                            <li>YARA rules</li>
+                            <li>Sigma rules</li>
+                        </ul>
+                    </div>
+
+                    <div class="tools-section">
+                        <div class="tools-label">Tools</div>
+                        <div class="tools-list">
+                            <span class="tool-tag">MISP</span>
+                            <span class="tool-tag">OpenCTI</span>
+                            <span class="tool-tag">AlienVault OTX</span>
+                        </div>
+                    </div>
+
+                    <div class="goal-box">
+                        <strong>📌 SOC L3 = proactive security</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 6 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🔴</span>
+                        <h2 class="phase-title">PHASE 6: Automation & Scripting (Career Booster)</h2>
+                        <span class="phase-time">Ongoing</span>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Learn:</h3>
+                        <ul class="topic-list">
+                            <li>Python (log parsing)</li>
+                            <li>PowerShell</li>
+                            <li>Bash</li>
+                            <li>SOAR basics</li>
+                        </ul>
+                    </div>
+
+                    <div class="tools-section">
+                        <div class="tools-label">Tools</div>
+                        <div class="tools-list">
+                            <span class="tool-tag">Splunk SOAR</span>
+                            <span class="tool-tag">Cortex XSOAR</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice Platforms -->
+            <div class="phase-section">
+                <h2 style="color: #0066cc; margin-bottom: 2rem; text-align: center;">🧪 PRACTICE PLATFORMS (MANDATORY)
+                </h2>
+                <div class="practice-platforms">
+                    <div class="platform-card">
+                        <h3 class="platform-name">TryHackMe</h3>
+                        <p style="color: var(--color-text-secondary);">SOC Level 1 & 2 paths</p>
+                    </div>
+                    <div class="platform-card">
+                        <h3 class="platform-name">Blue Team Labs Online</h3>
+                        <p style="color: var(--color-text-secondary);">Real-world SOC challenges</p>
+                    </div>
+                    <div class="platform-card">
+                        <h3 class="platform-name">CyberDefenders</h3>
+                        <p style="color: var(--color-text-secondary);">DFIR & incident response</p>
+                    </div>
+                    <div class="platform-card">
+                        <h3 class="platform-name">LetsDefend</h3>
+                        <p style="color: var(--color-text-secondary);">SOC simulation platform</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="phase-section">
+                <h2 style="color: #0066cc; margin-bottom: 2rem; text-align: center;">🎓 CERTIFICATIONS (SOC-FRIENDLY
+                    ORDER)</h2>
+                <div class="certification-grid">
+                    <div class="cert-card">
+                        <div class="cert-name">Google Cybersecurity</div>
+                        <p style="color: var(--color-text-secondary); margin: 0.5rem 0 0; font-size: 0.9rem;">
+                            Certificate</p>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-name">Security+</div>
+                        <p style="color: var(--color-text-secondary); margin: 0.5rem 0 0; font-size: 0.9rem;">Foundation
+                        </p>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-name">CEH</div>
+                        <div class="cert-check">✅</div>
+                        <p style="color: var(--color-text-secondary); margin: 0.5rem 0 0; font-size: 0.9rem;">You have
+                            it!</p>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-name">BTL1</div>
+                        <p style="color: var(--color-text-secondary); margin: 0.5rem 0 0; font-size: 0.9rem;">Blue Team
+                            Level 1</p>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-name">Splunk Core</div>
+                        <p style="color: var(--color-text-secondary); margin: 0.5rem 0 0; font-size: 0.9rem;">Certified
+                            User</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline-section">
+                <h2 style="color: #0066cc; margin-bottom: 1rem; text-align: center;">⏱️ CAREER TIMELINE</h2>
+                <table class="timeline-table">
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Time Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SOC L1</td>
+                            <td>0–6 months</td>
+                        </tr>
+                        <tr>
+                            <td>SOC L2</td>
+                            <td>6–18 months</td>
+                        </tr>
+                        <tr>
+                            <td>SOC L3 / DFIR</td>
+                            <td>2+ years</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Daily Routine -->
+            <div class="daily-routine">
+                <h2 style="color: #0066cc; margin-bottom: 1rem; text-align: center;">🧠 DAILY SOC PRACTICE ROUTINE</h2>
+                <div class="routine-items">
+                    <div class="routine-item">
+                        <span class="routine-time">1 hour</span>
+                        <span style="color: var(--color-text-secondary);">Theory</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="routine-time">2 hours</span>
+                        <span style="color: var(--color-text-secondary);">SIEM practice</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="routine-time">1 hour</span>
+                        <span style="color: var(--color-text-secondary);">Incident scenarios</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="routine-time">30 minutes</span>
+                        <span style="color: var(--color-text-secondary);">Log analysis</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Prompt Section -->
+            <div class="ai-prompt-section">
+                <h2 style="color: #0066cc; margin-bottom: 1rem; text-align: center;">🤖 BONUS: AI PROMPT FOR SOC
+                    LEARNING</h2>
+                <p style="text-align: center; color: var(--color-text-secondary); margin-bottom: 1rem;">
+                    Copy–paste this anytime to get expert SOC guidance 👇
+                </p>
+                <div class="prompt-box">
+                    <button class="copy-btn" onclick="copyPrompt()">Copy Prompt</button>Act as a senior SOC analyst.
+
+                    Teach me [TOPIC NAME] for SOC analysts.
+
+                    Include:
+                    1. Simple explanation
+                    2. Real SOC alert example
+                    3. Log analysis walkthrough
+                    4. SIEM query examples
+                    5. False positive vs true positive
+                    6. Incident response steps
+                    7. MITRE ATT&CK mapping
+                    8. Escalation criteria
+                    9. Interview questions
+                    10. Hands-on practice lab
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="../roadmaps.html" class="btn btn-primary">← Back to All Roadmaps</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Your career path starts here</p>
+            </div>
+            <div class="footer-section">
+                <h4>Career Paths</h4>
+                <a href="../ethical-hacking/roadmap.html">Ethical Hacking</a>
+                <a href="../bug-bounty/roadmap.html">Bug Bounty Hunter</a>
+                <a href="../pentester/roadmap.html">Pentester</a>
+                <a href="../red-team/roadmap.html">Red Team</a>
+                <a href="../cobalt-strike/roadmap.html">Cobalt Strike</a>
+                <a href="../soc-analyst/roadmap.html">SOC Analyst</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="../disclaimer.html">Disclaimer</a>
+                <a href="../terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        function copyPrompt() {
+            const promptText = `Act as a senior SOC analyst.
+
+Teach me [TOPIC NAME] for SOC analysts.
+
+Include:
+1. Simple explanation
+2. Real SOC alert example
+3. Log analysis walkthrough
+4. SIEM query examples
+5. False positive vs true positive
+6. Incident response steps
+7. MITRE ATT&CK mapping
+8. Escalation criteria
+9. Interview questions
+10. Hands-on practice lab`;
+
+            navigator.clipboard.writeText(promptText).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied ✓';
+                btn.style.background = '#00e676';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '#0066cc';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+
+</html>

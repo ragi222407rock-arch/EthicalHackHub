@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --color-bg-primary: #0a0a0a;
+            --color-bg-secondary: #1a1a1a;
+            --color-text-primary: #ffffff;
+            --color-text-secondary: #b3b3b3;
+            --color-text-muted: #808080;
+            --color-accent-cyan: #00e5ff;
+            --color-accent-green: #00ff87;
+            --color-danger: #f44336;
+        }
+
+        body {
+            background: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .profile-page {
+            padding: 8rem 0 4rem;
+            min-height: 100vh;
+        }
+
+        .profile-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--color-bg-primary);
+            font-weight: 700;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar-upload {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: var(--color-accent-cyan);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 3px solid var(--color-bg-primary);
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-primary);
+        }
+
+        .profile-username {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-email {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+        }
+
+        .verified-badge {
+            background: var(--color-accent-green);
+            color: var(--color-bg-primary);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .profile-tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 1rem 1.5rem;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            color: var(--color-accent-cyan);
+            border-bottom-color: var(--color-accent-cyan);
+        }
+
+        .tab:hover {
+            color: var(--color-text-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--color-text-primary);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.5rem;
+            color: var(--color-text-primary);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--color-accent-cyan);
+        }
+
+        .form-group input:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 0.25rem;
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+        }
+
+        .password-strength {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0;
+            transition: all 0.3s ease;
+        }
+
+        .password-strength-bar.weak {
+            width: 33%;
+            background: #f44336;
+        }
+
+        .password-strength-bar.medium {
+            width: 66%;
+            background: #ff9800;
+        }
+
+        .password-strength-bar.strong {
+            width: 100%;
+            background: var(--color-accent-green);
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .toggle-row:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-label h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            color: var(--color-text-primary);
+        }
+
+        .toggle-label p {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            margin: 0;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: 0.4s;
+            border-radius: 26px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--color-accent-cyan);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(24px);
+        }
+
+        .device-list {
+            margin-top: 1rem;
+        }
+
+        .device-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .device-info h4 {
+            margin-bottom: 0.25rem;
+            font-size: 1rem;
+            color: var(--color-text-primary);
+        }
+
+        .device-info p {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            margin: 0;
+        }
+
+        .current-badge {
+            background: var(--color-accent-green);
+            color: var(--color-bg-primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .activity-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .activity-table th,
+        .activity-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .activity-table th {
+            background: rgba(255, 255, 255, 0.03);
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .activity-table td {
+            color: var(--color-text-secondary);
+        }
+
+        .status-success {
+            color: var(--color-accent-green);
+        }
+
+        .status-failed {
+            color: #f44336;
+        }
+
+        .btn-primary,
+        .btn-secondary,
+        .btn-danger {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--color-accent-cyan);
+            color: var(--color-bg-primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-accent-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--color-text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #d32f2f;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-warning {
+            background: rgba(255, 193, 7, 0.2);
+            border: 1px solid #ffc107;
+            color: #ffc107;
+        }
+
+        .alert-danger {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid #f44336;
+            color: #ff6666;
+        }
+
+        .recovery-codes {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+        }
+
+        .recovery-codes code {
+            display: block;
+            padding: 0.25rem 0;
+            color: var(--color-accent-green);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--color-accent-green);
+            color: var(--color-bg-primary);
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            display: flex;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="learn.html" class="nav-link">Learn</a>
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <!-- Profile Page -->
+    <section class="profile-page">
+        <div class="container">
+            <div class="profile-container">
+                <!-- Profile Header -->
+                <div class="profile-header">
+                    <div class="profile-avatar" onclick="document.getElementById('avatarUpload').click()">
+                        RS
+                        <div class="avatar-upload">📷</div>
+                        <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+                    </div>
+                    <div class="profile-info">
+                        <h1 class="profile-name">Rahul Singh</h1>
+                        <p class="profile-username">@rahul_singh</p>
+                        <p class="profile-email">
+                            <span>rahul@example.com</span>
+                            <span class="verified-badge">✓ Verified</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="profile-tabs">
+                    <div class="tab active" data-tab="personal">👤 Personal Info</div>
+                    <div class="tab" data-tab="security">🔐 Security</div>
+                    <div class="tab" data-tab="sessions">📱 Sessions</div>
+                    <div class="tab" data-tab="notifications">🔔 Notifications</div>
+                    <div class="tab" data-tab="preferences">🎨 Preferences</div>
+                    <div class="tab" data-tab="activity">📊 Activity Log</div>
+                    <div class="tab" data-tab="account">⚙️ Account</div>
+                </div>
+
+                <!-- Personal Info Tab -->
+                <div id="personal" class="tab-content active">
+                    <div class="profile-card">
+                        <h3><span>👤</span> Basic Information</h3>
+                        <form id="personalInfoForm">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" value="Rahul Singh" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" value="rahul_singh" disabled>
+                                <small>Username cannot be changed</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" value="rahul@example.com" required>
+                                <small>Email verification required for changes</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number (Optional)</label>
+                                <input type="tel" placeholder="+91 98765 43210">
+                            </div>
+                            <button type="submit" class="btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Security Tab -->
+                <div id="security" class="tab-content">
+                    <div class="profile-card">
+                        <h3><span>🔑</span> Change Password</h3>
+                        <form id="passwordForm">
+                            <div class="form-group">
+                                <label>Current Password</label>
+                                <input type="password" id="currentPassword" required>
+                            </div>
+                            <div class="form-group">
+                                <label>New Password</label>
+                                <input type="password" id="newPassword" required oninput="checkPasswordStrength()">
+                                <div class="password-strength">
+                                    <div class="password-strength-bar" id="strengthBar"></div>
+                                </div>
+                                <small id="strengthText">Password strength: None</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm New Password</label>
+                                <input type="password" id="confirmPassword" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Update Password</button>
+                        </form>
+                    </div>
+
+                    <div class="profile-card">
+                        <h3><span>🔒</span> Two-Factor Authentication</h3>
+                        <div class="toggle-row">
+                            <div class="toggle-label">
+                                <h4>Enable 2FA</h4>
+                                <p>Add an extra layer of security to your account</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="2faToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div id="recoveryCodes" style="display: none; margin-top: 1rem;">
+                            <p style="color: var(--color-text-secondary); margin-bottom: 0.5rem;">Save these recovery
+                                codes:</p>
+                            <div class="recovery-codes">
+                                <code>ABCD-1234-EFGH-5678</code>
+                                <code>IJKL-9012-MNOP-3456</code>
+                                <code>QRST-7890-UVWX-1234</code>
+                            </div>
+                            <button class="btn-secondary">Download Codes</button>
+                        </div>
+                    </div>
+
+                    <div class="profile-card">
+                        <h3><span>🔔</span> Security Alerts</h3>
+                        <div class="toggle-row">
+                            <div class="toggle-label">
+                                <h4>Login Alerts</h4>
+                                <p>Get notified of new login attempts</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-label">
+                                <h4>Password Change Alerts</h4>
+                                <p>Notify when password is changed</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sessions Tab -->
+                <div id="sessions" class="tab-content">
+                    <div class="profile-card">
+                        <h3><span>📱</span> Active Sessions</h3>
+                        <div class="device-list">
+                            <div class="device-item">
+                                <div class="device-info">
+                                    <h4>💻 Windows • Chrome</h4>
+                                    <p>192.168.1.100 • Last active: 2 minutes ago</p>
+                                </div>
+                                <span class="current-badge">Current</span>
+                            </div>
+                            <div class="device-item">
+                                <div class="device-info">
+                                    <h4>📱 Android • Chrome</h4>
+                                    <p>192.168.1.105 • Last active: 2 hours ago</p>
+                                </div>
+                                <button class="btn-danger" style="padding: 0.5rem 1rem;">Logout</button>
+                            </div>
+                            <div class="device-item">
+                                <div class="device-info">
+                                    <h4>💻 MacBook • Safari</h4>
+                                    <p>103.45.12.88 • Last active: yesterday</p>
+                                </div>
+                                <button class="btn-danger" style="padding: 0.5rem 1rem;">Logout</button>
+                            </div>
+                        </div>
+                        <button class="btn-danger" style="margin-top: 1rem;">Logout from All Devices</button>
+                    </div>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div id="notifications" class="tab-content">
+                    <div class="profile-card">
+                        <h3><span>📧</span> Email Notifications</h3>
+                        <div class="toggle-row">
+                            <div class="toggle-label">
+                                <h4>Course Updates</h4>
+                                <p>New courses and content notifications</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-label">
+                                <h4>Weekly Newsletter</h4>
+                                <p>Learning tips and resources</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-label">
+                                <h4>Marketing Emails</h4>
+                                <p>Promotional offers and announcements</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-label">
+                                <h4>Login Notifications</h4>
+                                <p>Alert on new device login</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <button class="btn-primary" style="margin-top: 1rem;">Save Preferences</button>
+                    </div>
+                </div>
+
+                <!-- Preferences Tab -->
+                <div id="preferences" class="tab-content">
+                    <div class="profile-card">
+                        <h3><span>🎨</span> Display Preferences</h3>
+                        <div class="toggle-row">
+                            <div class="toggle-label">
+                                <h4>Dark Mode</h4>
+                                <p>Use dark theme</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label>Language</label>
+                            <select class="form-control"
+                                style="padding: 0.75rem; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 0.5rem; color: var(--color-text-primary); width: 100%;">
+                                <option>English</option>
+                                <option>हिंदी</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Timezone</label>
+                            <select class="form-control"
+                                style="padding: 0.75rem; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 0.5rem; color: var(--color-text-primary); width: 100%;">
+                                <option>Asia/Kolkata (IST)</option>
+                                <option>UTC</option>
+                                <option>America/New_York</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary">Save Preferences</button>
+                    </div>
+                </div>
+
+                <!-- Activity Log Tab -->
+                <div id="activity" class="tab-content">
+                    <div class="profile-card">
+                        <h3><span>📊</span> Recent Activity</h3>
+                        <table class="activity-table">
+                            <thead>
+                                <tr>
+                                    <th>Action</th>
+                                    <th>IP Address</th>
+                                    <th>Status</th>
+                                    <th>Date & Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Login</td>
+                                    <td>192.168.1.100</td>
+                                    <td class="status-success">✓ Success</td>
+                                    <td>21 Jan 2026, 10:30 PM</td>
+                                </tr>
+                                <tr>
+                                    <td>Password Changed</td>
+                                    <td>192.168.1.100</td>
+                                    <td class="status-success">✓ Success</td>
+                                    <td>20 Jan 2026, 3:45 PM</td>
+                                </tr>
+                                <tr>
+                                    <td>Login Attempt</td>
+                                    <td>103.45.12.88</td>
+                                    <td class="status-failed">✗ Failed</td>
+                                    <td>19 Jan 2026, 2:15 AM</td>
+                                </tr>
+                                <tr>
+                                    <td>Profile Updated</td>
+                                    <td>192.168.1.100</td>
+                                    <td class="status-success">✓ Success</td>
+                                    <td>18 Jan 2026, 6:20 PM</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <button class="btn-secondary" style="margin-top: 1rem;">Download Activity Log</button>
+                    </div>
+                </div>
+
+                <!-- Account Tab -->
+                <div id="account" class="tab-content">
+                    <div class="profile-card">
+                        <h3><span>📥</span> Data & Privacy</h3>
+                        <p style="color: var(--color-text-secondary); margin-bottom: 1rem;">Download or manage your
+                            account data</p>
+                        <button class="btn-secondary">Download My Data</button>
+                    </div>
+
+                    <div class="profile-card">
+                        <h3><span>⚠️</span> Danger Zone</h3>
+                        <div class="alert alert-warning">
+                            <strong>Warning:</strong> These actions are irreversible!
+                        </div>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <button class="btn-danger" onclick="deactivateAccount()">Deactivate Account</button>
+                            <button class="btn-danger" onclick="deleteAccount()">Delete Account Permanently</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <span>✅</span>
+        <span id="toastMessage">Changes saved!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Learn ethical hacking securely</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="settings.html">Settings</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Tab Switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Password Strength Checker
+        function checkPasswordStrength() {
+            const password = document.getElementById('newPassword').value;
+            const bar = document.getElementById('strengthBar');
+            const text = document.getElementById('strengthText');
+
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^a-zA-Z0-9]/.test(password)) strength++;
+
+            bar.className = 'password-strength-bar';
+            if (strength < 2) {
+                bar.classList.add('weak');
+                text.textContent = 'Password strength: Weak';
+            } else if (strength < 4) {
+                bar.classList.add('medium');
+                text.textContent = 'Password strength: Medium';
+            } else {
+                bar.classList.add('strong');
+                text.textContent = 'Password strength: Strong';
+            }
+        }
+
+        // 2FA Toggle
+        document.getElementById('2faToggle').addEventListener('change', function () {
+            if (this.checked) {
+                document.getElementById('recoveryCodes').style.display = 'block';
+                showToast('2FA enabled! Save your recovery codes.');
+            } else {
+                document.getElementById('recoveryCodes').style.display = 'none';
+                showToast('2FA disabled.');
+            }
+        });
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Form Handlers
+        document.getElementById('personalInfoForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('✅ Profile updated successfully!');
+        });
+
+        document.getElementById('passwordForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newPass = document.getElementById('newPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+
+            if (newPass !== confirm) {
+                showToast('❌ Passwords do not match!');
+                return;
+            }
+            showToast('✅ Password changed successfully!');
+        });
+
+        // Account Actions
+        function deactivateAccount() {
+            if (confirm('Are you sure you want to deactivate your account?')) {
+                showToast('Account deactivated. You can reactivate anytime.');
+            }
+        }
+
+        function deleteAccount() {
+            if (confirm('⚠️ WARNING: This will permanently delete your account and all data. Are you absolutely sure?')) {
+                showToast('Account deletion initiated.');
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Public Settings - Customize Your Experience">
+    <title>Settings - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --color-bg-primary: #0a0a0a;
+            --color-bg-secondary: #1a1a1a;
+            --color-text-primary: #ffffff;
+            --color-text-secondary: #b3b3b3;
+            --color-text-muted: #808080;
+            --color-accent-cyan: #00e5ff;
+            --color-accent-green: #00ff87;
+            --color-danger: #f44336;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .settings-wrapper {
+            padding-top: 5rem;
+            min-height: 100vh;
+            background: var(--color-bg-primary);
+        }
+
+        .settings-layout {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: calc(100vh - 5rem);
+        }
+
+        /* Left Sidebar Navigation */
+        .settings-sidebar {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.02);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem 0;
+            position: sticky;
+            top: 5rem;
+            height: fit-content;
+        }
+
+        .sidebar-title {
+            padding: 0 1.5rem 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--color-accent-cyan);
+            border-left-color: var(--color-accent-cyan);
+        }
+
+        .nav-icon {
+            font-size: 1.25rem;
+        }
+
+        /* Main Content Area */
+        .settings-main {
+            flex: 1;
+            padding: 2rem 3rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+        }
+
+        .section-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-primary);
+        }
+
+        .section-header p {
+            color: var(--color-text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Settings Card */
+        .settings-group {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .settings-group h3 {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-text-primary);
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-label {
+            flex: 1;
+        }
+
+        .setting-label h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+            color: var(--color-text-primary);
+        }
+
+        .setting-label p {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            margin: 0;
+        }
+
+        /* Theme Toggle Buttons */
+        .theme-selector {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .theme-option {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-option.active {
+            background: var(--color-accent-cyan);
+            border-color: var(--color-accent-cyan);
+            color: var(--color-bg-primary);
+        }
+
+        .theme-option:hover:not(.active) {
+            border-color: var(--color-accent-cyan);
+            background: rgba(0, 229, 255, 0.1);
+        }
+
+        /* Accent Color Picker */
+        .color-picker {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .color-option.blue {
+            background: #00e5ff;
+        }
+
+        .color-option.green {
+            background: #00ff87;
+        }
+
+        .color-option.purple {
+            background: #a855f7;
+        }
+
+        .color-option.orange {
+            background: #ff9800;
+        }
+
+        .color-option.active {
+            border-color: var(--color-text-primary);
+            transform: scale(1.1);
+        }
+
+        .color-option.active::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--color-bg-primary);
+            font-weight: 700;
+        }
+
+        /* Font Size Selector */
+        .font-size-selector {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .font-option {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .font-option.small {
+            font-size: 0.875rem;
+        }
+
+        .font-option.medium {
+            font-size: 1rem;
+        }
+
+        .font-option.large {
+            font-size: 1.125rem;
+        }
+
+        .font-option.active {
+            background: var(--color-accent-cyan);
+            border-color: var(--color-accent-cyan);
+            color: var(--color-bg-primary);
+        }
+
+        /* Select Dropdown */
+        .custom-select {
+            padding: 0.75rem 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 0.5rem;
+            color: var(--color-text-primary);
+            font-size: 0.95rem;
+            min-width: 200px;
+            cursor: pointer;
+        }
+
+        .custom-select:focus {
+            outline: none;
+            border-color: var(--color-accent-cyan);
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: 0.4s;
+            border-radius: 26px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--color-accent-cyan);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Checkbox Styles */
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+        }
+
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        /* Cookie Controls */
+        .cookie-controls {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .cookie-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .cookie-item:last-child {
+            border-bottom: none;
+        }
+
+        .cookie-badge {
+            padding: 0.25rem 0.5rem;
+            background: rgba(76, 175, 80, 0.2);
+            color: var(--color-accent-green);
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--color-accent-cyan);
+            color: var(--color-bg-primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-accent-green);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--color-text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--color-accent-green);
+            color: var(--color-bg-primary);
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideIn 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Legal Links Grid */
+        .legal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .legal-card {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            text-decoration: none;
+            color: var(--color-text-primary);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .legal-card:hover {
+            background: rgba(0, 229, 255, 0.1);
+            border-color: var(--color-accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .legal-icon {
+            font-size: 2rem;
+        }
+
+        .legal-title {
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .legal-desc {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .settings-layout {
+                flex-direction: column;
+            }
+
+            .settings-sidebar {
+                width: 100%;
+                position: static;
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .sidebar-nav {
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 0.5rem 0;
+            }
+
+            .nav-item {
+                white-space: nowrap;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+
+            .nav-item.active {
+                border-left: none;
+                border-bottom-color: var(--color-accent-cyan);
+            }
+
+            .settings-main {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="learn.html" class="nav-link">Learn</a>
+                <a href="labs.html" class="nav-link">Labs</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Settings Layout -->
+    <div class="settings-wrapper">
+        <div class="settings-layout">
+            <!-- Left Sidebar -->
+            <aside class="settings-sidebar">
+                <h2 class="sidebar-title">Settings</h2>
+                <nav class="sidebar-nav">
+                    <a class="nav-item active" data-section="appearance">
+                        <span class="nav-icon">🎨</span>
+                        <span>Appearance</span>
+                    </a>
+                    <a class="nav-item" data-section="language">
+                        <span class="nav-icon">🌍</span>
+                        <span>Language & Region</span>
+                    </a>
+                    <a class="nav-item" data-section="notifications">
+                        <span class="nav-icon">🔔</span>
+                        <span>Notifications</span>
+                    </a>
+                    <a class="nav-item" data-section="privacy">
+                        <span class="nav-icon">🍪</span>
+                        <span>Privacy & Cookies</span>
+                    </a>
+                    <a class="nav-item" data-section="accessibility">
+                        <span class="nav-icon">♿</span>
+                        <span>Accessibility</span>
+                    </a>
+                    <a class="nav-item" data-section="legal">
+                        <span class="nav-icon">📜</span>
+                        <span>Legal</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="settings-main">
+                <!-- Appearance Section -->
+                <section id="appearance" class="section active">
+                    <div class="section-header">
+                        <h1>🎨 Appearance</h1>
+                        <p>Customize your visual experience</p>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Theme</h3>
+                        <div class="setting-row">
+                            <div class="setting-label">
+                                <h4>Color Mode</h4>
+                                <p>Choose between light and dark theme</p>
+                            </div>
+                            <div class="theme-selector">
+                                <button class="theme-option" onclick="setTheme('light')">
+                                    <span>☀️</span>
+                                    <span>Light</span>
+                                </button>
+                                <button class="theme-option active" onclick="setTheme('dark')">
+                                    <span>🌙</span>
+                                    <span>Dark</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-label">
+                                <h4>Accent Color</h4>
+                                <p>Choose your preferred accent color</p>
+                            </div>
+                            <div class="color-picker">
+                                <div class="color-option blue active" onclick="setAccentColor('blue')"></div>
+                                <div class="color-option green" onclick="setAccentColor('green')"></div>
+                                <div class="color-option purple" onclick="setAccentColor('purple')"></div>
+                                <div class="color-option orange" onclick="setAccentColor('orange')"></div>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-label">
+                                <h4>Font Size</h4>
+                                <p>Adjust text size for comfortable reading</p>
+                            </div>
+                            <div class="font-size-selector">
+                                <button class="font-option small" onclick="setFontSize('small')">Small</button>
+                                <button class="font-option medium active"
+                                    onclick="setFontSize('medium')">Medium</button>
+                                <button class="font-option large" onclick="setFontSize('large')">Large</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-label">
+                                <h4>Animations</h4>
+                                <p>Enable smooth transitions and effects</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="animationsToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="saveSettings()">Save Changes</button>
+                        <button class="btn-secondary" onclick="resetToDefault()">Reset to Default</button>
+                    </div>
+                </section>
+
+                <!-- Language & Region Section -->
+                <section id="language" class="section">
+                    <div class="section-header">
+                        <h1>🌍 Language & Region</h1>
+                        <p>Set your language and regional preferences</p>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Language</h3>
+                        <div class="setting-row">
+                            <div class="setting-label">
+                                <h4>Display Language</h4>
+                                <p>Choose your preferred language</p>
+                            </div>
+                            <select class="custom-select" id="languageSelect">
+                                <option value="en" selected>English</option>
+                                <option value="hi">हिंदी (Hindi)</option>
+                                <option value="es">Español (Spanish)</option>
+                                <option value="fr">Français (French)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Date & Time</h3>
+                        <div class="setting-row">
+                            <div class="setting-label">
+                                <h4>Date Format</h4>
+                                <p>Choose how dates are displayed</p>
+                            </div>
+                            <select class="custom-select" id="dateFormat">
+                                <option value="DD/MM/YYYY" selected>DD/MM/YYYY (21/01/2026)</option>
+                                <option value="MM/DD/YYYY">MM/DD/YYYY (01/21/2026)</option>
+                                <option value="YYYY-MM-DD">YYYY-MM-DD (2026-01-21)</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-label">
+                                <h4>Time Format</h4>
+                                <p>12-hour or 24-hour clock</p>
+                            </div>
+                            <select class="custom-select" id="timeFormat">
+                                <option value="12" selected>12-Hour (10:30 PM)</option>
+                                <option value="24">24-Hour (22:30)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="saveSettings()">Save Changes</button>
+                        <button class="btn-secondary" onclick="resetToDefault()">Reset to Default</button>
+                    </div>
+                </section>
+
+                <!-- Notifications Section -->
+                <section id="notifications" class="section">
+                    <div class="section-header">
+                        <h1>🔔 Notifications</h1>
+                        <p>Manage your notification preferences</p>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Email Preferences</h3>
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="newsletter" class="custom-checkbox" checked>
+                            <label for="newsletter">
+                                <strong>Newsletter Subscription</strong><br>
+                                <small style="color: var(--color-text-muted);">Receive weekly updates and learning
+                                    tips</small>
+                            </label>
+                        </div>
+
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="courseUpdates" class="custom-checkbox" checked>
+                            <label for="courseUpdates">
+                                <strong>Course Updates</strong><br>
+                                <small style="color: var(--color-text-muted);">Get notified about new courses and
+                                    content</small>
+                            </label>
+                        </div>
+
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="marketing" class="custom-checkbox">
+                            <label for="marketing">
+                                <strong>Marketing Communications</strong><br>
+                                <small style="color: var(--color-text-muted);">Promotional offers and
+                                    announcements</small>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="saveSettings()">Save Changes</button>
+                    </div>
+                </section>
+
+                <!-- Privacy & Cookies Section -->
+                <section id="privacy" class="section">
+                    <div class="section-header">
+                        <h1>🍪 Privacy & Cookies</h1>
+                        <p>Control your privacy and data preferences</p>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Cookie Settings</h3>
+                        <p style="color: var(--color-text-secondary); margin-bottom: 1rem;">
+                            We use cookies to improve your experience. You can control which cookies you accept.
+                        </p>
+
+                        <div class="cookie-controls">
+                            <div class="cookie-item">
+                                <div>
+                                    <strong>Necessary Cookies</strong>
+                                    <span class="cookie-badge">Required</span>
+                                    <p
+                                        style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0.25rem 0 0 0;">
+                                        Essential for basic website functionality
+                                    </p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked disabled>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="cookie-item">
+                                <div>
+                                    <strong>Analytics Cookies</strong>
+                                    <p
+                                        style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0.25rem 0 0 0;">
+                                        Help us understand how you use our site
+                                    </p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="analyticsCookies" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="cookie-item">
+                                <div>
+                                    <strong>Marketing Cookies</strong>
+                                    <p
+                                        style="font-size: 0.875rem; color: var(--color-text-muted); margin: 0.25rem 0 0 0;">
+                                        Used for personalized advertising
+                                    </p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="marketingCookies">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="saveCookieSettings()">Save Preferences</button>
+                    </div>
+                </section>
+
+                <!-- Accessibility Section -->
+                <section id="accessibility" class="section">
+                    <div class="section-header">
+                        <h1>♿ Accessibility</h1>
+                        <p>Make the website more comfortable to use</p>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Visual Accessibility</h3>
+                        <div class="setting-row">
+                            <div class="setting-label">
+                                <h4>High Contrast Mode</h4>
+                                <p>Increase visual contrast for better visibility</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="highContrast">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-label">
+                                <h4>Reduce Motion</h4>
+                                <p>Minimize animations for motion sensitivity</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="reduceMotion">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-label">
+                                <h4>Keyboard Navigation</h4>
+                                <p>Enhanced keyboard shortcuts support</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="keyboardNav" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-primary" onclick="saveSettings()">Save Changes</button>
+                    </div>
+                </section>
+
+                <!-- Legal Section -->
+                <section id="legal" class="section">
+                    <div class="section-header">
+                        <h1>📜 Legal</h1>
+                        <p>View our policies and legal documents</p>
+                    </div>
+
+                    <div class="legal-grid">
+                        <a href="privacy-policy.html" class="legal-card">
+                            <div class="legal-icon">🔒</div>
+                            <div class="legal-title">Privacy Policy</div>
+                            <div class="legal-desc">How we handle your personal data</div>
+                        </a>
+
+                        <a href="terms.html" class="legal-card">
+                            <div class="legal-icon">📋</div>
+                            <div class="legal-title">Terms & Conditions</div>
+                            <div class="legal-desc">User agreement and guidelines</div>
+                        </a>
+
+                        <a href="disclaimer.html" class="legal-card">
+                            <div class="legal-icon">⚠️</div>
+                            <div class="legal-title">Disclaimer</div>
+                            <div class="legal-desc">Important legal notices</div>
+                        </a>
+
+                        <a href="refund-policy.html" class="legal-card">
+                            <div class="legal-icon">💰</div>
+                            <div class="legal-title">Refund Policy</div>
+                            <div class="legal-desc">Cancellation and refund terms</div>
+                        </a>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span style="font-size: 1.25rem;">✅</span>
+        <span id="toastMessage">Settings saved successfully!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Learn ethical hacking securely</p>
+            </div>
+            <div class="footer-section">
+                <h4>Learn</h4>
+                <a href="learn.html">Courses</a>
+                <a href="labs.html">Labs</a>
+                <a href="blogs.html">Blogs</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="privacy-policy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+
+                const section = item.dataset.section;
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                document.getElementById(section).classList.add('active');
+            });
+        });
+
+        // Theme Selection
+        function setTheme(theme) {
+            document.querySelectorAll('.theme-option').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.theme-option').classList.add('active');
+            localStorage.setItem('theme', theme);
+        }
+
+        // Accent Color
+        function setAccentColor(color) {
+            document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('active'));
+            event.target.classList.add('active');
+            localStorage.setItem('accentColor', color);
+        }
+
+        // Font Size
+        function setFontSize(size) {
+            document.querySelectorAll('.font-option').forEach(opt => opt.classList.remove('active'));
+            event.target.classList.add('active');
+            localStorage.setItem('fontSize', size);
+
+            const sizes = { small: '90%', medium: '100%', large: '110%' };
+            document.body.style.fontSize = sizes[size];
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Save Settings
+        function saveSettings() {
+            const settings = {
+                theme: localStorage.getItem('theme') || 'dark',
+                accentColor: localStorage.getItem('accentColor') || 'blue',
+                fontSize: localStorage.getItem('fontSize') || 'medium',
+                animations: document.getElementById('animationsToggle')?.checked,
+                language: document.getElementById('languageSelect')?.value,
+                dateFormat: document.getElementById('dateFormat')?.value,
+                timeFormat: document.getElementById('timeFormat')?.value
+            };
+
+            localStorage.setItem('publicSettings', JSON.stringify(settings));
+            showToast('✅ Settings saved successfully!');
+        }
+
+        // Cookie Settings
+        function saveCookieSettings() {
+            const cookiePrefs = {
+                analytics: document.getElementById('analyticsCookies').checked,
+                marketing: document.getElementById('marketingCookies').checked
+            };
+
+            localStorage.setItem('cookiePreferences', JSON.stringify(cookiePrefs));
+            showToast('✅ Cookie preferences saved!');
+        }
+
+        // Reset to Default
+        function resetToDefault() {
+            if (confirm('Reset all settings to default?')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+    </script>
+</body>
+
+</html>

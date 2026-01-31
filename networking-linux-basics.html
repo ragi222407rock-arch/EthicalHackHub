@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networking & Linux Basics - EthicalHackHub</title>
+    <meta name="description"
+        content="Learn networking fundamentals, TCP/IP model, protocols, Linux commands, and file system for ethical hacking and bug bounty.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .net-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #0d1825 60%, #1a1a2e 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            position: relative;
+        }
+
+        .net-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='2' fill='%2300e5ff' fill-opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .net-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #00e5ff, #a855f7, #00ff87);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .net-hero .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .net-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .intro-banner {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), rgba(168, 85, 247, 0.1));
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .intro-banner p {
+            color: #ccc;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .section-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: rgba(0, 229, 255, 0.1);
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .section-header:hover {
+            background: rgba(0, 229, 255, 0.15);
+        }
+
+        .section-title {
+            color: #00e5ff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toggle-icon {
+            color: #666;
+            transition: transform 0.3s;
+        }
+
+        .section-card.open .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .section-card.open .section-content {
+            max-height: 8000px;
+        }
+
+        .section-body {
+            padding: 1.5rem;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .concept-card {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .concept-card h4 {
+            color: #00e5ff;
+            margin: 0 0 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .concept-card p {
+            color: #888;
+            margin: 0 0 0.5rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .concept-card ul {
+            margin: 0.5rem 0 0;
+            padding-left: 1.25rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .concept-card li {
+            margin-bottom: 0.25rem;
+        }
+
+        .layer-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .layer {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .layer-num {
+            background: linear-gradient(135deg, #00e5ff, #a855f7);
+            color: #000;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .layer-content h4 {
+            color: #00e5ff;
+            margin: 0 0 0.25rem;
+        }
+
+        .layer-content p {
+            color: #888;
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        .protocol-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .protocol-table th,
+        .protocol-table td {
+            padding: 0.875rem 1rem;
+            text-align: left;
+            border: 1px solid #333;
+        }
+
+        .protocol-table th {
+            background: rgba(0, 229, 255, 0.1);
+            color: #00e5ff;
+        }
+
+        .protocol-table td {
+            color: #aaa;
+        }
+
+        .protocol-table tr:hover {
+            background: rgba(0, 229, 255, 0.05);
+        }
+
+        .port-badge {
+            background: rgba(254, 202, 87, 0.2);
+            color: #feca57;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .linux-box {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .linux-box h4 {
+            color: #feca57;
+            margin: 0 0 0.75rem;
+        }
+
+        .distro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .distro-item {
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 8px;
+            padding: 0.875rem;
+            text-align: center;
+            color: #a855f7;
+            font-weight: 600;
+        }
+
+        .fs-tree {
+            background: #0a0a0a;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            color: #00ff87;
+            overflow-x: auto;
+        }
+
+        .fs-line {
+            display: flex;
+            gap: 1rem;
+            padding: 0.25rem 0;
+        }
+
+        .fs-path {
+            color: #00e5ff;
+            min-width: 80px;
+        }
+
+        .fs-desc {
+            color: #888;
+        }
+
+        .cmd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .cmd-category {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .cmd-category h4 {
+            color: #feca57;
+            margin: 0 0 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .cmd-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .cmd-item {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            padding: 0.375rem 0.75rem;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #00ff87;
+        }
+
+        .perm-box {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .perm-example {
+            background: #0a0a0a;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: #feca57;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .perm-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .perm-item {
+            text-align: center;
+            padding: 0.75rem;
+            background: rgba(0, 229, 255, 0.1);
+            border-radius: 8px;
+        }
+
+        .perm-item strong {
+            color: #00e5ff;
+            display: block;
+            font-size: 1.25rem;
+        }
+
+        .perm-item span {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .relevance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .relevance-item {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #ff6b6b;
+        }
+
+        .legal-box {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .legal-box h4 {
+            color: #00ff87;
+            margin: 0 0 0.75rem;
+        }
+
+        .legal-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+        }
+
+        .legal-box li {
+            margin-bottom: 0.25rem;
+        }
+
+        .path-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .path-step {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .path-num {
+            background: linear-gradient(135deg, #a855f7, #00e5ff);
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .path-step span {
+            color: #aaa;
+        }
+
+        .final-note {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), rgba(0, 255, 135, 0.1));
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .final-note p {
+            color: #fff;
+            font-size: 1.25rem;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .final-note .highlight {
+            color: #00e5ff;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .net-hero h1 {
+                font-size: 2rem;
+            }
+
+            .concept-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .perm-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="networking-linux-basics.html" class="active">Networking</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="net-hero">
+        <h1>🌐 Networking & Linux Basics</h1>
+        <p class="subtitle">TCP/IP, Protocols, Network Architecture & Linux Mastery</p>
+    </section>
+
+    <div class="net-container">
+        <!-- Introduction -->
+        <div class="intro-banner">
+            <p>📌 <strong>Why Networking & Linux Matter in Ethical Hacking</strong></p>
+            <p style="margin-top: 0.75rem;">Most real-world attacks, defenses, and bug bounty findings rely on network
+                behavior and Linux systems. A strong foundation here is <strong>mandatory</strong> before moving to
+                advanced security testing.</p>
+        </div>
+
+        <!-- Networking Fundamentals -->
+        <div class="section-card open" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🧠 Networking Fundamentals</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <h4>1️⃣ What is a Computer Network?</h4>
+                            <p>A network is a group of devices connected to share:</p>
+                            <ul>
+                                <li>Data</li>
+                                <li>Resources</li>
+                                <li>Services</li>
+                            </ul>
+                        </div>
+                        <div class="concept-card">
+                            <h4>📡 Types of Networks</h4>
+                            <ul>
+                                <li><strong>LAN</strong> – Local Area Network</li>
+                                <li><strong>WAN</strong> – Wide Area Network</li>
+                                <li><strong>MAN</strong> – Metropolitan Area Network</li>
+                                <li><strong>PAN</strong> – Personal Area Network</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h4 style="color: #feca57; margin: 1.5rem 0 1rem;">🧱 Network Architecture</h4>
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <h4>Client–Server Model</h4>
+                            <ul>
+                                <li>Central server</li>
+                                <li>Multiple clients</li>
+                                <li>Used in websites, APIs, databases</li>
+                            </ul>
+                        </div>
+                        <div class="concept-card">
+                            <h4>Peer-to-Peer (P2P)</h4>
+                            <ul>
+                                <li>No central server</li>
+                                <li>Devices communicate directly</li>
+                                <li>Used in file sharing, blockchain</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TCP/IP Model -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🧩 TCP/IP Model (CORE CONCEPT)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <h4 style="color: #feca57; margin: 0 0 1rem;">🔹 4 Layers of TCP/IP</h4>
+                    <div class="layer-stack">
+                        <div class="layer">
+                            <div class="layer-num">1</div>
+                            <div class="layer-content">
+                                <h4>Application Layer</h4>
+                                <p>HTTP, HTTPS, FTP, SMTP, DNS, SSH</p>
+                            </div>
+                        </div>
+                        <div class="layer">
+                            <div class="layer-num">2</div>
+                            <div class="layer-content">
+                                <h4>Transport Layer</h4>
+                                <p>TCP (Reliable, connection-oriented) | UDP (Fast, connectionless)</p>
+                            </div>
+                        </div>
+                        <div class="layer">
+                            <div class="layer-num">3</div>
+                            <div class="layer-content">
+                                <h4>Internet Layer</h4>
+                                <p>IP (IPv4 / IPv6), ICMP</p>
+                            </div>
+                        </div>
+                        <div class="layer">
+                            <div class="layer-num">4</div>
+                            <div class="layer-content">
+                                <h4>Network Access Layer</h4>
+                                <p>Ethernet, ARP, MAC addresses</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Common Protocols -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🔌 Common Network Protocols</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <table class="protocol-table">
+                        <thead>
+                            <tr>
+                                <th>Protocol</th>
+                                <th>Port</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>HTTP</td>
+                                <td><span class="port-badge">80</span></td>
+                                <td>Web traffic</td>
+                            </tr>
+                            <tr>
+                                <td>HTTPS</td>
+                                <td><span class="port-badge">443</span></td>
+                                <td>Secure web</td>
+                            </tr>
+                            <tr>
+                                <td>FTP</td>
+                                <td><span class="port-badge">21</span></td>
+                                <td>File transfer</td>
+                            </tr>
+                            <tr>
+                                <td>SSH</td>
+                                <td><span class="port-badge">22</span></td>
+                                <td>Secure remote access</td>
+                            </tr>
+                            <tr>
+                                <td>SMTP</td>
+                                <td><span class="port-badge">25</span></td>
+                                <td>Email sending</td>
+                            </tr>
+                            <tr>
+                                <td>DNS</td>
+                                <td><span class="port-badge">53</span></td>
+                                <td>Domain resolution</td>
+                            </tr>
+                            <tr>
+                                <td>POP3</td>
+                                <td><span class="port-badge">110</span></td>
+                                <td>Email retrieval</td>
+                            </tr>
+                            <tr>
+                                <td>IMAP</td>
+                                <td><span class="port-badge">143</span></td>
+                                <td>Email sync</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="linux-box" style="margin-top: 1.5rem;">
+                        <h4>📡 IP Addressing & Subnetting</h4>
+                        <ul style="color: #888; padding-left: 1.25rem;">
+                            <li><strong>IPv4</strong> – 32-bit address (e.g., 192.168.1.1)</li>
+                            <li><strong>IPv6</strong> – 128-bit address</li>
+                            <li>Public vs Private IP</li>
+                            <li>CIDR notation (e.g., /24)</li>
+                        </ul>
+                    </div>
+
+                    <h4 style="color: #ff6b6b; margin: 1.5rem 0 1rem;">📌 Bug Bounty Relevance:</h4>
+                    <div class="relevance-grid">
+                        <div class="relevance-item">🔓 Open Ports</div>
+                        <div class="relevance-item">⚠️ Misconfigured Subnets</div>
+                        <div class="relevance-item">🔍 Internal IP Leaks</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Essential Concepts -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🔍 Essential Networking Concepts</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="distro-grid">
+                        <div class="distro-item">Ports & Services</div>
+                        <div class="distro-item">Firewalls</div>
+                        <div class="distro-item">NAT</div>
+                        <div class="distro-item">Proxies</div>
+                        <div class="distro-item">VPN</div>
+                        <div class="distro-item">Load Balancers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Linux Basics -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🐧 Linux Basics (Hacker's OS)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="concept-grid">
+                        <div class="concept-card">
+                            <h4>🐧 Why Linux?</h4>
+                            <ul>
+                                <li>Open source</li>
+                                <li>Powerful CLI</li>
+                                <li>Used by servers & security tools</li>
+                                <li>Most hacking tools are Linux-native</li>
+                            </ul>
+                        </div>
+                        <div class="concept-card">
+                            <h4>📦 Popular Distributions</h4>
+                            <div class="distro-grid" style="margin-top: 0.75rem;">
+                                <div class="distro-item">Kali Linux</div>
+                                <div class="distro-item">Ubuntu</div>
+                                <div class="distro-item">Parrot OS</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 style="color: #feca57; margin: 1.5rem 0 1rem;">🖥️ Linux File System Structure</h4>
+                    <div class="fs-tree">
+                        <div class="fs-line"><span class="fs-path">/</span><span class="fs-desc">Root directory</span>
+                        </div>
+                        <div class="fs-line"><span class="fs-path">/bin</span><span class="fs-desc">Essential
+                                binaries</span></div>
+                        <div class="fs-line"><span class="fs-path">/etc</span><span class="fs-desc">Configuration
+                                files</span></div>
+                        <div class="fs-line"><span class="fs-path">/home</span><span class="fs-desc">User
+                                directories</span></div>
+                        <div class="fs-line"><span class="fs-path">/var</span><span class="fs-desc">Logs & variable
+                                data</span></div>
+                        <div class="fs-line"><span class="fs-path">/tmp</span><span class="fs-desc">Temporary
+                                files</span></div>
+                        <div class="fs-line"><span class="fs-path">/usr</span><span class="fs-desc">User programs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Linux Commands -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">⌨️ Essential Linux Commands</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="cmd-grid">
+                        <div class="cmd-category">
+                            <h4>📁 File & Directory</h4>
+                            <div class="cmd-list">
+                                <span class="cmd-item">ls</span>
+                                <span class="cmd-item">cd</span>
+                                <span class="cmd-item">pwd</span>
+                                <span class="cmd-item">mkdir</span>
+                                <span class="cmd-item">rm</span>
+                                <span class="cmd-item">cp</span>
+                                <span class="cmd-item">mv</span>
+                                <span class="cmd-item">cat</span>
+                            </div>
+                        </div>
+                        <div class="cmd-category">
+                            <h4>🔐 Permissions</h4>
+                            <div class="cmd-list">
+                                <span class="cmd-item">chmod</span>
+                                <span class="cmd-item">chown</span>
+                                <span class="cmd-item">ls -l</span>
+                            </div>
+                        </div>
+                        <div class="cmd-category">
+                            <h4>🌐 Networking</h4>
+                            <div class="cmd-list">
+                                <span class="cmd-item">ifconfig</span>
+                                <span class="cmd-item">ip a</span>
+                                <span class="cmd-item">ping</span>
+                                <span class="cmd-item">netstat</span>
+                                <span class="cmd-item">ss</span>
+                                <span class="cmd-item">traceroute</span>
+                            </div>
+                        </div>
+                        <div class="cmd-category">
+                            <h4>⚙️ Processes</h4>
+                            <div class="cmd-list">
+                                <span class="cmd-item">ps</span>
+                                <span class="cmd-item">top</span>
+                                <span class="cmd-item">htop</span>
+                                <span class="cmd-item">kill</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Linux Permissions -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🔐 Linux Permissions (IMPORTANT)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="perm-box">
+                        <div class="perm-grid">
+                            <div class="perm-item">
+                                <strong>r</strong>
+                                <span>Read</span>
+                            </div>
+                            <div class="perm-item">
+                                <strong>w</strong>
+                                <span>Write</span>
+                            </div>
+                            <div class="perm-item">
+                                <strong>x</strong>
+                                <span>Execute</span>
+                            </div>
+                        </div>
+                        <div class="perm-example">-rwxr-xr--</div>
+                        <p style="color: #888; text-align: center; margin-top: 1rem; font-size: 0.9rem;">
+                            Owner: rwx | Group: r-x | Others: r--
+                        </p>
+                    </div>
+
+                    <h4 style="color: #ff6b6b; margin: 1.5rem 0 1rem;">📌 Bug Bounty Relevance:</h4>
+                    <div class="relevance-grid">
+                        <div class="relevance-item">🔓 Privilege Escalation</div>
+                        <div class="relevance-item">⚠️ Misconfigured Permissions</div>
+                        <div class="relevance-item">📄 Exposed Config Files</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bug Bounty Use -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🧪 Networking + Linux in Bug Bounty</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="distro-grid">
+                        <div class="distro-item">📊 Packet Analysis</div>
+                        <div class="distro-item">🔍 Open Ports Detection</div>
+                        <div class="distro-item">🎯 Service Fingerprinting</div>
+                        <div class="distro-item">📜 Log Analysis</div>
+                    </div>
+
+                    <div class="legal-box">
+                        <h4>⚖️ Legal & Ethical Reminder</h4>
+                        <ul>
+                            <li>✔ Practice only on allowed labs</li>
+                            <li>✔ No unauthorized scanning</li>
+                            <li>✔ Respect scope & permission</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Path -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🚀 Learning Path (Recommended)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="path-steps">
+                        <div class="path-step">
+                            <div class="path-num">1</div>
+                            <span>Learn TCP/IP & protocols</span>
+                        </div>
+                        <div class="path-step">
+                            <div class="path-num">2</div>
+                            <span>Master Linux command line</span>
+                        </div>
+                        <div class="path-step">
+                            <div class="path-num">3</div>
+                            <span>Learn networking tools basics (nmap, netcat, wireshark)</span>
+                        </div>
+                        <div class="path-step">
+                            <div class="path-num">4</div>
+                            <span>Practice in safe labs (TryHackMe, HackTheBox)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Note -->
+        <div class="final-note">
+            <p>📍 <span class="highlight">Strong Networking + Linux Skills</span> =</p>
+            <p style="font-size: 1.5rem; margin-top: 0.5rem;"><span class="highlight">50% Bug Bounty Success
+                    Foundation</span></p>
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Build Your Foundation! 🌐</p>
+    </footer>
+
+    <script>
+        function toggleSection(section) {
+            if (event.target.tagName === 'A') return;
+            section.classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>

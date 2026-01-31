@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Frequently Asked Questions | EthicalHackHub</title>
+    <meta name="description"
+        content="Find answers to common questions about EthicalHackHub courses, pricing, bug bounty, and more.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .faq-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .faq-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #00e5ff, #00ff87);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-hero p {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .faq-category {
+            margin-bottom: 3rem;
+        }
+
+        .faq-category h2 {
+            color: #00e5ff;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(0, 229, 255, 0.3);
+        }
+
+        .faq-question {
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            user-select: none;
+        }
+
+        .faq-question h3 {
+            color: #fff;
+            font-size: 1.125rem;
+            font-weight: 500;
+            margin: 0;
+            flex: 1;
+        }
+
+        .faq-icon {
+            color: #00e5ff;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-answer-content {
+            padding: 0 1.5rem 1.5rem;
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        .faq-answer-content ul {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .faq-answer-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .faq-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="learn.html">Learn</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="faq.html" class="active">FAQ</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="faq-hero">
+        <h1>❓ Frequently Asked Questions</h1>
+        <p>Find answers to common questions about EthicalHackHub</p>
+    </section>
+
+    <div class="faq-container">
+        <!-- General Questions -->
+        <div class="faq-category">
+            <h2>📚 General Questions</h2>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <h3>What is EthicalHackHub?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        EthicalHackHub is a comprehensive learning platform for ethical hacking, bug bounty hunting, and
+                        cybersecurity. We provide tutorials, tools, resources, and hands-on labs to help you master web
+                        security and start your career in cybersecurity.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <h3>Who is this platform for?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        EthicalHackHub is designed for:
+                        <ul>
+                            <li>Complete beginners wanting to learn ethical hacking</li>
+                            <li>Students pursuing cybersecurity careers</li>
+                            <li>Bug bounty hunters looking to improve their skills</li>
+                            <li>Security professionals wanting to stay updated</li>
+                            <li>Developers interested in secure coding</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <h3>Do I need prior programming knowledge?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        No! We start from the basics. However, basic understanding of web technologies (HTML,
+                        JavaScript) will help you learn faster. We provide beginner-friendly tutorials that explain
+                        concepts from scratch.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Courses & Learning -->
+        <div class="faq-category">
+            <h2>🎓 Courses & Learning</h2>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <h3>What courses do you offer?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        We offer comprehensive courses on:
+                        <ul>
+                            <li>Web Application Security</li>
+                            <li>Bug Bounty Methodology</li>
+                            <li>OWASP Top 10 Vulnerabilities</li>
+                            <li>Security Tools Mastery (Burp Suite, Nmap)</li>
+                            <li>Professional Bug Reporting</li>
+                            <li>SQL Injection, XSS, and more</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <h3>Are the courses self-paced?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Yes! All our courses are self-paced. You can learn at your own speed and revisit content
+                        anytime. Once enrolled, you have lifetime access to the course materials.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <h3>Do you provide certificates?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Yes! Upon completing a course, you'll receive a certificate of completion that you can add to
+                        your LinkedIn profile or resume.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pricing & Payment -->
+        <div class="faq-category">
+            <h2>💰 Pricing & Payment</h2>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <h3>What are your pricing plans?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        We offer flexible pricing:
+                        <ul>
+                            <li><strong>Free Plan:</strong> Access to basic tutorials and resources</li>
+                            <li><strong>Pro Plan:</strong> ₹499/month - All courses, tools, and labs</li>
+                            <li><strong>Lifetime Plan:</strong> ₹2,999 one-time - Lifetime access to everything</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <h3>Is there a free trial?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Yes! You can access many free tutorials and resources without creating an account. Premium
+                        features require a subscription.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <h3>What payment methods do you accept?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        We accept all major payment methods including credit/debit cards, UPI, net banking, and digital
+                        wallets.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <h3>What is your refund policy?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        We offer a 7-day money-back guarantee. If you're not satisfied with your purchase, contact us
+                        within 7 days for a full refund. See our <a href="refund-policy.html"
+                            style="color: #00e5ff;">Refund Policy</a> for details.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bug Bounty -->
+        <div class="faq-category">
+            <h2>🐞 Bug Bounty</h2>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <h3>Can I really earn money from bug bounties?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Yes! Many of our students have earned their first bug bounty within 3-6 months of learning.
+                        Payouts range from $100 to $10,000+ depending on the severity of the vulnerability found.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <h3>How long does it take to start earning?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        It varies by individual, but with consistent practice:
+                        <ul>
+                            <li>1-2 months: Understanding basics</li>
+                            <li>3-4 months: Finding first vulnerabilities</li>
+                            <li>6+ months: Regular bug bounty earnings</li>
+                        </ul>
+                        Remember: Quality over quantity. Focus on learning, not just earning.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <h3>Which bug bounty platforms should I use?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        We recommend starting with:
+                        <ul>
+                            <li>HackerOne</li>
+                            <li>Bugcrowd</li>
+                            <li>Intigriti</li>
+                            <li>YesWeHack</li>
+                        </ul>
+                        Check our <a href="bug-bounty-platforms.html" style="color: #00e5ff;">Bug Bounty Platforms</a>
+                        page for detailed comparison.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Support -->
+        <div class="faq-category">
+            <h2>🔧 Technical Support</h2>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <h3>How do I get help if I'm stuck?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        We provide multiple support channels:
+                        <ul>
+                            <li>Community Discord server</li>
+                            <li>Email support (support@ethicalhackhub.com)</li>
+                            <li>Tutorial comments section</li>
+                            <li>FAQ section (you're here!)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">
+                    <h3>What tools do I need to get started?</h3>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Basic requirements:
+                        <ul>
+                            <li>A computer (Windows, Mac, or Linux)</li>
+                            <li>Web browser (Chrome recommended)</li>
+                            <li>Internet connection</li>
+                        </ul>
+                        We provide online tools and labs, so you don't need to install anything initially.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Still Have Questions? -->
+        <div
+            style="background: rgba(0, 229, 255, 0.1); border: 1px solid rgba(0, 229, 255, 0.3); border-radius: 12px; padding: 2rem; text-align: center; margin-top: 3rem;">
+            <h3 style="color: #00e5ff; margin: 0 0 1rem;">Still have questions?</h3>
+            <p style="color: #aaa; margin: 0 0 1.5rem;">Can't find the answer you're looking for? Contact our support
+                team.</p>
+            <a href="contact.html" class="btn btn-primary">Contact Us</a>
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 3rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleFAQ(item) {
+            // Close all other items
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                if (faq !== item) {
+                    faq.classList.remove('open');
+                }
+            });
+            // Toggle current item
+            item.classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>

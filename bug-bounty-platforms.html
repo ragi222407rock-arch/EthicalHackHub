@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Bounty Platforms - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .platforms-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .platforms-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #00ff87, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .platforms-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .platform-category {
+            margin-bottom: 3rem;
+        }
+
+        .category-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #00e5ff;
+        }
+
+        .category-title h2 {
+            margin: 0;
+            color: #fff;
+            font-size: 1.5rem;
+        }
+
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .platform-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 1.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .platform-card:hover {
+            border-color: #00e5ff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.15);
+        }
+
+        .platform-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .platform-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: rgba(0, 229, 255, 0.1);
+        }
+
+        .platform-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .platform-type {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .type-public {
+            background: rgba(0, 255, 135, 0.2);
+            color: #00ff87;
+        }
+
+        .type-private {
+            background: rgba(156, 39, 176, 0.2);
+            color: #ce93d8;
+        }
+
+        .type-hybrid {
+            background: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+        }
+
+        .platform-desc {
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .platform-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #00e5ff;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .platform-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-tag {
+            font-size: 0.7rem;
+            padding: 0.25rem 0.625rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            color: #ccc;
+        }
+
+        .platform-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #00e5ff, #00ff87);
+            color: #000;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .platform-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .tips-section {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tips-section h2 {
+            color: #00e5ff;
+            margin-bottom: 1.5rem;
+        }
+
+        .tip-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        .tip-number {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #00e5ff, #00ff87);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .tip-content h4 {
+            color: #fff;
+            margin: 0 0 0.5rem;
+        }
+
+        .tip-content p {
+            color: #aaa;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .platforms-hero h1 {
+                font-size: 2rem;
+            }
+
+            .platforms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .platform-stats {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="bug-bounty-tools.html">Tools</a>
+                <a href="bug-bounty-checklists.html">Checklists</a>
+                <a href="bug-bounty-platforms.html" class="active">Platforms</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="platforms-hero">
+        <h1>💰 Bug Bounty Platforms</h1>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto;">Complete guide to bug bounty platforms. Find your next
+            target and start earning.</p>
+    </section>
+
+    <div class="platforms-container">
+
+        <!-- Major Platforms -->
+        <div class="platform-category">
+            <div class="category-title">
+                <span style="font-size: 1.5rem;">🏆</span>
+                <h2>Major Bug Bounty Platforms</h2>
+            </div>
+            <div class="platforms-grid">
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-logo">🟢</div>
+                        <span class="platform-name">HackerOne</span>
+                        <span class="platform-type type-hybrid">Hybrid</span>
+                    </div>
+                    <p class="platform-desc">World's largest bug bounty platform. Hosts programs for Google, Microsoft,
+                        Twitter, and more. Great for beginners and experts.</p>
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-value">2000+</div>
+                            <div class="stat-label">Programs</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">$300M+</div>
+                            <div class="stat-label">Total Paid</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">1M+</div>
+                            <div class="stat-label">Hackers</div>
+                        </div>
+                    </div>
+                    <div class="platform-features">
+                        <span class="feature-tag">VDP Programs</span>
+                        <span class="feature-tag">CTF Events</span>
+                        <span class="feature-tag">Live Hacking</span>
+                        <span class="feature-tag">Retesting</span>
+                    </div>
+                    <a href="https://hackerone.com" target="_blank" class="platform-link">Visit Platform →</a>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-logo">🔴</div>
+                        <span class="platform-name">Bugcrowd</span>
+                        <span class="platform-type type-hybrid">Hybrid</span>
+                    </div>
+                    <p class="platform-desc">Second largest platform with unique crowdsourced security model. Known for
+                        great community and educational resources.</p>
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-value">1000+</div>
+                            <div class="stat-label">Programs</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">$50M+</div>
+                            <div class="stat-label">Total Paid</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">500K+</div>
+                            <div class="stat-label">Hackers</div>
+                        </div>
+                    </div>
+                    <div class="platform-features">
+                        <span class="feature-tag">Bugcrowd University</span>
+                        <span class="feature-tag">Kudos System</span>
+                        <span class="feature-tag">LevelUp Events</span>
+                    </div>
+                    <a href="https://bugcrowd.com" target="_blank" class="platform-link">Visit Platform →</a>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-logo">🟡</div>
+                        <span class="platform-name">Intigriti</span>
+                        <span class="platform-type type-hybrid">Hybrid</span>
+                    </div>
+                    <p class="platform-desc">European bug bounty platform with focus on quality over quantity. Great for
+                        researchers who prefer less competition.</p>
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-value">200+</div>
+                            <div class="stat-label">Programs</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">€10M+</div>
+                            <div class="stat-label">Total Paid</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">70K+</div>
+                            <div class="stat-label">Hackers</div>
+                        </div>
+                    </div>
+                    <div class="platform-features">
+                        <span class="feature-tag">1337UP CTF</span>
+                        <span class="feature-tag">Bug Bytes</span>
+                        <span class="feature-tag">EU Focus</span>
+                    </div>
+                    <a href="https://intigriti.com" target="_blank" class="platform-link">Visit Platform →</a>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-logo">🔵</div>
+                        <span class="platform-name">YesWeHack</span>
+                        <span class="platform-type type-hybrid">Hybrid</span>
+                    </div>
+                    <p class="platform-desc">Global platform with strong presence in Europe and Asia. Offers DOJO
+                        training and certification programs.</p>
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-value">500+</div>
+                            <div class="stat-label">Programs</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">€5M+</div>
+                            <div class="stat-label">Total Paid</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">50K+</div>
+                            <div class="stat-label">Hackers</div>
+                        </div>
+                    </div>
+                    <div class="platform-features">
+                        <span class="feature-tag">YWH DOJO</span>
+                        <span class="feature-tag">Certification</span>
+                        <span class="feature-tag">Global Events</span>
+                    </div>
+                    <a href="https://yeswehack.com" target="_blank" class="platform-link">Visit Platform →</a>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-logo">🟣</div>
+                        <span class="platform-name">Synack</span>
+                        <span class="platform-type type-private">Private Only</span>
+                    </div>
+                    <p class="platform-desc">Elite private platform requiring approval. Higher payouts but stricter
+                        vetting process. Great for experienced researchers.</p>
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-value">invite</div>
+                            <div class="stat-label">Only</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">$$$</div>
+                            <div class="stat-label">High Pay</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">SRT</div>
+                            <div class="stat-label">Elite Team</div>
+                        </div>
+                    </div>
+                    <div class="platform-features">
+                        <span class="feature-tag">Skill Assessment</span>
+                        <span class="feature-tag">Exclusive Programs</span>
+                        <span class="feature-tag">Guaranteed Pay</span>
+                    </div>
+                    <a href="https://synack.com" target="_blank" class="platform-link">Visit Platform →</a>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-logo">⚪</div>
+                        <span class="platform-name">Cobalt</span>
+                        <span class="platform-type type-private">Private Only</span>
+                    </div>
+                    <p class="platform-desc">Pentest as a Service platform with bug bounty programs. Focused on
+                        structured pentesting with guaranteed work.</p>
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-value">400+</div>
+                            <div class="stat-label">Clients</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">Core</div>
+                            <div class="stat-label">Researchers</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">PtaaS</div>
+                            <div class="stat-label">Model</div>
+                        </div>
+                    </div>
+                    <div class="platform-features">
+                        <span class="feature-tag">Pentest Credits</span>
+                        <span class="feature-tag">Structured Testing</span>
+                    </div>
+                    <a href="https://cobalt.io" target="_blank" class="platform-link">Visit Platform →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Regional Platforms -->
+        <div class="platform-category">
+            <div class="category-title">
+                <span style="font-size: 1.5rem;">🌍</span>
+                <h2>Regional & Specialized Platforms</h2>
+            </div>
+            <div class="platforms-grid">
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-logo">🇮🇳</div>
+                        <span class="platform-name">SafeHats</span>
+                        <span class="platform-type type-public">Public</span>
+                    </div>
+                    <p class="platform-desc">India-focused bug bounty platform with growing number of programs. Great
+                        for Indian researchers.</p>
+                    <div class="platform-features">
+                        <span class="feature-tag">Indian Companies</span>
+                        <span class="feature-tag">INR Payments</span>
+                    </div>
+                    <a href="https://safehats.com" target="_blank" class="platform-link">Visit Platform →</a>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-logo">🇯🇵</div>
+                        <span class="platform-name">BugBounty.jp</span>
+                        <span class="platform-type type-public">Public</span>
+                    </div>
+                    <p class="platform-desc">Japanese bug bounty platform. Focused on Japanese companies with JPY
+                        payouts.</p>
+                    <div class="platform-features">
+                        <span class="feature-tag">Japanese Companies</span>
+                        <span class="feature-tag">JPY Payments</span>
+                    </div>
+                    <a href="https://bugbounty.jp" target="_blank" class="platform-link">Visit Platform →</a>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-logo">🔒</div>
+                        <span class="platform-name">Federacy</span>
+                        <span class="platform-type type-public">Public</span>
+                    </div>
+                    <p class="platform-desc">Startup-focused bug bounty platform. Great for finding less crowded
+                        programs.</p>
+                    <div class="platform-features">
+                        <span class="feature-tag">Startups</span>
+                        <span class="feature-tag">Low Competition</span>
+                    </div>
+                    <a href="https://federacy.com" target="_blank" class="platform-link">Visit Platform →</a>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-logo">🔐</div>
+                        <span class="platform-name">Immunefi</span>
+                        <span class="platform-type type-public">Public</span>
+                    </div>
+                    <p class="platform-desc">Web3 & DeFi focused bug bounty platform. Massive bounties for blockchain
+                        vulnerabilities.</p>
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-value">$150M+</div>
+                            <div class="stat-label">Available</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">300+</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                    </div>
+                    <div class="platform-features">
+                        <span class="feature-tag">Web3/DeFi</span>
+                        <span class="feature-tag">Crypto Payments</span>
+                        <span class="feature-tag">Smart Contracts</span>
+                    </div>
+                    <a href="https://immunefi.com" target="_blank" class="platform-link">Visit Platform →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Direct Company Programs -->
+        <div class="platform-category">
+            <div class="category-title">
+                <span style="font-size: 1.5rem;">🏢</span>
+                <h2>Direct Company Programs</h2>
+            </div>
+            <div class="platforms-grid">
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-logo">🔵</div>
+                        <span class="platform-name">Google VRP</span>
+                        <span class="platform-type type-public">Public</span>
+                    </div>
+                    <p class="platform-desc">Google's Vulnerability Reward Program covering Google services, Chrome,
+                        Android, and more.</p>
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-value">$40M+</div>
+                            <div class="stat-label">Paid (2023)</div>
+                        </div>
+                    </div>
+                    <div class="platform-features">
+                        <span class="feature-tag">Chrome</span>
+                        <span class="feature-tag">Android</span>
+                        <span class="feature-tag">Cloud</span>
+                    </div>
+                    <a href="https://bughunters.google.com" target="_blank" class="platform-link">Visit Program →</a>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-logo">🟦</div>
+                        <span class="platform-name">Microsoft MSRC</span>
+                        <span class="platform-type type-public">Public</span>
+                    </div>
+                    <p class="platform-desc">Microsoft Security Response Center. Covers Windows, Azure, Office, and
+                        more.</p>
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-value">$15M+</div>
+                            <div class="stat-label">Paid Yearly</div>
+                        </div>
+                    </div>
+                    <div class="platform-features">
+                        <span class="feature-tag">Windows</span>
+                        <span class="feature-tag">Azure</span>
+                        <span class="feature-tag">Office 365</span>
+                    </div>
+                    <a href="https://msrc.microsoft.com/bounty" target="_blank" class="platform-link">Visit Program
+                        →</a>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-logo">🍎</div>
+                        <span class="platform-name">Apple Security</span>
+                        <span class="platform-type type-public">Public</span>
+                    </div>
+                    <p class="platform-desc">Apple Security Bounty covering iOS, macOS, and Apple services. To $2M for
+                        critical bugs.</p>
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-value">$2M</div>
+                            <div class="stat-label">Max Bounty</div>
+                        </div>
+                    </div>
+                    <div class="platform-features">
+                        <span class="feature-tag">iOS</span>
+                        <span class="feature-tag">macOS</span>
+                        <span class="feature-tag">iCloud</span>
+                    </div>
+                    <a href="https://security.apple.com/bounty/" target="_blank" class="platform-link">Visit Program
+                        →</a>
+                </div>
+
+                <div class="platform-card">
+                    <div class="platform-header">
+                        <div class="platform-logo">📘</div>
+                        <span class="platform-name">Meta (Facebook)</span>
+                        <span class="platform-type type-public">Public</span>
+                    </div>
+                    <p class="platform-desc">Meta's bug bounty for Facebook, Instagram, WhatsApp, and Oculus platforms.
+                    </p>
+                    <div class="platform-features">
+                        <span class="feature-tag">Facebook</span>
+                        <span class="feature-tag">Instagram</span>
+                        <span class="feature-tag">WhatsApp</span>
+                    </div>
+                    <a href="https://www.facebook.com/whitehat" target="_blank" class="platform-link">Visit Program
+                        →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="tips-section">
+            <h2>💡 Getting Started Tips</h2>
+            <div class="tip-item">
+                <div class="tip-number">1</div>
+                <div class="tip-content">
+                    <h4>Start with VDP Programs</h4>
+                    <p>Vulnerability Disclosure Programs (VDPs) don't pay but have less competition. Great for building
+                        your reputation and learning.</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">2</div>
+                <div class="tip-content">
+                    <h4>Read the Scope Carefully</h4>
+                    <p>Always check what's in scope and out of scope. Testing out-of-scope assets can get you banned.
+                    </p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">3</div>
+                <div class="tip-content">
+                    <h4>Write Quality Reports</h4>
+                    <p>A well-written report with clear PoC, impact, and remediation suggestions gets accepted faster
+                        and may earn bonus.</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">4</div>
+                <div class="tip-content">
+                    <h4>Focus on Newly Launched Programs</h4>
+                    <p>New programs often have more bugs. Set up notifications and be ready to test when new programs
+                        launch.</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">5</div>
+                <div class="tip-content">
+                    <h4>Build Reputation</h4>
+                    <p>Higher reputation scores unlock private programs with less competition and higher payouts.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Happy hunting! 💰</p>
+    </footer>
+</body>
+
+</html>

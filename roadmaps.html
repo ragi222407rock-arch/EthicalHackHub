@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Career Roadmaps - Choose Your Path in Cybersecurity">
+    <title>Career Roadmaps - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .roadmap-hub {
+            padding: 8rem 0 4rem;
+            min-height: 100vh;
+        }
+
+        .hub-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .hub-intro {
+            max-width: 800px;
+            margin: 1rem auto 0;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+        }
+
+        .roadmap-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 3rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roadmap-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .roadmap-card.bug-bounty::before {
+            background: linear-gradient(90deg, var(--color-accent-cyan), var(--color-accent-green));
+        }
+
+        .roadmap-card.pentester::before {
+            background: linear-gradient(90deg, #ff4444, #ff6b6b);
+        }
+
+        .roadmap-card.ethical-hacking::before {
+            background: linear-gradient(90deg, #ffc107, #ff9800);
+        }
+
+        .roadmap-card.red-team::before {
+            background: linear-gradient(90deg, #dc143c, #8b0000);
+        }
+
+        .roadmap-card.cobalt-strike::before {
+            background: linear-gradient(90deg, #8b008b, #4b0082);
+        }
+
+        .roadmap-card.soc-analyst::before {
+            background: linear-gradient(90deg, #0066cc, #0099ff);
+        }
+
+        .roadmap-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .roadmap-card.bug-bounty:hover {
+            border-color: var(--color-accent-cyan);
+            box-shadow: 0 20px 40px rgba(0, 229, 255, 0.2);
+        }
+
+        .roadmap-card.pentester:hover {
+            border-color: #ff4444;
+            box-shadow: 0 20px 40px rgba(244, 67, 54, 0.2);
+        }
+
+        .roadmap-card.ethical-hacking:hover {
+            border-color: #ffc107;
+            box-shadow: 0 20px 40px rgba(255, 193, 7, 0.2);
+        }
+
+        .roadmap-card.red-team:hover {
+            border-color: #dc143c;
+            box-shadow: 0 20px 40px rgba(220, 20, 60, 0.3);
+        }
+
+        .roadmap-card.cobalt-strike:hover {
+            border-color: #8b008b;
+            box-shadow: 0 20px 40px rgba(139, 0, 139, 0.3);
+        }
+
+        .roadmap-card.soc-analyst:hover {
+            border-color: #0066cc;
+            box-shadow: 0 20px 40px rgba(0, 102, 204, 0.3);
+        }
+
+        .roadmap-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .roadmap-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .roadmap-card.bug-bounty .roadmap-title {
+            background: linear-gradient(90deg, var(--color-accent-cyan), var(--color-accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .roadmap-card.pentester .roadmap-title {
+            color: #ff4444;
+        }
+
+        .roadmap-card.ethical-hacking .roadmap-title {
+            background: linear-gradient(90deg, #ffc107, #ff9800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .roadmap-card.red-team .roadmap-title {
+            background: linear-gradient(90deg, #dc143c, #8b0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .roadmap-card.cobalt-strike .roadmap-title {
+            background: linear-gradient(90deg, #8b008b, #4b0082);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .roadmap-card.soc-analyst .roadmap-title {
+            background: linear-gradient(90deg, #0066cc, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .roadmap-desc {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .roadmap-features {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+
+        .roadmap-features li {
+            padding: 0.5rem 0;
+            color: var(--color-text-secondary);
+            display: flex;
+            align-items: center;
+        }
+
+        .roadmap-features li::before {
+            content: '✓';
+            margin-right: 0.75rem;
+            font-weight: 700;
+        }
+
+        .roadmap-card.bug-bounty .roadmap-features li::before {
+            color: var(--color-accent-cyan);
+        }
+
+        .roadmap-card.pentester .roadmap-features li::before {
+            color: #ff4444;
+        }
+
+        .roadmap-card.ethical-hacking .roadmap-features li::before {
+            color: #ffc107;
+        }
+
+        .roadmap-card.red-team .roadmap-features li::before {
+            color: #dc143c;
+        }
+
+        .roadmap-card.cobalt-strike .roadmap-features li::before {
+            color: #8b008b;
+        }
+
+        .roadmap-card.soc-analyst .roadmap-features li::before {
+            color: #0066cc;
+        }
+
+        .roadmap-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn-bug-bounty {
+            background: var(--color-accent-cyan);
+            color: var(--color-bg-primary);
+        }
+
+        .btn-bug-bounty:hover {
+            background: #00b8d4;
+            transform: translateY(-2px);
+        }
+
+        .btn-pentester {
+            background: #ff4444;
+            color: white;
+        }
+
+        .btn-pentester:hover {
+            background: #ff6b6b;
+            transform: translateY(-2px);
+        }
+
+        .btn-ethical {
+            background: #ffc107;
+            color: var(--color-bg-primary);
+        }
+
+        .btn-ethical:hover {
+            background: #ff9800;
+            transform: translateY(-2px);
+        }
+
+        .btn-redteam {
+            background: #dc143c;
+            color: white;
+        }
+
+        .btn-redteam:hover {
+            background: #b91039;
+            transform: translateY(-2px);
+        }
+
+        .btn-cobalt {
+            background: #8b008b;
+            color: white;
+        }
+
+        .btn-cobalt:hover {
+            background: #9932cc;
+            transform: translateY(-2px);
+        }
+
+        .btn-soc {
+            background: #0066cc;
+            color: white;
+        }
+
+        .btn-soc:hover {
+            background: #0080ff;
+            transform: translateY(-2px);
+        }
+
+        .complete-roadmap {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .roadmap-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="learn.html" class="nav-link">Learn</a>
+                <a href="roadmaps.html" class="nav-link active">Roadmaps</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="roadmap-hub">
+        <div class="container">
+            <!-- Header -->
+            <div class="hub-header">
+                <h1 class="gradient-text">🗺️ Choose Your Cybersecurity Career Path</h1>
+                <p class="hub-intro">Select the roadmap that aligns with your career goals. Each path is designed with
+                    detailed phases, timelines, tools, and certifications to guide you from beginner to professional.
+                </p>
+            </div>
+
+            <!-- Roadmap Cards -->
+            <div class="roadmap-grid">
+                <!-- Bug Bounty Hunter -->
+                <div class="roadmap-card bug-bounty">
+                    <div class="roadmap-icon">🐛</div>
+                    <h2 class="roadmap-title">Bug Bounty Hunter</h2>
+                    <p class="roadmap-desc">Find security vulnerabilities in web applications and earn bounties. Work
+                        independently on authorized platforms like HackerOne and Bugcrowd.</p>
+
+                    <ul class="roadmap-features">
+                        <li>8 structured phases</li>
+                        <li>3-5 months to first valid bug</li>
+                        <li>6-9 months to consistent earnings</li>
+                        <li>Focus: Web vulnerabilities & OWASP Top 10</li>
+                        <li>Flexible schedule & remote work</li>
+                        <li>Performance-based income</li>
+                    </ul>
+
+                    <strong style="color: var(--color-text-secondary);">Best for:</strong>
+                    <p style="color: var(--color-text-muted); margin-top: 0.5rem;">Self-motivated individuals who enjoy
+                        hunting for bugs, working independently, and want flexible schedules</p>
+
+                    <a href="bug-bounty/roadmap.html" class="roadmap-btn btn-bug-bounty">View Bug Bounty Roadmap →</a>
+                </div>
+
+                <!-- Ethical Hacking (Complete) -->
+                <div class="roadmap-card ethical-hacking">
+                    <div class="roadmap-icon">🛡️</div>
+                    <h2 class="roadmap-title">Ethical Hacking (Complete)</h2>
+                    <p class="roadmap-desc">Master all aspects of ethical hacking from foundations to advanced domains.
+                        Comprehensive path covering networking, web security, AD attacks, and more.</p>
+
+                    <ul class="roadmap-features">
+                        <li>10 comprehensive phases</li>
+                        <li>6-12 months to advanced level</li>
+                        <li>OWASP Top 10 mastery</li>
+                        <li>Focus: Network + Web + System hacking</li>
+                        <li>Career-ready skills</li>
+                        <li>Multiple specialization options</li>
+                    </ul>
+
+                    <strong style="color: var(--color-text-secondary);">Best for:</strong>
+                    <p style="color: var(--color-text-muted); margin-top: 0.5rem;">Complete beginners wanting a
+                        comprehensive foundation before choosing a specialization (Red Team, Blue Team, or Bug Bounty)
+                    </p>
+
+                    <a href="ethical-hacking/roadmap.html" class="roadmap-btn btn-ethical">View Ethical Hacking Roadmap
+                        →</a>
+                </div>
+
+                <!-- Pentester -->
+                <div class="roadmap-card pentester">
+                    <div class="roadmap-icon">🔴</div>
+                    <h2 class="roadmap-title">Penetration Tester</h2>
+                    <p class="roadmap-desc">Conduct comprehensive security assessments for organizations. Professional
+                        role with structured engagements and formal reporting.</p>
+
+                    <ul class="roadmap-features">
+                        <li>7 comprehensive phases</li>
+                        <li>OSCP certification path</li>
+                        <li>₹4-30 LPA salary range</li>
+                        <li>Focus: Networks, AD, infrastructure</li>
+                        <li>Professional corporate role</li>
+                        <li>Stable income & benefits</li>
+                    </ul>
+
+                    <strong style="color: var(--color-text-secondary);">Best for:</strong>
+                    <p style="color: var(--color-text-muted); margin-top: 0.5rem;">Those seeking structured corporate
+                        roles, comprehensive security knowledge, and professional certifications</p>
+
+                    <a href="pentester/roadmap.html" class="roadmap-btn btn-pentester">View Pentester Roadmap →</a>
+                </div>
+
+                <!-- Red Team Operator -->
+                <div class="roadmap-card red-team">
+                    <div class="roadmap-icon">🎯</div>
+                    <h2 class="roadmap-title">Red Team Operator</h2>
+                    <p class="roadmap-desc">Elite offensive security role simulating real-world adversaries. Focus on
+                        stealth, evasion, persistence, and bypassing enterprise defenses.</p>
+
+                    <ul class="roadmap-features">
+                        <li>8 advanced phases (Mindset → Reporting)</li>
+                        <li>6-9 months to Junior Red Team</li>
+                        <li>Focus: AD attacks, C2, OPSEC, evasion</li>
+                        <li>Master MITRE ATT&CK framework</li>
+                        <li>₹8-50 LPA salary range</li>
+                        <li>Elite tier security role</li>
+                    </ul>
+
+                    <strong style="color: var(--color-text-secondary);">Best for:</strong>
+                    <p style="color: var(--color-text-muted); margin-top: 0.5rem;">Advanced practitioners who want to
+                        think like real attackers, master Active Directory, and work in offensive security teams at top
+                        organizations</p>
+
+                    <a href="red-team/roadmap.html" class="roadmap-btn btn-redteam">View Red Team Roadmap →</a>
+                </div>
+
+                <!-- Cobalt Strike Deep-Dive -->
+                <div class="roadmap-card cobalt-strike">
+                    <div class="roadmap-icon">⚔️</div>
+                    <h2 class="roadmap-title">Cobalt Strike Deep-Dive</h2>
+                    <p class="roadmap-desc">Master the industry-standard C2 framework used in elite red team operations.
+                        From basics to advanced evasion and malleable C2 profiles.</p>
+
+                    <ul class="roadmap-features">
+                        <li>11 specialized phases (Zero → Expert)</li>
+                        <li>1 month to CS Beginner</li>
+                        <li>4-6 months to Job-ready</li>
+                        <li>Focus: C2, Beacon, OPSEC, Malleable profiles</li>
+                        <li>Authorized red team engagements only</li>
+                        <li>Industry-standard tool mastery</li>
+                    </ul>
+
+                    <strong style="color: var(--color-text-secondary);">Best for:</strong>
+                    <p style="color: var(--color-text-muted); margin-top: 0.5rem;">Red teamers who want to master Cobalt
+                        Strike from fundamentals to advanced adversary simulation, evasion techniques, and professional
+                        reporting</p>
+
+                    <a href="cobalt-strike/roadmap.html" class="roadmap-btn btn-cobalt">View Cobalt Strike Roadmap →</a>
+                </div>
+
+                <!-- SOC Analyst (Blue Team) -->
+                <div class="roadmap-card soc-analyst">
+                    <div class="roadmap-icon">🛡️</div>
+                    <h2 class="roadmap-title">SOC Analyst (Blue Team)</h2>
+                    <p class="roadmap-desc">Defensive security role monitoring threats 24×7. Perfect entry point to
+                        cybersecurity with clear growth path from L1 → L2 → L3.</p>
+
+                    <ul class="roadmap-features">
+                        <li>6 progressive phases (L1 → L3)</li>
+                        <li>0-6 months to SOC L1</li>
+                        <li>2+ years to SOC L3/DFIR</li>
+                        <li>Focus: SIEM, incident response, threat hunting</li>
+                        <li>In-demand entry-level role</li>
+                        <li>Corporate stability + benefits</li>
+                    </ul>
+
+                    <strong style="color: var(--color-text-secondary);">Best for:</strong>
+                    <p style="color: var(--color-text-muted); margin-top: 0.5rem;">Beginners wanting a structured entry
+                        into cybersecurity with defensive security focus, monitoring alerts, investigating incidents,
+                        and growing toward DFIR or threat hunting</p>
+
+                    <a href="soc-analyst/roadmap.html" class="roadmap-btn btn-soc">View SOC Analyst Roadmap →</a>
+                </div>
+            </div>
+
+            <!-- Complete Roadmap -->
+            <div class="complete-roadmap">
+                <h3 style="color: var(--color-accent-cyan); margin-bottom: 1rem;">🛡️ Not Sure Which Path?</h3>
+                <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">View our complete ethical hacking
+                    roadmap covering all fundamentals, then choose your specialization</p>
+                <a href="ethical-hacking/roadmap.html" class="btn btn-secondary">View Complete Roadmap</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Your career path starts here</p>
+            </div>
+            <div class="footer-section">
+                <h4>Career Paths</h4>
+                <a href="ethical-hacking/roadmap.html">Ethical Hacking</a>
+                <a href="bug-bounty/roadmap.html">Bug Bounty Hunter</a>
+                <a href="pentester/roadmap.html">Pentester</a>
+                <a href="red-team/roadmap.html">Red Team</a>
+                <a href="cobalt-strike/roadmap.html">Cobalt Strike</a>
+                <a href="soc-analyst/roadmap.html">SOC Analyst</a>
+                <a href="complete-roadmap.html">Complete Roadmap</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

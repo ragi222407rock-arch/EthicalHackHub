@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cryptography Interview Questions & Answers - Basic to Advanced">
+    <title>Cryptography Interview Questions - EthicalHackHub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .questions-hero {
+            padding: 10rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 165, 0, 0.05) 100%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 2rem;
+            color: #ffd700;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffd700, #ffa500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            color: var(--color-text-secondary);
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 4rem 0 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .qa-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .qa-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #ffd700;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .qa-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.15);
+        }
+
+        .question {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .question-number {
+            color: #ffd700;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .answer-label {
+            color: #ffd700;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .answer {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .answer ul {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .answer li {
+            margin: 0.5rem 0;
+        }
+
+        .answer strong {
+            color: var(--color-text-primary);
+        }
+
+        .comparison-grid {
+            background: rgba(255, 215, 0, 0.05);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .comparison-item {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comparison-item:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-label {
+            color: #ffd700;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .comparison-value {
+            color: var(--color-text-secondary);
+        }
+
+        .crypto-goals {
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 3px solid #ffd700;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .crypto-goals ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .crypto-goals li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .algorithm-box {
+            background: rgba(255, 165, 0, 0.1);
+            border-left: 3px solid #ffa500;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .algorithm-box ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .algorithm-box li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .attack-warning {
+            background: rgba(244, 67, 54, 0.1);
+            border-left: 3px solid #f44336;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .hash-properties {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 3px solid #4caf50;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .hash-properties ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .hash-properties li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .signature-steps {
+            background: rgba(156, 39, 176, 0.1);
+            border-left: 3px solid #9c27b0;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .signature-steps ol {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .signature-steps li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1), rgba(0, 229, 255, 0.05));
+            border: 2px solid rgba(0, 255, 135, 0.3);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .tips-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent-green);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            padding: 0.75rem 0;
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .tips-list li::before {
+            content: '✔';
+            color: var(--color-accent-green);
+            font-weight: 700;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 215, 0, 0.2);
+            border-radius: 0.5rem;
+            color: #ffd700;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .level-badge.intermediate {
+            background: rgba(255, 165, 0, 0.2);
+            color: #ffa500;
+        }
+
+        .level-badge.advanced {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .question {
+                font-size: 1.2rem;
+            }
+
+            .comparison-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../learn.html" class="nav-link">Learn</a>
+                <a href="../roadmaps.html" class="nav-link">Roadmaps</a>
+                <a href="../dashboard.html" class="nav-link active">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='../login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="questions-hero">
+        <div class="container">
+            <div class="hero-badge">🔐 ENCRYPTION / SECURITY FUNDAMENTALS</div>
+            <h1 class="hero-title">Cryptography Interview Questions</h1>
+            <p class="hero-subtitle">
+                From basic → advanced → security-practical. Exactly what's asked in cybersecurity, pentest, SOC, and red
+                team interviews.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <!-- Basic Level -->
+            <div class="section-header">
+                <span class="level-badge">BASIC LEVEL (FOUNDATION)</span>
+                <h2 class="section-title">🔰 Cryptography Fundamentals</h2>
+                <p class="section-desc">Essential concepts everyone should know</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 1 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣</span>
+                        <span>What is Cryptography?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Cryptography is the practice of securing information by converting it into an unreadable format
+                        using mathematical techniques.
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣</span>
+                        <span>Goals of Cryptography?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="crypto-goals">
+                            <ul>
+                                <li>Confidentiality</li>
+                                <li>Integrity</li>
+                                <li>Authentication</li>
+                                <li>Non-repudiation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣</span>
+                        <span>What is Plaintext and Ciphertext?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <div class="comparison-label">Plaintext:</div>
+                                <div class="comparison-value">Original readable data</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Ciphertext:</div>
+                                <div class="comparison-value">Encrypted unreadable data</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">4️⃣</span>
+                        <span>What is Encryption and Decryption?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <div class="comparison-label">Encryption:</div>
+                                <div class="comparison-value">Plaintext → Ciphertext</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Decryption:</div>
+                                <div class="comparison-value">Ciphertext → Plaintext</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">5️⃣</span>
+                        <span>What is a Key in Cryptography?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        A value used with an algorithm to encrypt and decrypt data.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Symmetric Cryptography -->
+            <div class="section-header">
+                <span class="level-badge">SYMMETRIC CRYPTOGRAPHY</span>
+                <h2 class="section-title">🟡 Symmetric Encryption</h2>
+                <p class="section-desc">Same key for encryption and decryption</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 6 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">6️⃣</span>
+                        <span>What is Symmetric Encryption?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Same key is used for encryption and decryption.
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">7️⃣</span>
+                        <span>Examples of Symmetric Algorithms?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="algorithm-box">
+                            <ul>
+                                <li>AES</li>
+                                <li>DES</li>
+                                <li>3DES</li>
+                                <li>Blowfish</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">8️⃣</span>
+                        <span>Advantages & Disadvantages of Symmetric Crypto?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <strong>Pros:</strong> Fast, efficient<br>
+                        <strong>Cons:</strong> Key distribution problem
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">9️⃣</span>
+                        <span>What is AES?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Advanced Encryption Standard using block size 128-bit and key sizes 128/192/256.
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">🔟</span>
+                        <span>What is Block Cipher vs Stream Cipher?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <div class="comparison-label">Block Cipher:</div>
+                                <div class="comparison-value">Encrypts fixed-size blocks</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Stream Cipher:</div>
+                                <div class="comparison-value">Encrypts bit/byte streams</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asymmetric Cryptography -->
+            <div class="section-header">
+                <span class="level-badge intermediate">ASYMMETRIC CRYPTOGRAPHY</span>
+                <h2 class="section-title">🟢 Asymmetric Encryption</h2>
+                <p class="section-desc">Public key encryption</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 11 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣1️⃣</span>
+                        <span>What is Asymmetric Encryption?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Uses a public key for encryption and private key for decryption.
+                    </div>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣2️⃣</span>
+                        <span>Examples of Asymmetric Algorithms?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="algorithm-box">
+                            <ul>
+                                <li>RSA</li>
+                                <li>ECC</li>
+                                <li>DSA</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣3️⃣</span>
+                        <span>Why is Asymmetric Crypto Slower?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Due to complex mathematical operations.
+                    </div>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣4️⃣</span>
+                        <span>What is RSA?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        An algorithm based on the difficulty of factoring large prime numbers.
+                    </div>
+                </div>
+
+                <!-- Question 15 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣5️⃣</span>
+                        <span>What is ECC?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Elliptic Curve Cryptography offering same security with smaller keys.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hash Functions -->
+            <div class="section-header">
+                <span class="level-badge intermediate">HASH FUNCTIONS</span>
+                <h2 class="section-title">🔵 Hash Functions</h2>
+                <p class="section-desc">One-way cryptographic functions</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 16 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣6️⃣</span>
+                        <span>What is Hashing?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        One-way function converting data into fixed-length output.
+                    </div>
+                </div>
+
+                <!-- Question 17 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣7️⃣</span>
+                        <span>Properties of a Good Hash Function?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="hash-properties">
+                            <ul>
+                                <li>Deterministic</li>
+                                <li>Collision resistant</li>
+                                <li>Pre-image resistant</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 18 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣8️⃣</span>
+                        <span>Common Hash Algorithms?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="algorithm-box">
+                            <ul>
+                                <li>SHA-256</li>
+                                <li>SHA-3</li>
+                                <li>MD5 (broken)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 19 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣9️⃣</span>
+                        <span>Difference between Hashing and Encryption?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <div class="comparison-label">Hashing:</div>
+                                <div class="comparison-value">One-way</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Encryption:</div>
+                                <div class="comparison-value">Two-way</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Digital Signatures & PKI -->
+            <div class="section-header">
+                <h2 class="section-title">🟣 Digital Signatures & PKI</h2>
+                <p class="section-desc">Authentication and trust mechanisms</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 20 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣0️⃣</span>
+                        <span>What is a Digital Signature?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Cryptographic technique to verify authenticity and integrity.
+                    </div>
+                </div>
+
+                <!-- Question 21 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣1️⃣</span>
+                        <span>How Digital Signatures Work?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="signature-steps">
+                            <ol>
+                                <li>Hash data</li>
+                                <li>Encrypt hash using private key</li>
+                                <li>Verify using public key</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 22 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣2️⃣</span>
+                        <span>What is PKI?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Public Key Infrastructure manages digital certificates.
+                    </div>
+                </div>
+
+                <!-- Question 23 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣3️⃣</span>
+                        <span>What is a Certificate Authority (CA)?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Trusted entity that issues digital certificates.
+                    </div>
+                </div>
+
+                <!-- Question 24 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣4️⃣</span>
+                        <span>What is SSL/TLS?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Protocols for secure communication over networks.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attacks & Weaknesses -->
+            <div class="section-header">
+                <span class="level-badge advanced">ATTACKS & WEAKNESSES</span>
+                <h2 class="section-title">🔴 Attacks & Weaknesses (Interview Favorite)</h2>
+                <p class="section-desc">Understanding cryptographic vulnerabilities</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 25 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣5️⃣</span>
+                        <span>What is Brute Force Attack?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Trying all possible keys.
+                    </div>
+                </div>
+
+                <!-- Question 26 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣6️⃣</span>
+                        <span>What is Rainbow Table Attack?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Precomputed hashes used to crack passwords.
+                    </div>
+                </div>
+
+                <!-- Question 27 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣7️⃣</span>
+                        <span>What is Man-in-the-Middle Attack?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Attacker intercepts communication.
+                    </div>
+                </div>
+
+                <!-- Question 28 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣8️⃣</span>
+                        <span>What is Replay Attack?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Reusing captured authentication data.
+                    </div>
+                </div>
+
+                <!-- Question 29 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣9️⃣</span>
+                        <span>Why is MD5 considered insecure?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="attack-warning">
+                            Due to collision vulnerabilities.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-World & Scenario Questions -->
+            <div class="section-header">
+                <h2 class="section-title">🟠 Real-World & Scenario Questions</h2>
+                <p class="section-desc">Practical cryptography applications</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 30 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣0️⃣</span>
+                        <span>Why use HTTPS instead of HTTP?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        HTTPS encrypts data using TLS.
+                    </div>
+                </div>
+
+                <!-- Question 31 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣1️⃣</span>
+                        <span>How are passwords securely stored?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Using salted hash (bcrypt, Argon2).
+                    </div>
+                </div>
+
+                <!-- Question 32 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣2️⃣</span>
+                        <span>What is Salt?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Random value added before hashing to prevent rainbow attacks.
+                    </div>
+                </div>
+
+                <!-- Question 33 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣3️⃣</span>
+                        <span>What is Key Exchange?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Securely sharing cryptographic keys (Diffie-Hellman).
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced / Red Team Angle -->
+            <div class="section-header">
+                <span class="level-badge advanced">ADVANCED / RED TEAM</span>
+                <h2 class="section-title">🔥 Advanced / Red Team Angle</h2>
+                <p class="section-desc">Expert-level cryptographic concepts</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 34 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣4️⃣</span>
+                        <span>What is Diffie-Hellman?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Method to exchange keys over insecure channels.
+                    </div>
+                </div>
+
+                <!-- Question 35 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣5️⃣</span>
+                        <span>What is Perfect Forward Secrecy?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Compromise of one key doesn't affect past sessions.
+                    </div>
+                </div>
+
+                <!-- Question 36 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣6️⃣</span>
+                        <span>What is Padding Oracle Attack?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Exploiting padding validation leaks.
+                    </div>
+                </div>
+
+                <!-- Question 37 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣7️⃣</span>
+                        <span>What is Weak Random Number Generation?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Predictable randomness leading to key compromise.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interview Tips -->
+            <div class="tips-section">
+                <h2 class="tips-title">🧠 INTERVIEW TIPS</h2>
+                <ul class="tips-list">
+                    <li>Focus on concept + real use</li>
+                    <li>Mention attacks & mitigations</li>
+                    <li>Don't say "encryption = hashing" ❌</li>
+                    <li>Be clear with examples</li>
+                </ul>
+            </div>
+
+            <!-- Back Button -->
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="index.html" class="btn btn-primary">← Back to Interview Questions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Your career path starts here</p>
+            </div>
+            <div class="footer-section">
+                <h4>Interview Prep</h4>
+                <a href="index.html">All Categories</a>
+                <a href="cryptography.html">Cryptography</a>
+                <a href="web-security.html">Web Security</a>
+                <a href="networking.html">Networking</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="../disclaimer.html">Disclaimer</a>
+                <a href="../terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

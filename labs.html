@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Practice ethical hacking with hands-on labs and vulnerable machines.">
+    <title>Labs & Practice - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Top Header -->
+    <header class="header" id="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+
+            <nav class="nav" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="learn.html" class="nav-link">Learn</a>
+                <a href="labs.html" class="nav-link active">Labs</a>
+                <a href="tools.html" class="nav-link">Tools</a>
+                <a href="blogs.html" class="nav-link">Blogs</a>
+                <a href="roadmaps.html" class="nav-link">Roadmap</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <button class="btn-login" id="btn-login" onclick="window.location.href='login.html'">Login</button>
+
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Legal Warning Banner -->
+    <div class="warning-banner">
+        <div class="container">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                    stroke="currentColor" stroke-width="2" />
+            </svg>
+            <p><strong>LEGAL NOTICE:</strong> All labs are for educational purposes only. Only practice on authorized
+                machines. Unauthorized access is illegal.</p>
+        </div>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1 class="page-title">Hands-On <span class="gradient-text">Labs</span></h1>
+            <p class="page-subtitle">Practice your skills in safe, legal environments</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All Labs</button>
+                <button class="filter-btn" data-filter="easy">Easy</button>
+                <button class="filter-btn" data-filter="medium">Medium</button>
+                <button class="filter-btn" data-filter="hard">Hard</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Labs Grid -->
+    <section class="content-section">
+        <div class="container">
+            <div class="labs-grid">
+                <!-- Easy Lab -->
+                <div class="lab-card" data-difficulty="easy">
+                    <div class="lab-difficulty easy">Easy</div>
+                    <h3>Basic Web Exploitation</h3>
+                    <p>Practice common web vulnerabilities like XSS, SQL injection, and command injection in a safe
+                        environment.</p>
+                    <div class="lab-stats">
+                        <span>⏱️ 2-3 hours</span>
+                        <span>👥 1,234 completed</span>
+                    </div>
+                    <div class="lab-tags">
+                        <span class="tag">Web</span>
+                        <span class="tag">OWASP</span>
+                        <span class="tag">Beginner</span>
+                    </div>
+                    <button class="btn btn-primary btn-full">Start Lab</button>
+                </div>
+
+                <div class="lab-card" data-difficulty="easy">
+                    <div class="lab-difficulty easy">Easy</div>
+                    <h3>Linux Privilege Escalation Basics</h3>
+                    <p>Learn fundamental techniques for escalating privileges on Linux systems.</p>
+                    <div class="lab-stats">
+                        <span>⏱️ 1-2 hours</span>
+                        <span>👥 987 completed</span>
+                    </div>
+                    <div class="lab-tags">
+                        <span class="tag">Linux</span>
+                        <span class="tag">PrivEsc</span>
+                        <span class="tag">Beginner</span>
+                    </div>
+                    <button class="btn btn-primary btn-full">Start Lab</button>
+                </div>
+
+                <!-- Medium Labs -->
+                <div class="lab-card" data-difficulty="medium">
+                    <div class="lab-difficulty medium">Medium</div>
+                    <h3>Active Directory Enumeration</h3>
+                    <p>Practice enumeration techniques on Active Directory environments and identify attack paths.</p>
+                    <div class="lab-stats">
+                        <span>⏱️ 4-5 hours</span>
+                        <span>👥 654 completed</span>
+                    </div>
+                    <div class="lab-tags">
+                        <span class="tag">AD</span>
+                        <span class="tag">Windows</span>
+                        <span class="tag">Intermediate</span>
+                    </div>
+                    <button class="btn btn-primary btn-full">Start Lab</button>
+                </div>
+
+                <div class="lab-card" data-difficulty="medium">
+                    <div class="lab-difficulty medium">Medium</div>
+                    <h3>API Security Testing</h3>
+                    <p>Discover and exploit vulnerabilities in REST APIs, GraphQL, and authentication mechanisms.</p>
+                    <div class="lab-stats">
+                        <span>⏱️ 3-4 hours</span>
+                        <span>👥 542 completed</span>
+                    </div>
+                    <div class="lab-tags">
+                        <span class="tag">API</span>
+                        <span class="tag">Web</span>
+                        <span class="tag">Intermediate</span>
+                    </div>
+                    <button class="btn btn-primary btn-full">Start Lab</button>
+                </div>
+
+                <div class="lab-card" data-difficulty="medium">
+                    <div class="lab-difficulty medium">Medium</div>
+                    <h3>Network Penetration Testing</h3>
+                    <p>Scan, enumerate, and exploit network services using Nmap, Metasploit, and custom scripts.</p>
+                    <div class="lab-stats">
+                        <span>⏱️ 5-6 hours</span>
+                        <span>👥 789 completed</span>
+                    </div>
+                    <div class="lab-tags">
+                        <span class="tag">Network</span>
+                        <span class="tag">Metasploit</span>
+                        <span class="tag">Intermediate</span>
+                    </div>
+                    <button class="btn btn-primary btn-full">Start Lab</button>
+                </div>
+
+                <!-- Hard Labs -->
+                <div class="lab-card" data-difficulty="hard">
+                    <div class="lab-difficulty hard">Hard</div>
+                    <h3>Advanced Active Directory Attacks</h3>
+                    <p>Full Active Directory compromise using Kerberos attacks, delegation abuse, and persistence
+                        techniques.</p>
+                    <div class="lab-stats">
+                        <span>⏱️ 8-10 hours</span>
+                        <span>👥 234 completed</span>
+                    </div>
+                    <div class="lab-tags">
+                        <span class="tag">AD</span>
+                        <span class="tag">RedTeam</span>
+                        <span class="tag">Advanced</span>
+                    </div>
+                    <button class="btn btn-primary btn-full">Start Lab</button>
+                </div>
+
+                <div class="lab-card" data-difficulty="hard">
+                    <div class="lab-difficulty hard">Hard</div>
+                    <h3>Full Stack Web Exploitation</h3>
+                    <p>Chain multiple vulnerabilities together for complete application compromise in a realistic
+                        scenario.</p>
+                    <div class="lab-stats">
+                        <span>⏱️ 6-8 hours</span>
+                        <span>👥 312 completed</span>
+                    </div>
+                    <div class="lab-tags">
+                        <span class="tag">Web</span>
+                        <span class="tag">ChainExploit</span>
+                        <span class="tag">Advanced</span>
+                    </div>
+                    <button class="btn btn-primary btn-full">Start Lab</button>
+                </div>
+
+                <div class="lab-card" data-difficulty="hard">
+                    <div class="lab-difficulty hard">Hard</div>
+                    <h3>Red Team Simulation</h3>
+                    <p>Complete red team engagement: reconnaissance, initial access, lateral movement, and data
+                        exfiltration.</p>
+                    <div class="lab-stats">
+                        <span>⏱️ 12-15 hours</span>
+                        <span>👥 156 completed</span>
+                    </div>
+                    <div class="lab-tags">
+                        <span class="tag">RedTeam</span>
+                        <span class="tag">FullChain</span>
+                        <span class="tag">Expert</span>
+                    </div>
+                    <button class="btn btn-primary btn-full">Start Lab</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Walkthrough Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Need Help?</h2>
+            <p>Check out our detailed walkthroughs and write-ups for each lab</p>
+            <button class="btn btn-secondary">View Walkthroughs</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>EthicalHackHub</h4>
+                    <p>Empowering the next generation of cybersecurity professionals through ethical, practical, and
+                        accessible education.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="learn.html">Courses</a></li>
+                        <li><a href="blogs.html">Blog</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="tools.html">Tools</a></li>
+                        <li><a href="roadmaps.html">Learning Path</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Discord">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="contact-email">contact@ethicalhackhub.com</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 EthicalHackHub. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <span>•</span>
+                    <a href="terms.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

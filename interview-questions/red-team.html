@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Red Team Operations Interview Questions & Answers - Advanced Level">
+    <title>Red Team Operations Interview Questions - EthicalHackHub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .questions-hero {
+            padding: 10rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.15) 0%, rgba(178, 34, 34, 0.08) 100%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(139, 0, 0, 0.2);
+            border: 1px solid rgba(139, 0, 0, 0.4);
+            border-radius: 2rem;
+            color: #ff4444;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #8b0000, #b22222);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            color: var(--color-text-secondary);
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 4rem 0 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff4444;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .qa-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .qa-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #8b0000;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .qa-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.2);
+        }
+
+        .question {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .question-number {
+            color: #ff4444;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .answer-label {
+            color: #ff4444;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .answer {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .answer ul {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .answer li {
+            margin: 0.5rem 0;
+        }
+
+        .answer strong {
+            color: var(--color-text-primary);
+        }
+
+        .comparison-table {
+            background: rgba(139, 0, 0, 0.1);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            background: rgba(139, 0, 0, 0.3);
+            color: #ff4444;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            border-bottom: 2px solid rgba(139, 0, 0, 0.5);
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--color-text-secondary);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .techniques-box {
+            background: rgba(255, 68, 68, 0.1);
+            border-left: 3px solid #ff4444;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .techniques-box ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .techniques-box li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .attack-chain {
+            background: rgba(178, 34, 34, 0.1);
+            border: 2px solid rgba(178, 34, 34, 0.3);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .attack-chain ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .attack-chain li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .scenario-card {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.15), rgba(178, 34, 34, 0.08));
+            border: 2px solid rgba(139, 0, 0, 0.4);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .scenario-question {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ff6b6b;
+            margin-bottom: 1.5rem;
+        }
+
+        .certs-box {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(46, 125, 50, 0.05));
+            border: 2px solid rgba(76, 175, 80, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .certs-title {
+            color: #4caf50;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .certs-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .cert-badge {
+            padding: 0.75rem 1.5rem;
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.4);
+            border-radius: 0.5rem;
+            color: #4caf50;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1), rgba(0, 229, 255, 0.05));
+            border: 2px solid rgba(0, 255, 135, 0.3);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .tips-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent-green);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .category-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(139, 0, 0, 0.2);
+            border-radius: 0.5rem;
+            color: #ff4444;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .category-badge.intermediate {
+            background: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+        }
+
+        .category-badge.advanced {
+            background: rgba(139, 0, 0, 0.3);
+            color: #ff6b6b;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .question {
+                font-size: 1.2rem;
+            }
+
+            .comparison-table {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../learn.html" class="nav-link">Learn</a>
+                <a href="../roadmaps.html" class="nav-link">Roadmaps</a>
+                <a href="../dashboard.html" class="nav-link active">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='../login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="questions-hero">
+        <div class="container">
+            <div class="hero-badge">🎯 ADVERSARY SIMULATION / ADVANCED OFFENSIVE</div>
+            <h1 class="hero-title">Red Team Operations Interview Questions</h1>
+            <p class="hero-subtitle">
+                Real-world, offensive, enterprise-level questions for Red Team / Advanced Pentester / Adversary
+                Simulation roles.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <!-- Foundation -->
+            <div class="section-header">
+                <span class="category-badge">FOUNDATION (MUST-KNOW)</span>
+                <h2 class="section-title">🔰 Red Team Fundamentals</h2>
+                <p class="section-desc">Core concepts that differentiate Red Teams from traditional pentesting</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 1 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣</span>
+                        <span>What is Red Teaming?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Red Teaming is a full-scope adversary simulation that emulates real attackers to test an
+                        organization's detection, response, and resilience—not just find vulnerabilities.
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣</span>
+                        <span>Difference between Red Team and Pentesting?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Pentesting</th>
+                                        <th>Red Team</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Finds vulnerabilities</td>
+                                        <td>Tests detection & response</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Short-term</td>
+                                        <td>Long-term campaign</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Scope-limited</td>
+                                        <td>Goal-driven</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Blue team knows</td>
+                                        <td>Blue team usually unaware</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣</span>
+                        <span>What is Adversary Emulation?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Mimicking real threat actors (APT groups) using known TTPs based on MITRE ATT&CK.
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">4️⃣</span>
+                        <span>What is MITRE ATT&CK?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        A framework that maps attacker tactics and techniques across the attack lifecycle.
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">5️⃣</span>
+                        <span>What is Rules of Engagement (RoE)?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Legal and operational boundaries defining allowed techniques, timelines, and targets.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Initial Access -->
+            <div class="section-header">
+                <span class="category-badge intermediate">INITIAL ACCESS</span>
+                <h2 class="section-title">🟡 Initial Access Techniques</h2>
+                <p class="section-desc">Getting your first foothold in the target environment</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 6 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">6️⃣</span>
+                        <span>Common Initial Access Techniques?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="techniques-box">
+                            <ul>
+                                <li>Phishing</li>
+                                <li>Exploiting public-facing apps</li>
+                                <li>Valid account abuse</li>
+                                <li>Supply chain compromise</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">7️⃣</span>
+                        <span>Difference between Spear Phishing and Whaling?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li><strong>Spear phishing:</strong> Targets individuals</li>
+                            <li><strong>Whaling:</strong> Targets executives</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">8️⃣</span>
+                        <span>What is Payload Delivery?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        The method used to deliver malware or implants (email, macro, USB, exploit).
+                    </div>
+                </div>
+            </div>
+
+            <!-- Execution & Persistence -->
+            <div class="section-header">
+                <span class="category-badge advanced">EXECUTION & PERSISTENCE</span>
+                <h2 class="section-title">🔵 Execution & Persistence</h2>
+                <p class="section-desc">Running code and maintaining access</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 9 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">9️⃣</span>
+                        <span>What is Living Off the Land (LOLBins)?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Using legitimate system tools (PowerShell, WMI) to evade detection.
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">🔟</span>
+                        <span>What is Persistence?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Maintaining access after reboot or credential change.
+                    </div>
+                </div>
+
+                <!-- Question 11 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣1️⃣</span>
+                        <span>Common Persistence Techniques?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="techniques-box">
+                            <ul>
+                                <li>Registry Run keys</li>
+                                <li>Scheduled tasks</li>
+                                <li>Startup folders</li>
+                                <li>Services</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Privilege Escalation -->
+            <div class="section-header">
+                <h2 class="section-title">🟣 Privilege Escalation</h2>
+                <p class="section-desc">Gaining higher-level access</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 12 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣2️⃣</span>
+                        <span>Difference between Vertical & Horizontal Privilege Escalation?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li><strong>Vertical:</strong> User → Admin</li>
+                            <li><strong>Horizontal:</strong> User → Another user</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣3️⃣</span>
+                        <span>Windows Privilege Escalation Techniques?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="techniques-box">
+                            <ul>
+                                <li>Unquoted service paths</li>
+                                <li>Weak service permissions</li>
+                                <li>Token impersonation</li>
+                                <li>Kernel exploits</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Credential Access -->
+            <div class="section-header">
+                <h2 class="section-title">🔴 Credential Access</h2>
+                <p class="section-desc">Stealing and abusing credentials</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 14 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣4️⃣</span>
+                        <span>What is LSASS?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Windows process storing credentials in memory.
+                    </div>
+                </div>
+
+                <!-- Question 15 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣5️⃣</span>
+                        <span>What is Credential Dumping?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Extracting passwords, hashes, or tickets from memory or disk.
+                    </div>
+                </div>
+
+                <!-- Question 16 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣6️⃣</span>
+                        <span>Difference: Pass-the-Hash vs Pass-the-Ticket?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li><strong>PtH:</strong> Uses NTLM hashes</li>
+                            <li><strong>PtT:</strong> Uses Kerberos tickets</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lateral Movement -->
+            <div class="section-header">
+                <h2 class="section-title">🔵 Lateral Movement</h2>
+                <p class="section-desc">Moving through the network</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 17 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣7️⃣</span>
+                        <span>What is Lateral Movement?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Moving from one compromised system to another inside a network.
+                    </div>
+                </div>
+
+                <!-- Question 18 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣8️⃣</span>
+                        <span>Common Lateral Movement Tools?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="techniques-box">
+                            <ul>
+                                <li>PsExec</li>
+                                <li>WMI</li>
+                                <li>RDP</li>
+                                <li>SMB</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Command & Control -->
+            <div class="section-header">
+                <h2 class="section-title">🟢 Command & Control (C2)</h2>
+                <p class="section-desc">Managing compromised systems</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 19 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣9️⃣</span>
+                        <span>What is C2 Infrastructure?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Servers used to send commands and receive data from compromised systems.
+                    </div>
+                </div>
+
+                <!-- Question 20 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣0️⃣</span>
+                        <span>How do Red Teams evade C2 detection?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="techniques-box">
+                            <ul>
+                                <li>Domain fronting</li>
+                                <li>HTTPS traffic</li>
+                                <li>Beacon jitter</li>
+                                <li>DNS tunneling</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Defense Evasion -->
+            <div class="section-header">
+                <h2 class="section-title">🟠 Defense Evasion</h2>
+                <p class="section-desc">Bypassing security controls</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 21 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣1️⃣</span>
+                        <span>What is EDR Evasion?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Bypassing endpoint detection systems using obfuscation or LOLBins.
+                    </div>
+                </div>
+
+                <!-- Question 22 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣2️⃣</span>
+                        <span>What is AMSI Bypass?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Disabling or bypassing PowerShell script scanning.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Directory Attacks -->
+            <div class="section-header">
+                <h2 class="section-title">🔥 Active Directory Attacks (VERY IMPORTANT)</h2>
+                <p class="section-desc">Critical AD exploitation techniques</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 23 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣3️⃣</span>
+                        <span>What is Kerberoasting?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Extracting service account hashes for offline cracking.
+                    </div>
+                </div>
+
+                <!-- Question 24 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣4️⃣</span>
+                        <span>What is Golden Ticket?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Forged Kerberos ticket granting domain admin access.
+                    </div>
+                </div>
+
+                <!-- Question 25 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣5️⃣</span>
+                        <span>What is DCSync?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Simulating domain controller behavior to extract password hashes.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Impact & Objectives -->
+            <div class="section-header">
+                <h2 class="section-title">🧠 Impact & Objectives</h2>
+                <p class="section-desc">Red Team goals and outcomes</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 26 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣6️⃣</span>
+                        <span>What are typical Red Team objectives?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="attack-chain">
+                            <ul>
+                                <li>Domain Admin</li>
+                                <li>Data exfiltration</li>
+                                <li>Persistence</li>
+                                <li>Business impact simulation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 27 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣7️⃣</span>
+                        <span>What is Data Exfiltration?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Stealing sensitive data stealthily without detection.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reporting & Metrics -->
+            <div class="section-header">
+                <h2 class="section-title">📊 Reporting & Metrics</h2>
+                <p class="section-desc">Documentation and collaboration</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 28 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣8️⃣</span>
+                        <span>What should a Red Team report include?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="attack-chain">
+                            <ul>
+                                <li>Attack timeline</li>
+                                <li>Techniques used</li>
+                                <li>Detection gaps</li>
+                                <li>Blue team response</li>
+                                <li>Recommendations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 29 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣9️⃣</span>
+                        <span>What is Purple Teaming?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Collaboration between Red and Blue teams to improve defenses.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ethics & Legal -->
+            <div class="section-header">
+                <h2 class="section-title">⚖️ Ethics & Legal</h2>
+                <p class="section-desc">Staying within boundaries</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 30 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣0️⃣</span>
+                        <span>Why is stealth important in Red Teaming?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        To test real detection capabilities without alerting defenders.
+                    </div>
+                </div>
+
+                <!-- Question 31 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣1️⃣</span>
+                        <span>What happens if Blue Team detects you?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Document detection, adapt tactics, and continue within RoE.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenario-Based Questions -->
+            <div class="section-header">
+                <h2 class="section-title">🔥 Scenario-Based Questions</h2>
+                <p class="section-desc">Real-world Red Team situations</p>
+            </div>
+
+            <div class="qa-container">
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: You get domain user creds. What next?</div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Enumerate AD</li>
+                            <li>Check privileges</li>
+                            <li>Attempt Kerberoasting</li>
+                            <li>Move laterally</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: EDR blocks your payload. What do you do?</div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Switch to LOLBins</li>
+                            <li>Obfuscate scripts</li>
+                            <li>Change execution method</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="certs-box">
+                <div class="certs-title">🧠 CERTIFICATIONS INTERVIEWERS LOVE</div>
+                <div class="certs-list">
+                    <span class="cert-badge">OSCP</span>
+                    <span class="cert-badge">CRTO</span>
+                    <span class="cert-badge">CRTE</span>
+                    <span class="cert-badge">OSEP</span>
+                    <span class="cert-badge">Red Team Labs</span>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="index.html" class="btn btn-primary">← Back to Interview Questions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Your career path starts here</p>
+            </div>
+            <div class="footer-section">
+                <h4>Interview Prep</h4>
+                <a href="index.html">All Categories</a>
+                <a href="red-team.html">Red Team</a>
+                <a href="pentesting.html">Pentesting</a>
+                <a href="ethical-hacking.html">Ethical Hacking</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="../disclaimer.html">Disclaimer</a>
+                <a href="../terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

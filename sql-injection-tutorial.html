@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Guide to SQL Injection - EthicalHackHub</title>
+    <meta name="description"
+        content="Learn SQL Injection attacks - how they work, types, testing methodology, prevention techniques, and defensive security practices.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .tutorial-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #2e1a1a 60%, #1a1a2e 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            position: relative;
+        }
+
+        .tutorial-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M25 0L50 25L25 50L0 25z' fill='%23ff4757' fill-opacity='0.02'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .tutorial-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #ff4757, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .tutorial-hero .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .tutorial-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .legal-warning {
+            background: linear-gradient(145deg, rgba(255, 71, 87, 0.15), rgba(255, 107, 107, 0.15));
+            border: 2px solid #ff4757;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .legal-warning h3 {
+            color: #ff4757;
+            margin: 0 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legal-warning p {
+            color: #ccc;
+            margin: 0 0 0.75rem;
+            line-height: 1.6;
+        }
+
+        .legal-warning p:last-child {
+            margin: 0;
+        }
+
+        .legal-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            margin-top: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legal-item.bad {
+            color: #ff4757;
+        }
+
+        .legal-item.good {
+            color: #00ff87;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(254, 202, 87, 0.1));
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .intro-box h3 {
+            color: #ff6b6b;
+            margin: 0 0 1rem;
+        }
+
+        .intro-box p {
+            color: #ccc;
+            line-height: 1.8;
+            margin: 0 0 1rem;
+        }
+
+        .intro-box p:last-child {
+            margin: 0;
+        }
+
+        .intro-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+        }
+
+        .intro-box li {
+            margin-bottom: 0.25rem;
+        }
+
+        .danger-box {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .danger-box h3 {
+            color: #ff4757;
+            margin: 0 0 1rem;
+        }
+
+        .danger-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+        }
+
+        .danger-box li {
+            margin-bottom: 0.25rem;
+        }
+
+        .danger-note {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .section-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: rgba(255, 107, 107, 0.1);
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .section-header:hover {
+            background: rgba(255, 107, 107, 0.15);
+        }
+
+        .section-title {
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toggle-icon {
+            color: #666;
+            transition: transform 0.3s;
+        }
+
+        .section-card.open .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .section-card.open .section-content {
+            max-height: 3000px;
+        }
+
+        .section-body {
+            padding: 1.5rem;
+        }
+
+        .concept-box {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .concept-box p {
+            color: #888;
+            margin: 0 0 1rem;
+            line-height: 1.6;
+        }
+
+        .concept-box p:last-child {
+            margin: 0;
+        }
+
+        .root-cause {
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 3px solid #ff6b6b;
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+
+        .root-cause strong {
+            color: #ff6b6b;
+        }
+
+        .root-cause span {
+            color: #aaa;
+        }
+
+        .vulnerable-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .vulnerable-item {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #ff6b6b;
+        }
+
+        .type-card {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .type-card h4 {
+            margin: 0 0 0.75rem;
+        }
+
+        .type-card p {
+            color: #888;
+            margin: 0 0 0.75rem;
+            line-height: 1.6;
+        }
+
+        .type-examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .type-tag {
+            background: rgba(168, 85, 247, 0.2);
+            color: #a855f7;
+            padding: 0.375rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .bb-box {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #444;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .bb-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .bb-item {
+            background: rgba(254, 202, 87, 0.1);
+            border: 1px solid rgba(254, 202, 87, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #feca57;
+        }
+
+        .bb-note {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .bb-note-item {
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .bb-note-item.good {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            color: #00ff87;
+        }
+
+        .bb-note-item.bad {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            color: #ff4757;
+        }
+
+        .testing-box {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .testing-box h4 {
+            color: #00e5ff;
+            margin: 0 0 1rem;
+        }
+
+        .testing-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #888;
+        }
+
+        .testing-box li {
+            margin-bottom: 0.25rem;
+        }
+
+        .testing-note {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .testing-note-item {
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .testing-note-item.good {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            color: #00ff87;
+        }
+
+        .testing-note-item.bad {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            color: #ff4757;
+        }
+
+        .prevention-card {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .prevention-card h4 {
+            margin: 0 0 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .prevention-card.p1 h4 {
+            color: #00ff87;
+        }
+
+        .prevention-card.p2 h4 {
+            color: #00e5ff;
+        }
+
+        .prevention-card.p3 h4 {
+            color: #a855f7;
+        }
+
+        .prevention-card.p4 h4 {
+            color: #feca57;
+        }
+
+        .prevention-card.p5 h4 {
+            color: #ff6b6b;
+        }
+
+        .prevention-card ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #888;
+        }
+
+        .prevention-card li {
+            margin-bottom: 0.25rem;
+        }
+
+        .prevention-note {
+            background: rgba(0, 255, 135, 0.1);
+            padding: 0.5rem;
+            border-radius: 6px;
+            margin-top: 0.75rem;
+            color: #00ff87;
+            font-size: 0.85rem;
+        }
+
+        .owasp-box {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .owasp-box p {
+            color: #aaa;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .owasp-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #00e5ff;
+            text-decoration: underline;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #333;
+        }
+
+        .comparison-table th {
+            background: rgba(255, 107, 107, 0.1);
+            color: #ff6b6b;
+        }
+
+        .comparison-table td {
+            color: #aaa;
+        }
+
+        .learning-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .learning-step {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .learning-num {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .learning-step span {
+            color: #aaa;
+        }
+
+        .final-note {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(254, 202, 87, 0.1));
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .final-note p {
+            color: #fff;
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        .final-note .highlight {
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .tutorial-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="sql-injection-tutorial.html" class="active">SQL Injection</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="tutorial-hero">
+        <h1>📘 Complete Guide to SQL Injection</h1>
+        <p class="subtitle">How SQL Injection Works, Common Vulnerabilities & How to Prevent Them</p>
+    </section>
+
+    <div class="tutorial-container">
+        <!-- Legal Warning -->
+        <div class="legal-warning">
+            <h3>⚠️ Legal & Ethical Notice (IMPORTANT)</h3>
+            <p>This tutorial is for <strong>educational and defensive security learning only</strong>.</p>
+            <p>SQL Injection testing must be performed only on <strong>authorized systems or legal labs</strong>.</p>
+            <div class="legal-item bad">❌ Unauthorized exploitation is illegal</div>
+            <div class="legal-item good">✔ Responsible disclosure is mandatory</div>
+        </div>
+
+        <!-- What is SQL Injection -->
+        <div class="intro-box">
+            <h3>🔐 What is SQL Injection (SQLi)?</h3>
+            <p>SQL Injection is a web application vulnerability where an attacker can manipulate database queries by
+                sending malicious input through user-controlled fields.</p>
+            <p><strong>This happens when:</strong></p>
+            <ul>
+                <li>User input is not properly validated</li>
+                <li>SQL queries are dynamically constructed</li>
+                <li>Security controls are missing</li>
+            </ul>
+        </div>
+
+        <!-- Why Dangerous -->
+        <div class="danger-box">
+            <h3>🎯 Why SQL Injection is Dangerous</h3>
+            <p>A successful SQL Injection can lead to:</p>
+            <ul>
+                <li>Unauthorized data access</li>
+                <li>Sensitive data exposure (passwords, credit cards, PII)</li>
+                <li>Authentication bypass</li>
+                <li>Application takeover</li>
+                <li>Complete database compromise</li>
+            </ul>
+            <div class="danger-note">⚠️ SQL Injection is consistently ranked Critical in OWASP Top 10</div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="section-card open">
+            <div class="section-header">
+                <span class="section-title">🧠 How SQL Injection Works (Conceptual)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="concept-box">
+                        <p>Web applications often interact with databases using queries for:</p>
+                        <ul>
+                            <li>Login checks</li>
+                            <li>Search filters</li>
+                            <li>Profile lookups</li>
+                            <li>Data retrieval</li>
+                        </ul>
+                        <p>When untrusted user input is directly inserted into a query, the database may execute
+                            unintended commands.</p>
+                        <div class="root-cause">
+                            <strong>📌 Root cause:</strong> <span>User input becomes part of database logic</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vulnerable Areas -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-title">🧩 Common SQL Injection Vulnerable Areas</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="vulnerable-grid">
+                        <div class="vulnerable-item">Login Forms</div>
+                        <div class="vulnerable-item">Search Bars</div>
+                        <div class="vulnerable-item">URL Parameters</div>
+                        <div class="vulnerable-item">API Inputs</div>
+                        <div class="vulnerable-item">Cookies & Headers</div>
+                        <div class="vulnerable-item">File Download Parameters</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Types of SQL Injection -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-title">🔎 Types of SQL Injection (High-Level)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="type-card">
+                        <h4 style="color: #ff6b6b;">1️⃣ In-Band SQL Injection</h4>
+                        <p>Results are returned directly in the application response.</p>
+                        <p><strong>Examples:</strong></p>
+                        <div class="type-examples">
+                            <span class="type-tag">Error-based SQLi</span>
+                            <span class="type-tag">Union-based SQLi</span>
+                        </div>
+                    </div>
+                    <div class="type-card">
+                        <h4 style="color: #00e5ff;">2️⃣ Blind SQL Injection</h4>
+                        <p>No visible output, but application behavior changes.</p>
+                        <p><strong>Examples:</strong></p>
+                        <div class="type-examples">
+                            <span class="type-tag">Boolean-based SQLi</span>
+                            <span class="type-tag">Time-based SQLi</span>
+                        </div>
+                    </div>
+                    <div class="type-card">
+                        <h4 style="color: #a855f7;">3️⃣ Out-of-Band SQL Injection</h4>
+                        <p>Data is exfiltrated using external channels (rare but powerful).</p>
+                        <p><strong>Examples:</strong></p>
+                        <div class="type-examples">
+                            <span class="type-tag">DNS exfiltration</span>
+                            <span class="type-tag">HTTP requests</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bug Bounty Context -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-title">🐞 SQL Injection in Bug Bounty</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="bb-box">
+                        <div class="bb-grid">
+                            <div class="bb-item">High Severity</div>
+                            <div class="bb-item">High Payout</div>
+                            <div class="bb-item">Business-Critical</div>
+                            <div class="bb-item">Still Found in Modern Apps</div>
+                        </div>
+                        <div class="bb-note">
+                            <div class="bb-note-item good">✔ Proper validation = Accepted report</div>
+                            <div class="bb-note-item bad">❌ False positives = Rejected report</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ethical Testing -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-title">🧪 How Ethical Hackers Test for SQLi (SAFE OVERVIEW)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="testing-box">
+                        <h4>Ethical testing focuses on:</h4>
+                        <ul>
+                            <li>Input behavior analysis</li>
+                            <li>Error message observation</li>
+                            <li>Logical inconsistencies</li>
+                            <li>Response timing differences</li>
+                        </ul>
+                        <div class="testing-note">
+                            <div class="testing-note-item good">✔ Testing stops after proof of vulnerability</div>
+                            <div class="testing-note-item bad">❌ No mass exploitation or data dumping</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prevention (MOST IMPORTANT) -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-title">🛡️ How to Prevent SQL Injection (MOST IMPORTANT)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="prevention-card p1">
+                        <h4>✅ 1. Use Parameterized Queries</h4>
+                        <ul>
+                            <li>Prepared statements</li>
+                            <li>Bind variables</li>
+                            <li>Placeholder parameters</li>
+                        </ul>
+                        <div class="prevention-note">➡ User input is treated as data, not code</div>
+                    </div>
+
+                    <div class="prevention-card p2">
+                        <h4>✅ 2. Input Validation</h4>
+                        <ul>
+                            <li>Whitelist validation (allow only expected characters)</li>
+                            <li>Type checking (ensure correct data types)</li>
+                            <li>Length limits</li>
+                            <li>Sanitize special characters</li>
+                        </ul>
+                    </div>
+
+                    <div class="prevention-card p3">
+                        <h4>✅ 3. Use ORM Securely</h4>
+                        <ul>
+                            <li>Avoid raw SQL queries</li>
+                            <li>Follow framework best practices</li>
+                            <li>Use ORM's built-in protections</li>
+                        </ul>
+                    </div>
+
+                    <div class="prevention-card p4">
+                        <h4>✅ 4. Proper Error Handling</h4>
+                        <ul>
+                            <li>Do not expose database errors to users</li>
+                            <li>Use generic error messages</li>
+                            <li>Log errors securely on server-side</li>
+                        </ul>
+                    </div>
+
+                    <div class="prevention-card p5">
+                        <h4>✅ 5. Least Privilege Principle</h4>
+                        <ul>
+                            <li>Database users should have minimum permissions</li>
+                            <li>No admin rights for application DB users</li>
+                            <li>Separate read/write permissions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OWASP Reference -->
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-title">🔐 SQL Injection & OWASP Top 10</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="owasp-box">
+                        <p>SQL Injection falls under: <strong style="color: #ff6b6b;">Injection (A03:2021)</strong></p>
+                        <p>Mitigation is a core security requirement for modern web applications.</p>
+                        <a href="owasp-top10.html" class="owasp-link">📖 Learn more about OWASP Top 10 →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Attacker vs Defender -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">📋 SQL Injection – Attacker vs Defender Mindset</h3>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Attacker Looks For</th>
+                    <th>Defender Must Ensure</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Input control points</td>
+                    <td>Input validation</td>
+                </tr>
+                <tr>
+                    <td>Verbose error messages</td>
+                    <td>Secure error handling</td>
+                </tr>
+                <tr>
+                    <td>Dynamic query construction</td>
+                    <td>Prepared statements</td>
+                </tr>
+                <tr>
+                    <td>High database privileges</td>
+                    <td>Least privilege DB access</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Learning Path -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🧠 Learning Path Recommendation</h3>
+        <div class="learning-steps">
+            <div class="learning-step">
+                <div class="learning-num">1</div>
+                <span>Understand how databases work (SQL basics)</span>
+            </div>
+            <div class="learning-step">
+                <div class="learning-num">2</div>
+                <span>Learn secure query handling (parameterized queries)</span>
+            </div>
+            <div class="learning-step">
+                <div class="learning-num">3</div>
+                <span>Study OWASP Injection category in depth</span>
+            </div>
+            <div class="learning-step">
+                <div class="learning-num">4</div>
+                <span>Practice only on legal labs (PortSwigger, DVWA)</span>
+            </div>
+            <div class="learning-step">
+                <div class="learning-num">5</div>
+                <span>Focus on prevention & professional reporting</span>
+            </div>
+        </div>
+
+        <!-- Final Note -->
+        <div class="final-note">
+            <p>📌 <span class="highlight">SQL Injection is not about breaking systems —</span></p>
+            <p style="font-size: 1.5rem; margin-top: 0.5rem;"><span class="highlight">It's about fixing insecure
+                    design.</span></p>
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Learn Responsibly! 📘</p>
+    </footer>
+
+    <script>
+        function toggleSection(element, event) {
+            // Prevent link clicks from toggling
+            if (event && event.target.tagName === 'A') return;
+            element.classList.toggle('open');
+        }
+
+        // Add click handlers to all section cards
+        document.addEventListener('DOMContentLoaded', function () {
+            const sectionCards = document.querySelectorAll('.section-card');
+            sectionCards.forEach(card => {
+                card.addEventListener('click', function (e) {
+                    // Don't toggle if clicking on a link
+                    if (e.target.tagName === 'A') return;
+                    this.classList.toggle('open');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

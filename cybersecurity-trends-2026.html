@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 10 Cybersecurity Trends in 2026 - EthicalHackHub</title>
+    <meta name="description"
+        content="Discover the top 10 cybersecurity trends in 2026 - AI-powered attacks, zero trust, API security, cloud threats, and career opportunities.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .news-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #1a2e2e 60%, #1a1a2e 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            position: relative;
+        }
+
+        .news-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='2' fill='%2300e5ff' fill-opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .news-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #00e5ff, #00ff87, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-hero .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .news-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .overview-box {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), rgba(0, 255, 135, 0.1));
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .overview-box h3 {
+            color: #00e5ff;
+            margin: 0 0 1rem;
+        }
+
+        .overview-box p {
+            color: #ccc;
+            line-height: 1.8;
+            margin: 0 0 1rem;
+        }
+
+        .overview-box p:last-child {
+            margin: 0;
+        }
+
+        .trend-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .trend-header {
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .trend-header.t1 {
+            background: rgba(255, 71, 87, 0.1);
+        }
+
+        .trend-header.t1:hover {
+            background: rgba(255, 71, 87, 0.15);
+        }
+
+        .trend-header.t2 {
+            background: rgba(0, 255, 135, 0.1);
+        }
+
+        .trend-header.t2:hover {
+            background: rgba(0, 255, 135, 0.15);
+        }
+
+        .trend-header.t3 {
+            background: rgba(0, 229, 255, 0.1);
+        }
+
+        .trend-header.t3:hover {
+            background: rgba(0, 229, 255, 0.15);
+        }
+
+        .trend-header.t4 {
+            background: rgba(168, 85, 247, 0.1);
+        }
+
+        .trend-header.t4:hover {
+            background: rgba(168, 85, 247, 0.15);
+        }
+
+        .trend-header.t5 {
+            background: rgba(254, 202, 87, 0.1);
+        }
+
+        .trend-header.t5:hover {
+            background: rgba(254, 202, 87, 0.15);
+        }
+
+        .trend-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .trend-title.t1 {
+            color: #ff4757;
+        }
+
+        .trend-title.t2 {
+            color: #00ff87;
+        }
+
+        .trend-title.t3 {
+            color: #00e5ff;
+        }
+
+        .trend-title.t4 {
+            color: #a855f7;
+        }
+
+        .trend-title.t5 {
+            color: #feca57;
+        }
+
+        .toggle-icon {
+            color: #666;
+            transition: transform 0.3s;
+        }
+
+        .trend-card.open .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .trend-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .trend-card.open .trend-content {
+            max-height: 2000px;
+        }
+
+        .trend-body {
+            padding: 1.5rem;
+        }
+
+        .trend-description {
+            color: #888;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .trend-list {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .trend-list h4 {
+            margin: 0 0 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .trend-list ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #888;
+        }
+
+        .trend-list li {
+            margin-bottom: 0.25rem;
+        }
+
+        .impact-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .impact-item {
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .impact-item.attack {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            color: #ff4757;
+        }
+
+        .impact-item.defense {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            color: #00ff87;
+        }
+
+        .impact-item.note {
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            color: #00e5ff;
+        }
+
+        .impact-item.identity {
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            color: #a855f7;
+        }
+
+        .impact-item.cloud {
+            background: rgba(254, 202, 87, 0.1);
+            border: 1px solid rgba(254, 202, 87, 0.3);
+            color: #feca57;
+        }
+
+        .skill-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+
+        .skill-table th,
+        .skill-table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #333;
+        }
+
+        .skill-table th {
+            background: rgba(0, 229, 255, 0.1);
+            color: #00e5ff;
+        }
+
+        .skill-table td {
+            color: #aaa;
+        }
+
+        .skill-table .stars {
+            color: #feca57;
+        }
+
+        .bb-benefits {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #444;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .bb-benefits h3 {
+            color: #a855f7;
+            margin: 0 0 1rem;
+        }
+
+        .bb-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .bb-item {
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #a855f7;
+        }
+
+        .prepare-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .prepare-step {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .prepare-num {
+            background: linear-gradient(135deg, #00e5ff, #00ff87);
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .prepare-step span {
+            color: #aaa;
+        }
+
+        .final-note {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), rgba(0, 255, 135, 0.1));
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .final-note p {
+            color: #fff;
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        .final-note .highlight {
+            color: #00e5ff;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .news-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="cybersecurity-trends-2026.html" class="active">2026 Trends</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="news-hero">
+        <h1>📰 Top 10 Cybersecurity Trends in 2026</h1>
+        <p class="subtitle">Emerging Threats, Technologies & Career Opportunities</p>
+    </section>
+
+    <div class="news-container">
+        <!-- Overview -->
+        <div class="overview-box">
+            <h3>🌍 Overview</h3>
+            <p>Cybersecurity in 2026 is evolving faster than ever. AI-driven attacks, cloud-native threats, and stricter
+                regulations are reshaping how organizations defend, detect, and respond to cyber risks.</p>
+            <p><strong>This year focuses on:</strong> Automation, identity security, and real-world resilience.</p>
+        </div>
+
+        <h2 style="color: #fff; margin: 2rem 0 1rem;">🔟 Top 10 Cybersecurity Trends in 2026</h2>
+
+        <!-- Trend 1 -->
+        <div class="trend-card open" onclick="toggleTrend(this)">
+            <div class="trend-header t1">
+                <span class="trend-title t1">1️⃣ AI-Powered Cyber Attacks</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="trend-content">
+                <div class="trend-body">
+                    <p class="trend-description">Attackers are now using AI & machine learning to:</p>
+                    <div class="trend-list">
+                        <ul>
+                            <li>Automate sophisticated phishing campaigns</li>
+                            <li>Generate convincing deepfake scams</li>
+                            <li>Bypass traditional detection systems</li>
+                            <li>Adapt attack patterns in real-time</li>
+                        </ul>
+                    </div>
+                    <div class="impact-box">
+                        <div class="impact-item attack">🔴 Impact: Faster, smarter attacks</div>
+                        <div class="impact-item defense">🛡️ Defense: AI-based security monitoring</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trend 2 -->
+        <div class="trend-card" onclick="toggleTrend(this)">
+            <div class="trend-header t2">
+                <span class="trend-title t2">2️⃣ AI-Driven Defense & SOC Automation</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="trend-content">
+                <div class="trend-body">
+                    <p class="trend-description">Security teams are using AI for:</p>
+                    <div class="trend-list">
+                        <ul>
+                            <li>Real-time threat detection</li>
+                            <li>Automated incident response</li>
+                            <li>Intelligent log analysis</li>
+                            <li>Predictive security analytics</li>
+                        </ul>
+                    </div>
+                    <div class="impact-box">
+                        <div class="impact-item note">📌 SOCs are becoming AI-assisted, not human-only</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trend 3 -->
+        <div class="trend-card" onclick="toggleTrend(this)">
+            <div class="trend-header t3">
+                <span class="trend-title t3">3️⃣ Zero Trust Security Becomes Standard</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="trend-content">
+                <div class="trend-body">
+                    <p class="trend-description">"Never trust, always verify" is now the default security model.</p>
+                    <div class="trend-list">
+                        <h4 style="color: #00e5ff;">Used for:</h4>
+                        <ul>
+                            <li>Cloud environments</li>
+                            <li>Remote work infrastructure</li>
+                            <li>Internal access control</li>
+                            <li>Third-party integrations</li>
+                        </ul>
+                    </div>
+                    <div class="impact-box">
+                        <div class="impact-item identity">🔐 Identity > Network perimeter</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trend 4 -->
+        <div class="trend-card" onclick="toggleTrend(this)">
+            <div class="trend-header t4">
+                <span class="trend-title t4">4️⃣ Rise of API & Microservices Attacks</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="trend-content">
+                <div class="trend-body">
+                    <p class="trend-description">Modern applications rely heavily on APIs, creating new attack surfaces.
+                    </p>
+                    <div class="trend-list">
+                        <h4 style="color: #a855f7;">Common Issues:</h4>
+                        <ul>
+                            <li>Broken authentication</li>
+                            <li>Excessive data exposure</li>
+                            <li>Poor rate limiting</li>
+                            <li>Insecure endpoints</li>
+                        </ul>
+                    </div>
+                    <div class="impact-box">
+                        <div class="impact-item note">🐞 Bug bounty relevance: High-paying API bugs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trend 5 -->
+        <div class="trend-card" onclick="toggleTrend(this)">
+            <div class="trend-header t5">
+                <span class="trend-title t5">5️⃣ Cloud Security & Misconfiguration Threats</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="trend-content">
+                <div class="trend-body">
+                    <p class="trend-description">Cloud adoption increases security challenges:</p>
+                    <div class="trend-list">
+                        <ul>
+                            <li>Exposed storage buckets (S3, Azure Blob)</li>
+                            <li>Misconfigured IAM roles</li>
+                            <li>Insecure CI/CD pipelines</li>
+                            <li>Container vulnerabilities</li>
+                        </ul>
+                    </div>
+                    <div class="impact-box">
+                        <div class="impact-item cloud">☁️ Cloud security skills are mandatory in 2026</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trend 6 -->
+        <div class="trend-card" onclick="toggleTrend(this)">
+            <div class="trend-header t1">
+                <span class="trend-title t1">6️⃣ Ransomware Evolves into Data Extortion</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="trend-content">
+                <div class="trend-body">
+                    <p class="trend-description">Ransomware now focuses on:</p>
+                    <div class="trend-list">
+                        <ul>
+                            <li>Data theft before encryption</li>
+                            <li>Public leak threats</li>
+                            <li>Double & triple extortion tactics</li>
+                            <li>Targeting backups</li>
+                        </ul>
+                    </div>
+                    <div class="impact-box">
+                        <div class="impact-item attack">❌ Encryption alone is not the main threat anymore</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trend 7 -->
+        <div class="trend-card" onclick="toggleTrend(this)">
+            <div class="trend-header t2">
+                <span class="trend-title t2">7️⃣ Supply Chain & Dependency Attacks</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="trend-content">
+                <div class="trend-body">
+                    <p class="trend-description">Attacks target the software supply chain:</p>
+                    <div class="trend-list">
+                        <ul>
+                            <li>Open-source library compromises</li>
+                            <li>Malicious software updates</li>
+                            <li>Third-party vendor breaches</li>
+                            <li>Dependency confusion attacks</li>
+                        </ul>
+                    </div>
+                    <div class="impact-box">
+                        <div class="impact-item note">📌 Trust is now a security risk factor</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trend 8 -->
+        <div class="trend-card" onclick="toggleTrend(this)">
+            <div class="trend-header t3">
+                <span class="trend-title t3">8️⃣ Identity Attacks Replace Network Attacks</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="trend-content">
+                <div class="trend-body">
+                    <p class="trend-description">Credential abuse is the #1 entry point:</p>
+                    <div class="trend-list">
+                        <ul>
+                            <li>Token theft & replay</li>
+                            <li>MFA fatigue attacks</li>
+                            <li>Session hijacking</li>
+                            <li>Credential stuffing</li>
+                        </ul>
+                    </div>
+                    <div class="impact-box">
+                        <div class="impact-item identity">🧠 Identity security = new perimeter</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trend 9 -->
+        <div class="trend-card" onclick="toggleTrend(this)">
+            <div class="trend-header t4">
+                <span class="trend-title t4">9️⃣ Regulatory Pressure & Compliance Growth</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="trend-content">
+                <div class="trend-body">
+                    <p class="trend-description">Stricter laws in 2026:</p>
+                    <div class="trend-list">
+                        <ul>
+                            <li>Enhanced data protection requirements</li>
+                            <li>Mandatory breach reporting timelines</li>
+                            <li>Stronger privacy enforcement (GDPR, CCPA)</li>
+                            <li>AI governance regulations</li>
+                        </ul>
+                    </div>
+                    <div class="impact-box">
+                        <div class="impact-item note">⚖️ Security teams must align with legal frameworks</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trend 10 -->
+        <div class="trend-card" onclick="toggleTrend(this)">
+            <div class="trend-header t5">
+                <span class="trend-title t5">🔟 Cybersecurity Talent & Career Boom</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="trend-content">
+                <div class="trend-body">
+                    <p class="trend-description">High demand roles in 2026:</p>
+                    <div class="trend-list">
+                        <ul>
+                            <li>Bug Bounty Hunters</li>
+                            <li>Cloud Security Engineers</li>
+                            <li>Application Security Engineers</li>
+                            <li>SOC Analysts</li>
+                            <li>Red Team Operators</li>
+                            <li>Threat Intelligence Analysts</li>
+                        </ul>
+                    </div>
+                    <div class="impact-box">
+                        <div class="impact-item cloud">💼 Skills > Degrees</div>
+                        <div class="impact-item defense">📈 Cybersecurity remains recession-proof</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skill Focus Table -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">📊 2026 Skill Focus</h3>
+        <table class="skill-table">
+            <thead>
+                <tr>
+                    <th>Area</th>
+                    <th>Importance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Web Security</td>
+                    <td class="stars">⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>API Security</td>
+                    <td class="stars">⭐⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>Cloud Security</td>
+                    <td class="stars">⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>AI Security</td>
+                    <td class="stars">⭐⭐⭐⭐</td>
+                </tr>
+                <tr>
+                    <td>Bug Bounty</td>
+                    <td class="stars">⭐⭐⭐⭐</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Bug Bounty Benefits -->
+        <div class="bb-benefits">
+            <h3>🐞 What This Means for Bug Bounty Hunters</h3>
+            <div class="bb-grid">
+                <div class="bb-item">✔ More Scope</div>
+                <div class="bb-item">✔ Higher Payouts</div>
+                <div class="bb-item">✔ Focus on Logic & API Bugs</div>
+                <div class="bb-item">✔ Manual Testing Wins</div>
+            </div>
+        </div>
+
+        <!-- How to Prepare -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🚀 How to Prepare for 2026</h3>
+        <div class="prepare-steps">
+            <div class="prepare-step">
+                <div class="prepare-num">1</div>
+                <span>Master Web & API security fundamentals</span>
+            </div>
+            <div class="prepare-step">
+                <div class="prepare-num">2</div>
+                <span>Learn cloud security basics (AWS, Azure, GCP)</span>
+            </div>
+            <div class="prepare-step">
+                <div class="prepare-num">3</div>
+                <span>Understand AI threats & defenses</span>
+            </div>
+            <div class="prepare-step">
+                <div class="prepare-num">4</div>
+                <span>Practice on real-world labs & bug bounty programs</span>
+            </div>
+            <div class="prepare-step">
+                <div class="prepare-num">5</div>
+                <span>Write professional security reports</span>
+            </div>
+        </div>
+
+        <!-- Final Note -->
+        <div class="final-note">
+            <p>📌 <span class="highlight">Cybersecurity in 2026 is not about tools —</span></p>
+            <p style="font-size: 1.5rem; margin-top: 0.5rem;"><span class="highlight">It's about mindset, adaptability,
+                    and ethics.</span></p>
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Stay Ahead of Trends! 📰</p>
+    </footer>
+
+    <script>
+        function toggleTrend(card) {
+            if (event.target.tagName === 'A') return;
+            card.classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>

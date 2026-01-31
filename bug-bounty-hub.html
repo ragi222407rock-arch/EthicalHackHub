@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bug Bounty Learning Hub - Curated Resources">
+    <title>Bug Bounty Hub - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .hub-page {
+            padding: 8rem 0 4rem;
+            min-height: 100vh;
+        }
+
+        .hub-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hub-intro {
+            max-width: 700px;
+            margin: 1rem auto 0;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .hub-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hub-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-accent-cyan), var(--color-accent-green));
+        }
+
+        .hub-card:hover {
+            border-color: var(--color-accent-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.2);
+        }
+
+        .hub-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hub-card-title {
+            color: var(--color-text-primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hub-card-desc {
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .hub-card-link {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: var(--color-accent-cyan);
+            color: var(--color-bg-primary);
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .hub-card-link:hover {
+            background: #00b8d4;
+            transform: translateY(-2px);
+        }
+
+        .disclaimer-section {
+            background: rgba(255, 193, 7, 0.1);
+            border: 2px solid #ffc107;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .disclaimer-section h3 {
+            color: #ffc107;
+            margin-bottom: 1rem;
+        }
+
+        .disclaimer-section p {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="bug-bounty-hub.html" class="nav-link active">Bug Bounty</a>
+                <a href="learn.html" class="nav-link">Learn</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='dashboard.html'">Back to Dashboard</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="hub-page">
+        <div class="container">
+            <!-- Header -->
+            <div class="hub-header">
+                <h1 class="gradient-text">🐛 Bug Bounty Learning Hub</h1>
+                <p class="hub-intro">Learn bug bounty the right way using trusted books and official sources. All
+                    resources are carefully curated for ethical learning and professional development.</p>
+            </div>
+
+            <!-- Main Sections -->
+            <div class="hub-grid">
+                <!-- Books Section -->
+                <div class="hub-card">
+                    <div class="hub-icon">📚</div>
+                    <h2 class="hub-card-title">Bug Bounty Books</h2>
+                    <p class="hub-card-desc">Curated collection of the best books for learning bug bounty, web security,
+                        and ethical hacking. From beginner fundamentals to advanced exploitation techniques.</p>
+                    <a href="bug-bounty-books.html" class="hub-card-link">Browse Books →</a>
+                </div>
+
+                <!-- Sources Section -->
+                <div class="hub-card">
+                    <div class="hub-icon">🌐</div>
+                    <h2 class="hub-card-title">Trusted Sources</h2>
+                    <p class="hub-card-desc">Official platforms, security blogs, research write-ups, and community
+                        resources. Stay updated with the latest bug bounty trends and methodologies.</p>
+                    <a href="bug-bounty-sources.html" class="hub-card-link">Explore Sources →</a>
+                </div>
+            </div>
+
+            <!-- Additional Resources -->
+            <div class="hub-grid">
+                <!-- Courses -->
+                <div class="hub-card">
+                    <div class="hub-icon">🎓</div>
+                    <h2 class="hub-card-title">Bug Bounty Courses</h2>
+                    <p class="hub-card-desc">Structured learning paths with 90-day roadmap, hands-on labs, and
+                        professional methodology training.</p>
+                    <a href="bug-bounty-pro.html" class="hub-card-link">View Courses →</a>
+                </div>
+
+                <!-- Roadmap -->
+                <div class="hub-card">
+                    <div class="hub-icon">🗺️</div>
+                    <h3 class="hub-card-title">Bug Bounty Hunter Roadmap</h3>
+                    <p class="hub-card-desc">Zero to Pro roadmap for becoming a professional bug bounty hunter. Includes
+                        realistic timeline and earnings guide.</p>
+                    <a href="bug-bounty-hunter-roadmap.html" class="hub-card-link">View Roadmap →</a>
+                </div>
+            </div>
+
+            <!-- Legal & Ethical Disclaimer -->
+            <div class="disclaimer-section">
+                <h3>⚖️ Legal & Ethical Notice</h3>
+                <p><strong>This section is for educational purposes only.</strong> Use knowledge responsibly and only on
+                    authorized platforms. We do not host pirated or copyrighted content. All bug bounty activities must
+                    be conducted with proper authorization and in compliance with applicable laws.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Ethical bug bounty education</p>
+            </div>
+            <div class="footer-section">
+                <h4>Bug Bounty</h4>
+                <a href="bug-bounty-books.html">Books</a>
+                <a href="bug-bounty-sources.html">Sources</a>
+                <a href="bug-bounty-pro.html">Courses</a>
+                <a href="bug-bounty-pro-90day.html">Roadmap</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="terms.html">Terms</a>
+                <a href="privacy-policy.html">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

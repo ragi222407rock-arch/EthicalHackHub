@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ethical Hacking & Cybersecurity Blogs - EthicalHackHub">
+    <title>Blogs - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .blogs-page {
+            padding: 8rem 0 4rem;
+            min-height: 100vh;
+        }
+
+        .blogs-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .blogs-intro {
+            max-width: 800px;
+            margin: 1rem auto 3rem;
+            text-align: center;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .blog-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-accent-cyan);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.2);
+        }
+
+        .blog-thumbnail {
+            height: 200px;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 255, 135, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .blog-card-content {
+            padding: 2rem;
+        }
+
+        .blog-category {
+            display: inline-block;
+            background: rgba(0, 229, 255, 0.2);
+            color: var(--color-accent-cyan);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .blog-card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .blog-card-excerpt {
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--color-accent-cyan);
+            color: var(--color-bg-primary);
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .read-more-btn:hover {
+            background: var(--color-accent-green);
+            transform: translateY(-2px);
+        }
+
+        .coming-soon {
+            text-align: center;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 1rem;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        .coming-soon h3 {
+            color: var(--color-accent-cyan);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="learn.html" class="nav-link">Learn</a>
+                <a href="blogs.html" class="nav-link active">Blogs</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="blogs-page">
+        <div class="container">
+            <!-- Header -->
+            <div class="blogs-header">
+                <h1 class="gradient-text">📚 Ethical Hacking & Cybersecurity Blogs</h1>
+                <p class="blogs-intro"><strong>Learn from Real-World Examples</strong><br>Deep-dive articles on
+                    vulnerabilities, attack techniques, and security best practices written by ethical hackers.</p>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="blog-grid">
+                <!-- IDOR Blog -->
+                <div class="blog-card">
+                    <div class="blog-thumbnail">
+                        🔐
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-category">Web Security</span>
+                        <h2 class="blog-card-title">What is IDOR Vulnerability? Explained with Real Example</h2>
+                        <p class="blog-card-excerpt">Learn about one of the most common and high-impact vulnerabilities
+                            found in bug bounty programs. Understand how IDOR works with practical examples and
+                            prevention methods.</p>
+                        <div class="blog-card-meta">
+                            <span>⏱️ 5 min read</span>
+                            <a href="blog-idor.html" class="read-more-btn">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SQL Injection Blog -->
+                <div class="blog-card">
+                    <div class="blog-thumbnail">
+                        💉
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-category">Web Security</span>
+                        <h2 class="blog-card-title">SQL Injection: From Basics to Advanced</h2>
+                        <p class="blog-card-excerpt">Comprehensive guide on SQL injection attacks with 4 types
+                            explained, detection methods, real-world exploitation scenarios, and prevention techniques.
+                        </p>
+                        <div class="blog-card-meta">
+                            <span>⏱️ 10 min read</span>
+                            <a href="blog-sql-injection.html" class="read-more-btn">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- XSS Blog -->
+                <div class="blog-card">
+                    <div class="blog-thumbnail">
+                        🚨
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-category">Web Security</span>
+                        <h2 class="blog-card-title">XSS Attacks: Complete Guide</h2>
+                        <p class="blog-card-excerpt">Master Cross-Site Scripting vulnerabilities with practical examples
+                            of Reflected, Stored, and DOM-based XSS. Learn exploitation and prevention techniques.</p>
+                        <div class="blog-card-meta">
+                            <span>⏱️ 12 min read</span>
+                            <a href="blog-xss.html" class="read-more-btn">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Coming Soon Banner -->
+            <div class="coming-soon">
+                <h3>📝 More Articles Coming Soon!</h3>
+                <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">We're working on more in-depth
+                    tutorials on Bug Bounty, Pentesting, and Web Security.</p>
+                <a href="learn.html" class="btn btn-primary">Explore Courses →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Learn ethical hacking & cybersecurity</p>
+            </div>
+            <div class="footer-section">
+                <h4>Learn</h4>
+                <a href="learn.html">Courses</a>
+                <a href="labs.html">Labs</a>
+                <a href="blogs.html">Blogs</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

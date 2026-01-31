@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete Ethical Hacking Roadmap - Beginner to Advanced Bug Bounty">
+    <title>Complete Roadmap - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .roadmap-page {
+            padding: 8rem 0 4rem;
+            min-height: 100vh;
+        }
+
+        .roadmap-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .roadmap-intro {
+            max-width: 800px;
+            margin: 1rem auto 3rem;
+            text-align: center;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--color-accent-cyan), var(--color-accent-green));
+            border-radius: 2px;
+        }
+
+        .phase-container {
+            position: relative;
+            margin-bottom: 4rem;
+        }
+
+        .phase-container:nth-child(even) .phase-card {
+            margin-left: auto;
+        }
+
+        .phase-card {
+            width: calc(50% - 3rem);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .phase-card:hover {
+            border-color: var(--color-accent-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.2);
+        }
+
+        .phase-number {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--color-bg-primary);
+            z-index: 10;
+        }
+
+        .phase-container:nth-child(even) .phase-number {
+            left: 50%;
+        }
+
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .phase-title {
+            color: var(--color-accent-cyan);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .phase-duration {
+            background: rgba(0, 229, 255, 0.2);
+            color: var(--color-accent-cyan);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .phase-content {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .phase-content.collapsed {
+            max-height: 100px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phase-content.collapsed::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: linear-gradient(transparent, rgba(10, 14, 26, 0.95));
+        }
+
+        .phase-list {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .phase-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .expand-btn {
+            color: var(--color-accent-cyan);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            padding: 0;
+            text-decoration: underline;
+        }
+
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tool-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+        }
+
+        .additional-sections {
+            max-width: 1200px;
+            margin: 4rem auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .info-card h3 {
+            color: var(--color-accent-cyan);
+            margin-bottom: 1.5rem;
+        }
+
+        .warning-box {
+            background: rgba(255, 68, 68, 0.1);
+            border: 2px solid #ff4444;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin: 3rem auto;
+            max-width: 900px;
+        }
+
+        .warning-box h3 {
+            color: #ff4444;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .phase-card {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+            }
+
+            .phase-number {
+                left: 20px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="learn.html" class="nav-link">Learn</a>
+                <a href="complete-roadmap.html" class="nav-link active">Roadmap</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="roadmap-page">
+        <div class="container">
+            <!-- Header -->
+            <div class="roadmap-header">
+                <h1 class="gradient-text">🛡️ Complete Ethical Hacking Roadmap (2026)</h1>
+                <p class="roadmap-intro"><strong>Beginner → Advanced → Bug Bounty</strong><br>Structured, legal,
+                    practical & India-friendly roadmap with hands-on labs and real-world methodology</p>
+            </div>
+
+            <!-- Warning Box -->
+            <div class="warning-box">
+                <h3>❗ CRITICAL RULE</h3>
+                <p><strong>Never test without permission.</strong> All hacking activities must be conducted on
+                    authorized platforms, your own systems, or with explicit written consent. Unauthorized access is
+                    illegal and punishable by law.</p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline">
+                <!-- Phase 0 -->
+                <div class="phase-container">
+                    <div class="phase-number">0</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🧠 MINDSET & RULES (VERY IMPORTANT)</h3>
+                            </div>
+                            <span class="phase-duration">3–5 days</span>
+                        </div>
+                        <div class="phase-content">
+                            <ul class="phase-list">
+                                <li>✔ What is Ethical Hacking</li>
+                                <li>✔ Black Hat vs White Hat vs Grey Hat</li>
+                                <li>✔ Laws & permissions (why consent matters)</li>
+                                <li>✔ Responsible disclosure</li>
+                                <li>✔ Career paths (SOC, Pentester, Bug Bounty, Red Team)</li>
+                            </ul>
+                            <p><strong>Rule:</strong> Never test without permission</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 1 -->
+                <div class="phase-container">
+                    <div class="phase-number">1</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🖥️ COMPUTER & NETWORKING BASICS</h3>
+                            </div>
+                            <span class="phase-duration">2–3 weeks</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>Must Learn:</strong></p>
+                            <ul class="phase-list">
+                                <li>How internet works</li>
+                                <li>OS basics (Windows / Linux)</li>
+                                <li>IP address, MAC, DNS, DHCP</li>
+                                <li>TCP vs UDP</li>
+                                <li>Ports & protocols</li>
+                                <li>HTTP vs HTTPS</li>
+                            </ul>
+                            <div class="tools-list">
+                                <span class="tool-tag">Wireshark</span>
+                                <span class="tool-tag">Ping</span>
+                                <span class="tool-tag">Traceroute</span>
+                                <span class="tool-tag">Netstat</span>
+                            </div>
+                            <p style="margin-top: 1rem;"><strong>🎯 Goal:</strong> Understand how data moves</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="phase-container">
+                    <div class="phase-number">2</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🐧 LINUX & COMMAND LINE</h3>
+                            </div>
+                            <span class="phase-duration">2 weeks</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>Topics:</strong></p>
+                            <ul class="phase-list">
+                                <li>Linux file system</li>
+                                <li>Permissions (rwx)</li>
+                                <li>User & group management</li>
+                                <li>Process & services</li>
+                                <li>Bash basics</li>
+                            </ul>
+                            <div class="tools-list">
+                                <span class="tool-tag">ls, cd</span>
+                                <span class="tool-tag">chmod, chown</span>
+                                <span class="tool-tag">grep, awk</span>
+                                <span class="tool-tag">curl, wget</span>
+                            </div>
+                            <p style="margin-top: 1rem;"><strong>🎯 Goal:</strong> Become comfortable with terminal</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="phase-container">
+                    <div class="phase-number">3</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🌐 WEB TECHNOLOGIES (VERY IMPORTANT)</h3>
+                            </div>
+                            <span class="phase-duration">3–4 weeks</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>Learn:</strong></p>
+                            <ul class="phase-list">
+                                <li>How websites work</li>
+                                <li>HTML, CSS (basic)</li>
+                                <li>JavaScript (basic understanding)</li>
+                                <li>PHP / Node.js basics</li>
+                                <li>Cookies & sessions</li>
+                                <li>Authentication vs Authorization</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><strong>🎯 Goal:</strong> Understand what you are attacking</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="phase-container">
+                    <div class="phase-number">4</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🔐 NETWORK & WEB SECURITY BASICS</h3>
+                            </div>
+                            <span class="phase-duration">2 weeks</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>Concepts:</strong></p>
+                            <ul class="phase-list">
+                                <li>CIA Triad</li>
+                                <li>Encryption vs Hashing</li>
+                                <li>SSL/TLS</li>
+                                <li>Firewalls</li>
+                                <li>IDS / IPS</li>
+                                <li>WAF</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 5 -->
+                <div class="phase-container">
+                    <div class="phase-number">5</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🧰 HACKING TOOLS & RECON</h3>
+                            </div>
+                            <span class="phase-duration">2–3 weeks</span>
+                        </div>
+                        <div class="phase-content">
+                            <div class="tools-list">
+                                <span class="tool-tag">Nmap</span>
+                                <span class="tool-tag">Burp Suite</span>
+                                <span class="tool-tag">Nikto</span>
+                                <span class="tool-tag">Amass</span>
+                                <span class="tool-tag">Subfinder</span>
+                                <span class="tool-tag">Dirsearch</span>
+                            </div>
+                            <p style="margin-top: 1rem;"><strong>Recon Types:</strong></p>
+                            <ul class="phase-list">
+                                <li>Passive recon</li>
+                                <li>Active recon</li>
+                            </ul>
+                            <p><strong>🎯 Goal:</strong> Information gathering</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 6 -->
+                <div class="phase-container">
+                    <div class="phase-number">6</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🧪 WEB VULNERABILITIES (CORE)</h3>
+                            </div>
+                            <span class="phase-duration">1–2 months</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>OWASP Top 10 (DEEP):</strong></p>
+                            <ul class="phase-list">
+                                <li>SQL Injection</li>
+                                <li>XSS (Stored, Reflected, DOM)</li>
+                                <li>CSRF</li>
+                                <li>Broken Authentication</li>
+                                <li>IDOR</li>
+                                <li>File Upload</li>
+                                <li>Command Injection</li>
+                                <li>SSRF</li>
+                                <li>LFI / RFI</li>
+                                <li>Access Control Issues</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><strong>Practice On:</strong></p>
+                            <div class="tools-list">
+                                <span class="tool-tag">PortSwigger Labs</span>
+                                <span class="tool-tag">OWASP Juice Shop</span>
+                                <span class="tool-tag">DVWA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 7 -->
+                <div class="phase-container">
+                    <div class="phase-number">7</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🧠 SCRIPTING FOR HACKERS</h3>
+                            </div>
+                            <span class="phase-duration">2–3 weeks</span>
+                        </div>
+                        <div class="phase-content">
+                            <ul class="phase-list">
+                                <li>Python basics</li>
+                                <li>Bash scripting</li>
+                                <li>Automation concepts</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><strong>🎯 Goal:</strong> Automate recon & attacks</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 8 -->
+                <div class="phase-container">
+                    <div class="phase-number">8</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🐞 BUG BOUNTY METHODOLOGY</h3>
+                            </div>
+                            <span class="phase-duration">1–2 months</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>Learn:</strong></p>
+                            <ul class="phase-list">
+                                <li>Bug bounty platforms</li>
+                                <li>Scope reading</li>
+                                <li>Recon methodology</li>
+                                <li>Finding real-world bugs</li>
+                                <li>Duplicate avoidance</li>
+                                <li>Impact thinking</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><strong>Vulnerabilities to Focus:</strong></p>
+                            <div class="tools-list">
+                                <span class="tool-tag">IDOR</span>
+                                <span class="tool-tag">Access Control</span>
+                                <span class="tool-tag">Business Logic</span>
+                                <span class="tool-tag">XSS</span>
+                                <span class="tool-tag">Info Disclosure</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 9 -->
+                <div class="phase-container">
+                    <div class="phase-number">9</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">📝 REPORT WRITING (CRITICAL)</h3>
+                            </div>
+                            <span class="phase-duration">1 week</span>
+                        </div>
+                        <div class="phase-content">
+                            <ul class="phase-list">
+                                <li>Writing clear reports</li>
+                                <li>Proof of concept (PoC)</li>
+                                <li>Impact explanation</li>
+                                <li>Reproduction steps</li>
+                            </ul>
+                            <p style="margin-top: 1rem; color: #ff4444;"><strong>🎯 Bad report = rejected bug</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 10 -->
+                <div class="phase-container">
+                    <div class="phase-number">10</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🧪 ADVANCED TOPICS</h3>
+                            </div>
+                            <span class="phase-duration">2–3 months</span>
+                        </div>
+                        <div class="phase-content">
+                            <ul class="phase-list">
+                                <li>Advanced XSS chaining</li>
+                                <li>OAuth misconfigurations</li>
+                                <li>GraphQL security</li>
+                                <li>API security</li>
+                                <li>Cloud security basics</li>
+                                <li>Mobile security (intro)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 11 -->
+                <div class="phase-container">
+                    <div class="phase-number">11</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🏆 REAL-WORLD PRACTICE</h3>
+                            </div>
+                            <span class="phase-duration">Continuous</span>
+                        </div>
+                        <div class="phase-content">
+                            <ul class="phase-list">
+                                <li>✔ Bug bounty programs</li>
+                                <li>✔ CTFs</li>
+                                <li>✔ Open-source contribution</li>
+                                <li>✔ Write blogs / notes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Information Sections -->
+            <div class="additional-sections">
+                <!-- Daily Study Plan -->
+                <div class="info-card">
+                    <h3>🕒 Daily Study Plan (IDEAL)</h3>
+                    <ul class="phase-list">
+                        <li>1–2 hrs theory</li>
+                        <li>2–3 hrs labs</li>
+                        <li>30 min notes</li>
+                    </ul>
+                </div>
+
+                <!-- Certifications -->
+                <div class="info-card">
+                    <h3>🎓 Certifications (Optional)</h3>
+                    <ul class="phase-list">
+                        <li>CEH (Beginner)</li>
+                        <li>eJPT</li>
+                        <li>PNPT</li>
+                        <li>OSCP (Advanced)</li>
+                    </ul>
+                </div>
+
+                <!-- Common Mistakes -->
+                <div class="info-card">
+                    <h3>🚫 Common Mistakes</h3>
+                    <ul class="phase-list">
+                        <li>❌ Tools without fundamentals</li>
+                        <li>❌ Illegal testing</li>
+                        <li>❌ Skipping report writing</li>
+                        <li>❌ Expecting fast money</li>
+                    </ul>
+                </div>
+
+                <!-- Career Paths -->
+                <div class="info-card">
+                    <h3>🏁 Final Goal Paths</h3>
+                    <p style="margin-bottom: 1rem;">Choose one:</p>
+                    <ul class="phase-list">
+                        <li>Bug Bounty Hunter</li>
+                        <li>Pentester</li>
+                        <li>SOC Analyst</li>
+                        <li>Red Teamer</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Your ethical hacking journey starts here</p>
+            </div>
+            <div class="footer-section">
+                <h4>Learn</h4>
+                <a href="learn.html">Courses</a>
+                <a href="labs.html">Practice Labs</a>
+                <a href="complete-roadmap.html">Roadmap</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

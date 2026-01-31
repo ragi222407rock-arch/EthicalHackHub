@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Top Kali Linux Tools for Ethical Hacking">
+    <title>Ethical Hacking Tools - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .tools-page {
+            padding: 8rem 0 4rem;
+            min-height: 100vh;
+        }
+
+        .tools-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .tools-intro {
+            max-width: 800px;
+            margin: 1rem auto 3rem;
+            text-align: center;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .category-section {
+            margin-bottom: 4rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--color-accent-cyan);
+        }
+
+        .category-icon {
+            font-size: 2rem;
+        }
+
+        .category-title {
+            color: var(--color-accent-cyan);
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .tool-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-accent-cyan);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.2);
+        }
+
+        .tool-card.priority::before {
+            content: '⭐ PRIORITY';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--color-accent-green);
+            color: var(--color-bg-primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-number {
+            background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-green));
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--color-bg-primary);
+        }
+
+        .tool-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-accent-cyan);
+        }
+
+        .tool-description {
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .tool-features {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+
+        .tool-features li {
+            padding: 0.25rem 0;
+            color: var(--color-text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tool-features li::before {
+            content: '▸';
+            color: var(--color-accent-green);
+        }
+
+        .tool-command {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid var(--color-accent-cyan);
+            padding: 0.75rem;
+            margin-top: 1rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            color: var(--color-accent-green);
+            overflow-x: auto;
+        }
+
+        .priority-box {
+            background: rgba(0, 255, 135, 0.1);
+            border: 2px solid var(--color-accent-green);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+
+        .priority-box h3 {
+            color: var(--color-accent-green);
+            margin-bottom: 1rem;
+        }
+
+        .priority-tools {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .priority-tool {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--color-accent-cyan);
+        }
+
+        .warning-box {
+            background: rgba(255, 193, 7, 0.1);
+            border: 2px solid #ffc107;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .warning-box h3 {
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="learn.html" class="nav-link">Learn</a>
+                <a href="labs.html" class="nav-link">Labs</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="tools-page">
+        <div class="container">
+            <!-- Header -->
+            <div class="tools-header">
+                <h1 class="gradient-text">🔥 Top Kali Linux Tools</h1>
+                <p class="tools-intro"><strong>Most-Used Tools for Ethical Hacking</strong><br>Every pentester, bug
+                    bounty hunter, and ethical hacker should master these tools. Grouped by real-world usage, not just
+                    theory.</p>
+            </div>
+
+            <!-- Warning -->
+            <div class="warning-box">
+                <h3>⚠️ LEGAL WARNING</h3>
+                <p><strong>Only use these tools with explicit permission.</strong> Unauthorized use of hacking tools is
+                    illegal. Always get written authorization before testing any system.</p>
+            </div>
+
+            <!-- Category 1: Information Gathering -->
+            <div class="category-section">
+                <div class="category-header">
+                    <span class="category-icon">🔍</span>
+                    <h2 class="category-title">Information Gathering / Recon</h2>
+                </div>
+                <p style="color: var(--color-text-secondary); margin-bottom: 2rem;">These tools are used in every attack
+                    chain for reconnaissance and information gathering.</p>
+
+                <div class="tools-grid">
+                    <div class="tool-card priority">
+                        <div class="tool-header">
+                            <div class="tool-number">1</div>
+                            <h3 class="tool-title">Nmap</h3>
+                        </div>
+                        <p class="tool-description">The #1 network scanning tool. Essential for every pentester.</p>
+                        <ul class="tool-features">
+                            <li>Network scanning</li>
+                            <li>Open ports & services detection</li>
+                            <li>OS detection</li>
+                            <li>Service version detection</li>
+                        </ul>
+                        <div class="tool-command">nmap -sC -sV -A target.com</div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-number">2</div>
+                            <h3 class="tool-title">Amass</h3>
+                        </div>
+                        <p class="tool-description">Powerful subdomain enumeration and asset discovery tool.</p>
+                        <ul class="tool-features">
+                            <li>Subdomain enumeration</li>
+                            <li>Asset discovery</li>
+                            <li>DNS brute-forcing</li>
+                        </ul>
+                        <div class="tool-command">amass enum -d example.com</div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-number">3</div>
+                            <h3 class="tool-title">Subfinder</h3>
+                        </div>
+                        <p class="tool-description">Fast passive subdomain discovery tool.</p>
+                        <ul class="tool-features">
+                            <li>Passive subdomain enumeration</li>
+                            <li>Multiple source APIs</li>
+                            <li>Fast and efficient</li>
+                        </ul>
+                        <div class="tool-command">subfinder -d example.com</div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-number">4</div>
+                            <h3 class="tool-title">theHarvester</h3>
+                        </div>
+                        <p class="tool-description">OSINT tool for gathering emails, subdomains, and employee info.</p>
+                        <ul class="tool-features">
+                            <li>Email harvesting</li>
+                            <li>Subdomain discovery</li>
+                            <li>Employee information</li>
+                        </ul>
+                        <div class="tool-command">theHarvester -d example.com -b google</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 2: Web Application Hacking -->
+            <div class="category-section">
+                <div class="category-header">
+                    <span class="category-icon">🌐</span>
+                    <h2 class="category-title">Web Application Hacking (Bug Bounty Core)</h2>
+                </div>
+                <p style="color: var(--color-text-secondary); margin-bottom: 2rem;">Essential tools for finding web
+                    vulnerabilities and earning bug bounties.</p>
+
+                <div class="tools-grid">
+                    <div class="tool-card priority">
+                        <div class="tool-header">
+                            <div class="tool-number">5</div>
+                            <h3 class="tool-title">Burp Suite</h3>
+                        </div>
+                        <p class="tool-description">👑 KING of web security testing. 70% of web bugs are found using
+                            Burp!</p>
+                        <ul class="tool-features">
+                            <li>HTTP request interception</li>
+                            <li>Parameter modification</li>
+                            <li>Auth bugs, IDOR, XSS detection</li>
+                            <li>Automated scanning</li>
+                        </ul>
+                        <div class="tool-command">burpsuite # GUI-based tool</div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-number">6</div>
+                            <h3 class="tool-title">Nikto</h3>
+                        </div>
+                        <p class="tool-description">Web server misconfiguration scanner.</p>
+                        <ul class="tool-features">
+                            <li>Server configuration analysis</li>
+                            <li>Outdated software detection</li>
+                            <li>Vulnerability scanning</li>
+                        </ul>
+                        <div class="tool-command">nikto -h target.com</div>
+                    </div>
+
+                    <div class="tool-card priority">
+                        <div class="tool-header">
+                            <div class="tool-number">7</div>
+                            <h3 class="tool-title">FFUF</h3>
+                        </div>
+                        <p class="tool-description">Fast directory and parameter fuzzer.</p>
+                        <ul class="tool-features">
+                            <li>Directory brute-forcing</li>
+                            <li>Parameter fuzzing</li>
+                            <li>High-speed scanning</li>
+                        </ul>
+                        <div class="tool-command">ffuf -u https://site.com/FUZZ -w wordlist.txt</div>
+                    </div>
+
+                    <div class="tool-card priority">
+                        <div class="tool-header">
+                            <div class="tool-number">8</div>
+                            <h3 class="tool-title">Gobuster</h3>
+                        </div>
+                        <p class="tool-description">Directory, DNS, and VHost brute-forcing tool.</p>
+                        <ul class="tool-features">
+                            <li>Directory enumeration</li>
+                            <li>DNS brute-forcing</li>
+                            <li>VHost discovery</li>
+                        </ul>
+                        <div class="tool-command">gobuster dir -u site.com -w wordlist.txt</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 3: Exploitation -->
+            <div class="category-section">
+                <div class="category-header">
+                    <span class="category-icon">💥</span>
+                    <h2 class="category-title">Exploitation & Attack Frameworks</h2>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card priority">
+                        <div class="tool-header">
+                            <div class="tool-number">9</div>
+                            <h3 class="tool-title">Metasploit Framework</h3>
+                        </div>
+                        <p class="tool-description">The ultimate penetration testing framework.</p>
+                        <ul class="tool-features">
+                            <li>Exploit database</li>
+                            <li>Payload generation</li>
+                            <li>Post-exploitation modules</li>
+                            <li>Meterpreter shell</li>
+                        </ul>
+                        <div class="tool-command">msfconsole</div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-number">10</div>
+                            <h3 class="tool-title">Searchsploit</h3>
+                        </div>
+                        <p class="tool-description">Local search tool for Exploit-DB.</p>
+                        <ul class="tool-features">
+                            <li>Offline exploit database</li>
+                            <li>Quick exploit search</li>
+                            <li>CVE lookup</li>
+                        </ul>
+                        <div class="tool-command">searchsploit apache 2.4</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 4: Password Attacks -->
+            <div class="category-section">
+                <div class="category-header">
+                    <span class="category-icon">🔐</span>
+                    <h2 class="category-title">Password & Credential Attacks</h2>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card priority">
+                        <div class="tool-header">
+                            <div class="tool-number">11</div>
+                            <h3 class="tool-title">Hydra</h3>
+                        </div>
+                        <p class="tool-description">Fast online brute-force attack tool.</p>
+                        <ul class="tool-features">
+                            <li>Multi-protocol support</li>
+                            <li>SSH, FTP, HTTP brute-force</li>
+                            <li>Fast parallel processing</li>
+                        </ul>
+                        <div class="tool-command">hydra -l admin -P pass.txt ssh://target</div>
+                    </div>
+
+                    <div class="tool-card priority">
+                        <div class="tool-header">
+                            <div class="tool-number">12</div>
+                            <h3 class="tool-title">John the Ripper</h3>
+                        </div>
+                        <p class="tool-description">Offline password cracking tool.</p>
+                        <ul class="tool-features">
+                            <li>Multiple hash types</li>
+                            <li>Dictionary attacks</li>
+                            <li>Rule-based cracking</li>
+                        </ul>
+                        <div class="tool-command">john hashes.txt</div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-number">13</div>
+                            <h3 class="tool-title">Hashcat</h3>
+                        </div>
+                        <p class="tool-description">GPU-based password recovery tool.</p>
+                        <ul class="tool-features">
+                            <li>GPU acceleration</li>
+                            <li>200+ hash algorithms</li>
+                            <li>Extremely fast</li>
+                        </ul>
+                        <div class="tool-command">hashcat -m 0 hashes.txt wordlist.txt</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 5: Network Sniffing -->
+            <div class="category-section">
+                <div class="category-header">
+                    <span class="category-icon">🕵️</span>
+                    <h2 class="category-title">Network Sniffing & MITM</h2>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card priority">
+                        <div class="tool-header">
+                            <div class="tool-number">14</div>
+                            <h3 class="tool-title">Wireshark</h3>
+                        </div>
+                        <p class="tool-description">The world's most popular network protocol analyzer.</p>
+                        <ul class="tool-features">
+                            <li>Packet capture</li>
+                            <li>Network traffic analysis</li>
+                            <li>Protocol decoding</li>
+                        </ul>
+                        <div class="tool-command">wireshark # GUI-based tool</div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-number">15</div>
+                            <h3 class="tool-title">Ettercap</h3>
+                        </div>
+                        <p class="tool-description">Man-in-the-Middle attack suite.</p>
+                        <ul class="tool-features">
+                            <li>ARP poisoning</li>
+                            <li>Credential sniffing</li>
+                            <li>Traffic manipulation</li>
+                        </ul>
+                        <div class="tool-command">ettercap -G # GUI mode</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 6: Wireless Hacking -->
+            <div class="category-section">
+                <div class="category-header">
+                    <span class="category-icon">📡</span>
+                    <h2 class="category-title">Wireless Hacking</h2>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-number">16</div>
+                            <h3 class="tool-title">Aircrack-ng Suite</h3>
+                        </div>
+                        <p class="tool-description">Complete WiFi security auditing suite.</p>
+                        <ul class="tool-features">
+                            <li>WiFi password cracking</li>
+                            <li>Packet capture</li>
+                            <li>WEP/WPA/WPA2 attacks</li>
+                        </ul>
+                        <div class="tool-command">airmon-ng start wlan0</div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-number">17</div>
+                            <h3 class="tool-title">Reaver</h3>
+                        </div>
+                        <p class="tool-description">WPS brute-force attack tool.</p>
+                        <ul class="tool-features">
+                            <li>WPS PIN attacks</li>
+                            <li>Pixie dust attacks</li>
+                        </ul>
+                        <div class="tool-command">reaver -i wlan0mon -b BSSID</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 7: Vulnerability Scanning -->
+            <div class="category-section">
+                <div class="category-header">
+                    <span class="category-icon">🧪</span>
+                    <h2 class="category-title">Vulnerability Scanning</h2>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card priority">
+                        <div class="tool-header">
+                            <div class="tool-number">18</div>
+                            <h3 class="tool-title">Nuclei</h3>
+                        </div>
+                        <p class="tool-description">⭐ Bug bounty favorite! Template-based vulnerability scanner.</p>
+                        <ul class="tool-features">
+                            <li>YAML-based templates</li>
+                            <li>Custom vulnerability checks</li>
+                            <li>Fast scanning</li>
+                            <li>Community templates</li>
+                        </ul>
+                        <div class="tool-command">nuclei -u target.com</div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-number">19</div>
+                            <h3 class="tool-title">OpenVAS</h3>
+                        </div>
+                        <p class="tool-description">Full-featured vulnerability scanner.</p>
+                        <ul class="tool-features">
+                            <li>Comprehensive scanning</li>
+                            <li>Enterprise-level reports</li>
+                            <li>Automatic updates</li>
+                        </ul>
+                        <div class="tool-command">openvas-setup # Initial setup</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 8: Forensics & Reverse Engineering -->
+            <div class="category-section">
+                <div class="category-header">
+                    <span class="category-icon">📁</span>
+                    <h2 class="category-title">Forensics & Reverse Engineering</h2>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-number">20</div>
+                            <h3 class="tool-title">Ghidra</h3>
+                        </div>
+                        <p class="tool-description">NSA's reverse engineering tool.</p>
+                        <ul class="tool-features">
+                            <li>Malware analysis</li>
+                            <li>Binary reverse engineering</li>
+                            <li>Decompilation</li>
+                        </ul>
+                        <div class="tool-command">ghidra # GUI-based tool</div>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-header">
+                            <div class="tool-number">21</div>
+                            <h3 class="tool-title">Binwalk</h3>
+                        </div>
+                        <p class="tool-description">Firmware analysis and extraction tool.</p>
+                        <ul class="tool-features">
+                            <li>Firmware extraction</li>
+                            <li>File signature analysis</li>
+                            <li>Embedded file detection</li>
+                        </ul>
+                        <div class="tool-command">binwalk firmware.bin</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Priority Tools -->
+            <div class="priority-box">
+                <h3>🚀 TOP 10 PRIORITY TOOLS (Beginners Start Here!)</h3>
+                <p style="color: var(--color-text-secondary); margin-bottom: 1rem;">If you're a beginner, master these
+                    10 tools first before moving to others:</p>
+                <div class="priority-tools">
+                    <div class="priority-tool">1. Nmap</div>
+                    <div class="priority-tool">2. Burp Suite</div>
+                    <div class="priority-tool">3. Metasploit</div>
+                    <div class="priority-tool">4. FFUF</div>
+                    <div class="priority-tool">5. Nuclei</div>
+                    <div class="priority-tool">6. Hydra</div>
+                    <div class="priority-tool">7. Wireshark</div>
+                    <div class="priority-tool">8. Gobuster</div>
+                    <div class="priority-tool">9. Amass</div>
+                    <div class="priority-tool">10. John the Ripper</div>
+                </div>
+            </div>
+
+            <!-- Real-World Tip -->
+            <div class="warning-box"
+                style="background: rgba(0, 229, 255, 0.1); border-color: var(--color-accent-cyan);">
+                <h3 style="color: var(--color-accent-cyan);">🎯 REAL-WORLD TIP</h3>
+                <p><strong>Tools don't make a hacker — understanding does.</strong><br>Manual testing + logic >
+                    automated tools. Learn WHY each tool works, not just HOW to run it.</p>
+            </div>
+
+            <!-- Navigation -->
+            <p style="text-align: center; padding: 3rem 0;">
+                <a href="dashboard.html" class="btn btn-primary">← Back to Dashboard</a>
+                <a href="labs.html" class="btn btn-secondary" style="margin-left: 1rem;">Practice Labs →</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Master ethical hacking tools</p>
+            </div>
+            <div class="footer-section">
+                <h4>Learn</h4>
+                <a href="learn.html">Courses</a>
+                <a href="labs.html">Labs</a>
+                <a href="roadmaps.html">Roadmaps</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

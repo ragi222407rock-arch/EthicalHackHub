@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Disclaimer - EthicalHackHub">
+    <title>Disclaimer - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .policy-page {
+            padding: 8rem 0 4rem;
+            min-height: 100vh;
+        }
+
+        .policy-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .policy-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 3rem;
+        }
+
+        .policy-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .policy-section h2 {
+            color: var(--color-accent-cyan);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .policy-section p {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .policy-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .policy-section ul li {
+            padding: 0.5rem 0 0.5rem 2rem;
+            position: relative;
+            color: var(--color-text-secondary);
+        }
+
+        .policy-section ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0.5rem;
+            color: var(--color-accent-cyan);
+            font-weight: 700;
+        }
+
+        .warning-box {
+            background: rgba(255, 193, 7, 0.05);
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .danger-box {
+            background: rgba(255, 68, 68, 0.05);
+            border-left: 4px solid #ff4444;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box {
+            background: rgba(0, 229, 255, 0.05);
+            border-left: 4px solid var(--color-accent-cyan);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .last-updated {
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="learn.html" class="nav-link">Learn</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="about.html" class="nav-link">About</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Policy Content -->
+    <section class="policy-page">
+        <div class="container">
+            <div class="policy-header">
+                <h1 class="gradient-text">⚠️ Disclaimer</h1>
+                <p style="color: var(--color-text-secondary); margin-top: 1rem;">Last updated: January 21, 2026</p>
+            </div>
+
+            <div class="policy-content">
+                <!-- Educational Purpose -->
+                <div class="policy-section">
+                    <h2>📚 Educational Purpose Only</h2>
+                    <div class="warning-box">
+                        <p style="font-size: 1.125rem; margin: 0;"><strong>All content on this website is provided for
+                                educational purposes only.</strong></p>
+                    </div>
+                    <p>This platform is designed to teach ethical hacking and cybersecurity concepts in a legal and
+                        responsible manner. The knowledge should be used to:</p>
+                    <ul>
+                        <li>Understand cybersecurity principles</li>
+                        <li>Protect systems and networks</li>
+                        <li>Build a career in ethical security</li>
+                        <li>Practice on authorized platforms only</li>
+                    </ul>
+                </div>
+
+                <!-- What We Do NOT Promote -->
+                <div class="policy-section">
+                    <h2>❌ What We Do NOT Promote</h2>
+                    <div class="danger-box">
+                        <ul style="margin: 0;">
+                            <li>We do <strong>NOT</strong> promote cybercrime</li>
+                            <li>We do <strong>NOT</strong> support illegal hacking</li>
+                            <li>We do <strong>NOT</strong> encourage unauthorized access</li>
+                            <li>We do <strong>NOT</strong> endorse malicious activities</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- User Responsibility -->
+                <div class="policy-section">
+                    <h2>👤 User Responsibility</h2>
+                    <div class="highlight-box">
+                        <p style="margin: 0;"><strong>Users are solely responsible for their actions.</strong></p>
+                    </div>
+                    <p>By using this platform, you acknowledge that:</p>
+                    <ul>
+                        <li>You will apply knowledge only on systems you own or have <strong>explicit
+                                permission</strong> to test</li>
+                        <li>You understand that unauthorized access is <strong>illegal</strong></li>
+                        <li>You accept full responsibility for any consequences of your actions</li>
+                        <li>You will not hold this platform liable for any misuse</li>
+                    </ul>
+                </div>
+
+                <!-- Platform Liability -->
+                <div class="policy-section">
+                    <h2>🛡️ Platform Liability</h2>
+                    <p>The platform will <strong>not be responsible</strong> for:</p>
+                    <ul>
+                        <li>Any misuse of information or techniques learned</li>
+                        <li>Legal consequences arising from unethical actions</li>
+                        <li>Damages caused to third-party systems</li>
+                        <li>Financial losses or legal penalties incurred by users</li>
+                        <li>Actions taken outside authorized learning environments</li>
+                    </ul>
+                </div>
+
+                <!-- Authorized Use Only -->
+                <div class="policy-section">
+                    <h2>✅ Authorized Use Only</h2>
+                    <div class="warning-box">
+                        <p style="margin-bottom: 1rem;"><strong>Apply knowledge ONLY on:</strong></p>
+                        <ul style="margin: 0;">
+                            <li>Systems you own</li>
+                            <li>Systems you have <strong>written permission</strong> to test</li>
+                            <li>Authorized bug bounty programs</li>
+                            <li>Practice labs provided by this platform</li>
+                            <li>Educational environments with explicit consent</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- No Guarantees -->
+                <div class="policy-section">
+                    <h2>⚖️ No Guarantees</h2>
+                    <p>This platform does <strong>NOT</strong> guarantee:</p>
+                    <ul>
+                        <li>Job placement or employment</li>
+                        <li>Bug bounty earnings or income</li>
+                        <li>Success in certifications or exams</li>
+                        <li>Specific career outcomes</li>
+                    </ul>
+                    <p>We provide <strong>skills and education</strong>, not promises or guarantees.</p>
+                </div>
+
+                <!-- Content Accuracy -->
+                <div class="policy-section">
+                    <h2>📖 Content Accuracy</h2>
+                    <p>While we strive to provide accurate and up-to-date information:</p>
+                    <ul>
+                        <li>Cybersecurity is a rapidly evolving field</li>
+                        <li>Information may become outdated</li>
+                        <li>Users should verify critical information</li>
+                        <li>We are not liable for any errors or omissions</li>
+                    </ul>
+                </div>
+
+                <!-- Legal Compliance -->
+                <div class="policy-section">
+                    <h2>⚖️ Legal Compliance</h2>
+                    <div class="danger-box">
+                        <p style="margin: 0;"><strong>Unauthorized hacking is a CRIME.</strong></p>
+                    </div>
+                    <p style="margin-top: 1rem;">You must comply with:</p>
+                    <ul>
+                        <li>All local, national, and international laws</li>
+                        <li>Computer fraud and abuse regulations</li>
+                        <li>Data protection laws</li>
+                        <li>Intellectual property rights</li>
+                    </ul>
+                    <p><strong>Violation of laws may result in criminal prosecution, fines, and imprisonment.</strong>
+                    </p>
+                </div>
+
+                <!-- Account Termination -->
+                <div class="policy-section">
+                    <h2>🚫 Account Termination</h2>
+                    <p>Accounts will be <strong>immediately terminated</strong> if:</p>
+                    <ul>
+                        <li>Evidence of illegal activity is found</li>
+                        <li>Platform resources are misused</li>
+                        <li>Ethical guidelines are violated</li>
+                    </ul>
+                    <p><strong>No refunds will be issued in such cases.</strong></p>
+                </div>
+
+                <!-- Final Notice -->
+                <div class="policy-section">
+                    <div class="warning-box">
+                        <h3 style="color: #ffc107; margin-bottom: 1rem;">⚠️ FINAL NOTICE</h3>
+                        <p style="margin: 0;"><strong>By using this platform, you acknowledge that you have read,
+                                understood, and agree to this disclaimer. You accept full responsibility for your
+                                actions and will use the knowledge gained solely for ethical and legal
+                                purposes.</strong></p>
+                    </div>
+                </div>
+
+                <div class="last-updated">
+                    <p>&copy; 2026 | Ethical Hacking & Cybersecurity Learning Platform</p>
+                    <p style="margin-top: 0.5rem;">
+                        <a href="terms.html" style="color: var(--color-accent-cyan);">Terms & Conditions</a> •
+                        <a href="privacy-policy.html" style="color: var(--color-accent-cyan);">Privacy Policy</a> •
+                        <a href="refund-policy.html" style="color: var(--color-accent-cyan);">Refund Policy</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Legal & ethical cybersecurity education</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="learn.html">Courses</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="terms.html">Terms & Conditions</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="refund-policy.html">Refund Policy</a>
+            </div>
+            <div class="footer-section">
+                <h4>Connect</h4>
+                <a href="contact.html">Contact</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. All rights reserved. | For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

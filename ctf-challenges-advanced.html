@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTF Challenges (50+) - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .ctf-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #2e1a2e 70%, #1a1a2e 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .ctf-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #00ff87);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00ff87;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .ctf-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.625rem 1.25rem;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 20px;
+            color: #00e5ff;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: rgba(0, 229, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            border-color: #00e5ff;
+        }
+
+        .category-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-icon {
+            font-size: 1.5rem;
+        }
+
+        .category-title {
+            color: #fff;
+            font-size: 1.25rem;
+        }
+
+        .category-count {
+            background: rgba(168, 85, 247, 0.2);
+            color: #a855f7;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1rem;
+        }
+
+        .challenge-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 229, 255, 0.1);
+        }
+
+        .challenge-card.solved {
+            border-color: #00ff87;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid #333;
+        }
+
+        .challenge-name {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .difficulty {
+            padding: 0.25rem 0.625rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .difficulty.easy {
+            background: rgba(0, 255, 135, 0.2);
+            color: #00ff87;
+        }
+
+        .difficulty.medium {
+            background: rgba(254, 202, 87, 0.2);
+            color: #feca57;
+        }
+
+        .difficulty.hard {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+        }
+
+        .card-body {
+            padding: 1rem;
+        }
+
+        .challenge-desc {
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+
+        .challenge-data {
+            background: #0d1117;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #00e5ff;
+            margin-bottom: 0.75rem;
+            word-break: break-all;
+        }
+
+        .points-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .points {
+            color: #feca57;
+            font-weight: 600;
+        }
+
+        .hint-btn {
+            background: rgba(168, 85, 247, 0.2);
+            border: none;
+            border-radius: 4px;
+            color: #a855f7;
+            padding: 0.375rem 0.75rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .hint-text {
+            background: rgba(168, 85, 247, 0.1);
+            padding: 0.75rem;
+            border-radius: 6px;
+            color: #a855f7;
+            font-size: 0.8rem;
+            margin-bottom: 0.75rem;
+            display: none;
+        }
+
+        .hint-text.show {
+            display: block;
+        }
+
+        .answer-input {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .answer-input input {
+            flex: 1;
+            padding: 0.625rem;
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 0.85rem;
+        }
+
+        .answer-input input:focus {
+            outline: none;
+            border-color: #00e5ff;
+        }
+
+        .submit-btn {
+            padding: 0.625rem 1rem;
+            background: linear-gradient(135deg, #00ff87, #00e5ff);
+            border: none;
+            border-radius: 6px;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .solved-badge {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            color: #00ff87;
+            font-weight: 600;
+        }
+
+        .challenge-card.solved .solved-badge {
+            display: flex;
+        }
+
+        .challenge-card.solved .answer-input {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .ctf-hero h1 {
+                font-size: 2rem;
+            }
+
+            .challenges-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-bar {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="ctf-challenges-advanced.html" class="active">CTF</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="ctf-hero">
+        <h1>🏆 CTF Challenge Arena</h1>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto;">50+ challenges across 10 categories. Test your hacking
+            skills!</p>
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value" id="totalChallenges">50</div>
+                <div class="stat-label">Challenges</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="solvedCount">0</div>
+                <div class="stat-label">Solved</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="totalPoints">0</div>
+                <div class="stat-label">Points</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ctf-container">
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterCategory('all')">All</button>
+            <button class="filter-btn" onclick="filterCategory('web')">🌐 Web</button>
+            <button class="filter-btn" onclick="filterCategory('crypto')">🔐 Crypto</button>
+            <button class="filter-btn" onclick="filterCategory('forensics')">🔍 Forensics</button>
+            <button class="filter-btn" onclick="filterCategory('pwn')">💣 Pwn</button>
+            <button class="filter-btn" onclick="filterCategory('reverse')">⚙️ Reverse</button>
+            <button class="filter-btn" onclick="filterCategory('misc')">🎲 Misc</button>
+            <button class="filter-btn" onclick="filterCategory('osint')">🕵️ OSINT</button>
+            <button class="filter-btn" onclick="filterCategory('stego')">🖼️ Stego</button>
+        </div>
+
+        <div id="challengesContainer"></div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Happy Hacking! 🏆</p>
+    </footer>
+
+    <script>
+        const challenges = [
+            // Web Challenges (10)
+            {
+                id: 1, category: 'web', name: 'XSS Basics', difficulty: 'easy', points: 50,
+                desc: 'Find the reflected XSS in the search parameter.',
+                data: 'https://vuln.site/search?q=YOUR_PAYLOAD', answer: 'flag{xss_is_fun}',
+                hint: 'Try script tags with alert()'
+            },
+            {
+                id: 2, category: 'web', name: 'SQL Login Bypass', difficulty: 'easy', points: 50,
+                desc: 'Bypass the login form using SQL injection.',
+                data: 'admin:::password123', answer: 'flag{sqli_master}',
+                hint: 'Try: \' OR 1=1 --'
+            },
+            {
+                id: 3, category: 'web', name: 'IDOR Hunter', difficulty: 'medium', points: 100,
+                desc: 'Access another user\'s profile data.',
+                data: 'GET /api/users/1001/profile', answer: 'flag{idor_detected}',
+                hint: 'Change the user ID in the URL'
+            },
+            {
+                id: 4, category: 'web', name: 'JWT Forgery', difficulty: 'medium', points: 100,
+                desc: 'Forge a JWT token to become admin.',
+                data: 'eyJhbGciOiJub25lIn0.eyJ1c2VyIjoiZ3Vlc3QifQ.', answer: 'flag{jwt_none_attack}',
+                hint: 'Algorithm "none" attack'
+            },
+            {
+                id: 5, category: 'web', name: 'SSRF Explorer', difficulty: 'hard', points: 150,
+                desc: 'Exploit SSRF to read internal files.',
+                data: 'https://app.site/fetch?url=', answer: 'flag{ssrf_internal}',
+                hint: 'Try file:// or http://localhost'
+            },
+            {
+                id: 6, category: 'web', name: 'XXE Attack', difficulty: 'hard', points: 150,
+                desc: 'Extract /etc/passwd using XXE.',
+                data: '<?xml version="1.0"?><data>test</data>', answer: 'flag{xxe_file_read}',
+                hint: 'Define external entity with SYSTEM'
+            },
+            {
+                id: 7, category: 'web', name: 'CSRF Token Bypass', difficulty: 'medium', points: 100,
+                desc: 'Bypass CSRF protection to change password.',
+                data: 'X-CSRF-Token: verify_me', answer: 'flag{csrf_bypassed}',
+                hint: 'Check if token is validated on all methods'
+            },
+            {
+                id: 8, category: 'web', name: 'NoSQL Injection', difficulty: 'medium', points: 100,
+                desc: 'Bypass MongoDB authentication.',
+                data: '{"user":"admin","pass":"???"}', answer: 'flag{nosql_login}',
+                hint: 'Try {"$ne": ""} operator'
+            },
+            {
+                id: 9, category: 'web', name: 'Open Redirect', difficulty: 'easy', points: 50,
+                desc: 'Find the open redirect vulnerability.',
+                data: 'https://site.com/redirect?url=', answer: 'flag{redirect_phish}',
+                hint: 'Try redirecting to evil.com'
+            },
+            {
+                id: 10, category: 'web', name: 'Mass Assignment', difficulty: 'hard', points: 150,
+                desc: 'Escalate privileges using mass assignment.',
+                data: 'PUT /api/users/me {"name":"test"}', answer: 'flag{mass_assign_admin}',
+                hint: 'Add "role":"admin" to the request'
+            },
+
+            // Crypto Challenges (8)
+            {
+                id: 11, category: 'crypto', name: 'Caesar Cipher', difficulty: 'easy', points: 50,
+                desc: 'Decrypt this Caesar cipher message.',
+                data: 'iodj{fdhvdu_flskhu}', answer: 'flag{caesar_cipher}',
+                hint: 'Shift of 3'
+            },
+            {
+                id: 12, category: 'crypto', name: 'Base64 Decode', difficulty: 'easy', points: 50,
+                desc: 'Decode this Base64 string.',
+                data: 'ZmxhZ3tiYXNlNjRfZGVjb2RlfQ==', answer: 'flag{base64_decode}',
+                hint: 'Standard Base64 encoding'
+            },
+            {
+                id: 13, category: 'crypto', name: 'ROT13 Message', difficulty: 'easy', points: 50,
+                desc: 'Decode the ROT13 encrypted message.',
+                data: 'synt{ebg_guvegrra}', answer: 'flag{rot_thirteen}',
+                hint: 'A becomes N, B becomes O...'
+            },
+            {
+                id: 14, category: 'crypto', name: 'Hash Cracking', difficulty: 'medium', points: 100,
+                desc: 'Crack this MD5 hash.',
+                data: '5d41402abc4b2a76b9719d911017c592', answer: 'flag{md5_hello}',
+                hint: 'Common word, 5 letters'
+            },
+            {
+                id: 15, category: 'crypto', name: 'XOR Challenge', difficulty: 'medium', points: 100,
+                desc: 'Find the XOR key to decrypt.',
+                data: '0x16 0x0c 0x06 0x0b 0x15 (key=0x73)', answer: 'flag{xor_key}',
+                hint: 'XOR each byte with 0x73'
+            },
+            {
+                id: 16, category: 'crypto', name: 'Vigenère Cipher', difficulty: 'hard', points: 150,
+                desc: 'Break the Vigenère cipher.',
+                data: 'gsre{zmekwawi_tawmgi}', answer: 'flag{vigenere_cipher}',
+                hint: 'Key is "secret"'
+            },
+            {
+                id: 17, category: 'crypto', name: 'RSA Basics', difficulty: 'hard', points: 150,
+                desc: 'Decrypt RSA with small e and n.',
+                data: 'c=2790, e=3, n=3233', answer: 'flag{rsa_small_e}',
+                hint: 'Factor n, find d'
+            },
+            {
+                id: 18, category: 'crypto', name: 'Hex Decode', difficulty: 'easy', points: 50,
+                desc: 'Convert hex to ASCII.',
+                data: '666c61677b6865785f6465636f64657d', answer: 'flag{hex_decode}',
+                hint: 'Each 2 hex chars = 1 ASCII char'
+            },
+
+            // Forensics Challenges (6)
+            {
+                id: 19, category: 'forensics', name: 'File Header', difficulty: 'easy', points: 50,
+                desc: 'Identify the file type from magic bytes.',
+                data: '89 50 4E 47 0D 0A 1A 0A', answer: 'flag{png_magic}',
+                hint: 'Check file signature databases'
+            },
+            {
+                id: 20, category: 'forensics', name: 'Metadata Hunt', difficulty: 'easy', points: 50,
+                desc: 'Find hidden data in image metadata.',
+                data: 'image.jpg (EXIF data hidden)', answer: 'flag{exif_hidden}',
+                hint: 'Use exiftool or strings'
+            },
+            {
+                id: 21, category: 'forensics', name: 'Deleted Files', difficulty: 'medium', points: 100,
+                desc: 'Recover the deleted flag file.',
+                data: 'disk.img (ext4 filesystem)', answer: 'flag{file_recovery}',
+                hint: 'Use autopsy or photorec'
+            },
+            {
+                id: 22, category: 'forensics', name: 'Memory Dump', difficulty: 'hard', points: 150,
+                desc: 'Extract credentials from memory.',
+                data: 'memdump.raw (Windows)', answer: 'flag{volatility_win}',
+                hint: 'Use Volatility, hashdump plugin'
+            },
+            {
+                id: 23, category: 'forensics', name: 'PCAP Analysis', difficulty: 'medium', points: 100,
+                desc: 'Find the flag in network traffic.',
+                data: 'capture.pcap (HTTP traffic)', answer: 'flag{wireshark_pro}',
+                hint: 'Follow TCP/HTTP streams'
+            },
+            {
+                id: 24, category: 'forensics', name: 'Log Analysis', difficulty: 'medium', points: 100,
+                desc: 'Find the attacker IP from logs.',
+                data: 'access.log (1000 entries)', answer: 'flag{log_hunter}',
+                hint: 'Look for unusual patterns or 4xx errors'
+            },
+
+            // Pwn Challenges (6)
+            {
+                id: 25, category: 'pwn', name: 'Buffer Overflow', difficulty: 'medium', points: 100,
+                desc: 'Exploit basic buffer overflow.',
+                data: 'gets(buffer[64])', answer: 'flag{bof_basics}',
+                hint: 'Overflow to overwrite return address'
+            },
+            {
+                id: 26, category: 'pwn', name: 'Format String', difficulty: 'hard', points: 150,
+                desc: 'Leak stack using format string.',
+                data: 'printf(user_input)', answer: 'flag{printf_leak}',
+                hint: 'Try %x or %p to leak stack'
+            },
+            {
+                id: 27, category: 'pwn', name: 'Return to Libc', difficulty: 'hard', points: 150,
+                desc: 'Bypass NX with ret2libc.',
+                data: 'Binary with NX enabled', answer: 'flag{ret2libc_win}',
+                hint: 'Find system() and /bin/sh in libc'
+            },
+            {
+                id: 28, category: 'pwn', name: 'Integer Overflow', difficulty: 'medium', points: 100,
+                desc: 'Exploit integer overflow to bypass check.',
+                data: 'if(size < 100) malloc(size)', answer: 'flag{int_overflow}',
+                hint: 'Negative numbers become large positive'
+            },
+            {
+                id: 29, category: 'pwn', name: 'Use After Free', difficulty: 'hard', points: 150,
+                desc: 'Exploit UAF vulnerability.',
+                data: 'Heap-based binary', answer: 'flag{heap_uaf}',
+                hint: 'Allocate same-sized chunk after free'
+            },
+            {
+                id: 30, category: 'pwn', name: 'Shellcode Exec', difficulty: 'hard', points: 150,
+                desc: 'Execute shellcode on the stack.',
+                data: 'Binary with executable stack', answer: 'flag{shellcode_run}',
+                hint: 'NOP sled + shellcode'
+            },
+
+            // Reverse Engineering (6)
+            {
+                id: 31, category: 'reverse', name: 'Strings Hunt', difficulty: 'easy', points: 50,
+                desc: 'Find the flag using strings command.',
+                data: 'mystery.exe', answer: 'flag{strings_easy}',
+                hint: 'strings mystery.exe | grep flag'
+            },
+            {
+                id: 32, category: 'reverse', name: 'XOR Decrypt', difficulty: 'medium', points: 100,
+                desc: 'Reverse the XOR encryption.',
+                data: 'encrypted_flag = [0x17,0x0d,...]', answer: 'flag{xor_reverse}',
+                hint: 'Single byte XOR key'
+            },
+            {
+                id: 33, category: 'reverse', name: 'Patch Binary', difficulty: 'medium', points: 100,
+                desc: 'Patch the binary to bypass check.',
+                data: 'jne → je at offset 0x1234', answer: 'flag{patched_jmp}',
+                hint: 'Change 75 to 74 in hex editor'
+            },
+            {
+                id: 34, category: 'reverse', name: 'ARM Assembly', difficulty: 'hard', points: 150,
+                desc: 'Reverse engineer ARM code.',
+                data: 'arm_binary (Raspberry Pi)', answer: 'flag{arm_reverse}',
+                hint: 'Use Ghidra with ARM support'
+            },
+            {
+                id: 35, category: 'reverse', name: 'Obfuscated JS', difficulty: 'medium', points: 100,
+                desc: 'Deobfuscate JavaScript to find flag.',
+                data: 'eval(unescape(...))', answer: 'flag{js_deobfuscate}',
+                hint: 'Replace eval with console.log'
+            },
+            {
+                id: 36, category: 'reverse', name: 'Android APK', difficulty: 'hard', points: 150,
+                desc: 'Extract flag from APK.',
+                data: 'app.apk', answer: 'flag{apk_reversed}',
+                hint: 'Use jadx or apktool'
+            },
+
+            // Misc Challenges (6)
+            {
+                id: 37, category: 'misc', name: 'QR Code', difficulty: 'easy', points: 50,
+                desc: 'Scan the QR code to find the flag.',
+                data: '[QR Code Image]', answer: 'flag{qr_scanned}',
+                hint: 'Use any QR scanner'
+            },
+            {
+                id: 38, category: 'misc', name: 'Barcode', difficulty: 'easy', points: 50,
+                desc: 'Read the barcode.',
+                data: '[Barcode 128]', answer: 'flag{barcode_read}',
+                hint: 'Use barcode scanner app'
+            },
+            {
+                id: 39, category: 'misc', name: 'Morse Code', difficulty: 'easy', points: 50,
+                desc: 'Decode the Morse code message.',
+                data: '..-. .-.. .- --. / -- --- .-. ... .', answer: 'flag{morse}',
+                hint: '. = dot, - = dash, / = space'
+            },
+            {
+                id: 40, category: 'misc', name: 'Braille', difficulty: 'medium', points: 100,
+                desc: 'Decode the Braille message.',
+                data: '⠋⠇⠁⠛⠃⠗⠁⠊⠇⠇⠑', answer: 'flag{braille}',
+                hint: 'Look up Braille alphabet'
+            },
+            {
+                id: 41, category: 'misc', name: 'Esoteric Lang', difficulty: 'hard', points: 150,
+                desc: 'Execute this Brainfuck code.',
+                data: '++++++[>++++++++++<-]>++.', answer: 'flag{brainfuck}',
+                hint: 'Online Brainfuck interpreter'
+            },
+            {
+                id: 42, category: 'misc', name: 'ZIP Password', difficulty: 'medium', points: 100,
+                desc: 'Crack the ZIP password.',
+                data: 'protected.zip', answer: 'flag{zip_cracked}',
+                hint: 'Use fcrackzip or john'
+            },
+
+            // OSINT Challenges (4)
+            {
+                id: 43, category: 'osint', name: 'Social Media', difficulty: 'easy', points: 50,
+                desc: 'Find the flag on our Twitter/X.',
+                data: '@EthicalHackHub', answer: 'flag{social_find}',
+                hint: 'Check pinned tweet'
+            },
+            {
+                id: 44, category: 'osint', name: 'Email Header', difficulty: 'medium', points: 100,
+                desc: 'Find the original sender IP.',
+                data: 'Received: from [x.x.x.x]...', answer: 'flag{email_trace}',
+                hint: 'Look for X-Originating-IP'
+            },
+            {
+                id: 45, category: 'osint', name: 'Geolocation', difficulty: 'medium', points: 100,
+                desc: 'Find the location from this image.',
+                data: 'street_view.jpg', answer: 'flag{geolocated}',
+                hint: 'Use Google Lens or reverse image search'
+            },
+            {
+                id: 46, category: 'osint', name: 'Wayback Machine', difficulty: 'medium', points: 100,
+                desc: 'Find old content from archive.',
+                data: 'example.com/secret (deleted)', answer: 'flag{wayback_find}',
+                hint: 'Check web.archive.org'
+            },
+
+            // Steganography Challenges (4)
+            {
+                id: 47, category: 'stego', name: 'LSB Image', difficulty: 'medium', points: 100,
+                desc: 'Extract data hidden in image LSB.',
+                data: 'hidden.png', answer: 'flag{lsb_secret}',
+                hint: 'Use zsteg or stegsolve'
+            },
+            {
+                id: 48, category: 'stego', name: 'Audio Spectrum', difficulty: 'medium', points: 100,
+                desc: 'View audio spectrogram.',
+                data: 'secret.wav', answer: 'flag{audio_visual}',
+                hint: 'Open in Audacity, view spectrogram'
+            },
+            {
+                id: 49, category: 'stego', name: 'File in File', difficulty: 'easy', points: 50,
+                desc: 'Find hidden file inside image.',
+                data: 'picture.jpg (binwalk)', answer: 'flag{file_inception}',
+                hint: 'Use binwalk or foremost'
+            },
+            {
+                id: 50, category: 'stego', name: 'Whitespace', difficulty: 'hard', points: 150,
+                desc: 'Decode whitespace stego.',
+                data: 'text.txt (spaces and tabs)', answer: 'flag{whitespace_code}',
+                hint: 'Spaces=0, Tabs=1'
+            }
+        ];
+
+        const categoryInfo = {
+            'web': { icon: '🌐', name: 'Web Exploitation' },
+            'crypto': { icon: '🔐', name: 'Cryptography' },
+            'forensics': { icon: '🔍', name: 'Forensics' },
+            'pwn': { icon: '💣', name: 'Binary Exploitation' },
+            'reverse': { icon: '⚙️', name: 'Reverse Engineering' },
+            'misc': { icon: '🎲', name: 'Miscellaneous' },
+            'osint': { icon: '🕵️', name: 'OSINT' },
+            'stego': { icon: '🖼️', name: 'Steganography' }
+        };
+
+        let solved = JSON.parse(localStorage.getItem('ctfSolved') || '[]');
+        let currentFilter = 'all';
+
+        function renderChallenges() {
+            const container = document.getElementById('challengesContainer');
+            const filtered = currentFilter === 'all' ? challenges :
+                challenges.filter(c => c.category === currentFilter);
+
+            const grouped = {};
+            filtered.forEach(c => {
+                if (!grouped[c.category]) grouped[c.category] = [];
+                grouped[c.category].push(c);
+            });
+
+            let html = '';
+            for (const [cat, challs] of Object.entries(grouped)) {
+                const info = categoryInfo[cat];
+                const solvedInCat = challs.filter(c => solved.includes(c.id)).length;
+
+                html += `
+                    <div class="category-section" data-category="${cat}">
+                        <div class="category-header">
+                            <span class="category-icon">${info.icon}</span>
+                            <span class="category-title">${info.name}</span>
+                            <span class="category-count">${solvedInCat}/${challs.length} solved</span>
+                        </div>
+                        <div class="challenges-grid">
+                            ${challs.map(c => renderCard(c)).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+            updateStats();
+        }
+
+        function renderCard(c) {
+            const isSolved = solved.includes(c.id);
+            return `
+                <div class="challenge-card ${isSolved ? 'solved' : ''}" id="card-${c.id}">
+                    <div class="card-header">
+                        <span class="challenge-name">${c.name}</span>
+                        <span class="difficulty ${c.difficulty}">${c.difficulty.toUpperCase()}</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="challenge-desc">${c.desc}</p>
+                        <div class="challenge-data">${c.data}</div>
+                        <div class="points-row">
+                            <span class="points">🏆 ${c.points} pts</span>
+                            <button class="hint-btn" onclick="toggleHint(${c.id}, event)">💡 Hint</button>
+                        </div>
+                        <div class="hint-text" id="hint-${c.id}">${c.hint}</div>
+                        <div class="answer-input">
+                            <input type="text" placeholder="flag{...}" id="input-${c.id}">
+                            <button class="submit-btn" onclick="submitAnswer(${c.id})">Submit</button>
+                        </div>
+                        <div class="solved-badge">✅ Solved!</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleHint(id, e) {
+            e.stopPropagation();
+            document.getElementById(`hint-${id}`).classList.toggle('show');
+        }
+
+        function submitAnswer(id) {
+            const input = document.getElementById(`input-${id}`);
+            const challenge = challenges.find(c => c.id === id);
+
+            if (input.value.trim().toLowerCase() === challenge.answer.toLowerCase()) {
+                if (!solved.includes(id)) {
+                    solved.push(id);
+                    localStorage.setItem('ctfSolved', JSON.stringify(solved));
+                }
+                document.getElementById(`card-${id}`).classList.add('solved');
+                updateStats();
+            } else {
+                input.style.borderColor = '#ff4757';
+                setTimeout(() => { input.style.borderColor = '#333'; }, 1000);
+            }
+        }
+
+        function filterCategory(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderChallenges();
+        }
+
+        function updateStats() {
+            const solvedChallenges = challenges.filter(c => solved.includes(c.id));
+            const totalPoints = solvedChallenges.reduce((sum, c) => sum + c.points, 0);
+
+            document.getElementById('totalChallenges').textContent = challenges.length;
+            document.getElementById('solvedCount').textContent = solved.length;
+            document.getElementById('totalPoints').textContent = totalPoints;
+        }
+
+        // Initialize
+        renderChallenges();
+    </script>
+</body>
+
+</html>

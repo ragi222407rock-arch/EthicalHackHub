@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SOC Analyst Interview Questions & Answers - L1 to L2">
+    <title>SOC Analyst Interview Questions - EthicalHackHub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .questions-hero {
+            padding: 10rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.1) 0%, rgba(0, 153, 255, 0.05) 100%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(0, 102, 204, 0.1);
+            border: 1px solid rgba(0, 102, 204, 0.3);
+            border-radius: 2rem;
+            color: #0066cc;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #0066cc, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--color-text-secondary);
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 4rem 0 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0066cc;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .qa-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .qa-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #0066cc;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .qa-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.15);
+        }
+
+        .question {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .question-number {
+            color: #0066cc;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .answer-label {
+            color: #0066cc;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .answer {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .answer ul {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .answer li {
+            margin: 0.5rem 0;
+        }
+
+        .answer strong {
+            color: var(--color-text-primary);
+        }
+
+        .example-box {
+            background: rgba(0, 102, 204, 0.1);
+            border-left: 3px solid #0066cc;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0.5rem;
+        }
+
+        .example-box p {
+            margin: 0.25rem 0;
+            color: var(--color-text-secondary);
+        }
+
+        .example-label {
+            color: #0066cc;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .scenario-card {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.1), rgba(0, 153, 255, 0.05));
+            border: 2px solid rgba(0, 102, 204, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .scenario-question {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0066cc;
+            margin-bottom: 1.5rem;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1), rgba(0, 229, 255, 0.05));
+            border: 2px solid rgba(0, 255, 135, 0.3);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .tips-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent-green);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            padding: 0.75rem 0;
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .tips-list li::before {
+            content: '✔';
+            color: var(--color-accent-green);
+            font-weight: 700;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 102, 204, 0.2);
+            border-radius: 0.5rem;
+            color: #0066cc;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .lifecycle-steps {
+            background: rgba(0, 102, 204, 0.05);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .lifecycle-steps ol {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .lifecycle-steps li {
+            margin: 0.75rem 0;
+            color: var(--color-text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .comparison-table {
+            background: rgba(0, 102, 204, 0.05);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-label {
+            color: #0066cc;
+            font-weight: 700;
+        }
+
+        .comparison-value {
+            color: var(--color-text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .question {
+                font-size: 1.2rem;
+            }
+
+            .comparison-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../learn.html" class="nav-link">Learn</a>
+                <a href="../roadmaps.html" class="nav-link">Roadmaps</a>
+                <a href="../dashboard.html" class="nav-link active">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='../login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="questions-hero">
+        <div class="container">
+            <div class="hero-badge">🛡️ BLUE TEAM / DEFENSIVE SECURITY</div>
+            <h1 class="hero-title">SOC Analyst Interview Questions</h1>
+            <p class="hero-subtitle">
+                Real job-oriented questions from L1 → L2. Simple + professional answers to help you speak confidently in
+                interviews.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <!-- SOC L1 Questions -->
+            <div class="section-header">
+                <span class="level-badge">SOC LEVEL 1 (L1)</span>
+                <h2 class="section-title">🔵 SOC Analyst L1 Questions</h2>
+                <p class="section-desc">Entry-level questions focusing on fundamentals and basic monitoring</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 1 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣</span>
+                        <span>What is a SOC?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        A SOC (Security Operations Center) is a centralized team that monitors, detects, investigates,
+                        and responds to cybersecurity incidents in real time using tools like SIEM, EDR, and IDS.
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣</span>
+                        <span>What is the role of a SOC L1 analyst?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        SOC L1 analysts monitor alerts generated by security tools, perform initial triage, identify
+                        false positives, create tickets, and escalate confirmed incidents to L2.
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣</span>
+                        <span>What is SIEM?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        SIEM (Security Information and Event Management) collects logs from multiple sources, correlates
+                        events, generates alerts, and helps in incident investigation.
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">4️⃣</span>
+                        <span>Difference between True Positive and False Positive?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li><strong>True Positive:</strong> A real security incident</li>
+                            <li><strong>False Positive:</strong> A benign activity flagged as malicious</li>
+                        </ul>
+                        <div class="example-box">
+                            <div class="example-label">Example:</div>
+                            <p>A failed login from the same user once = <strong>false positive</strong></p>
+                            <p>Multiple failed logins from different IPs = <strong>true positive</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">5️⃣</span>
+                        <span>What logs are most important for SOC?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Windows Security logs (4624, 4625, 4688)</li>
+                            <li>Firewall logs</li>
+                            <li>IDS/IPS logs</li>
+                            <li>EDR logs</li>
+                            <li>Proxy & web logs</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">6️⃣</span>
+                        <span>What is MITRE ATT&CK?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        MITRE ATT&CK is a framework that maps attacker tactics, techniques, and procedures (TTPs) across
+                        the cyber kill chain, helping SOC teams detect and respond to attacks.
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">7️⃣</span>
+                        <span>What is an IOC?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        IOC (Indicator of Compromise) is evidence of potential intrusion, such as malicious IPs, hashes,
+                        domains, or suspicious processes.
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">8️⃣</span>
+                        <span>What is phishing?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Phishing is a social engineering attack where attackers trick users into revealing credentials
+                        or downloading malware via fake emails or messages.
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">9️⃣</span>
+                        <span>How do you handle a phishing alert?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Analyze email headers</li>
+                            <li>Check sender reputation</li>
+                            <li>Scan URL and attachments</li>
+                            <li>Check if other users received it</li>
+                            <li>Block sender & URL</li>
+                            <li>Escalate if malicious</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOC L2 Questions -->
+            <div class="section-header">
+                <span class="level-badge">SOC LEVEL 2 (L2)</span>
+                <h2 class="section-title">🔵 SOC Analyst L2 Questions</h2>
+                <p class="section-desc">Intermediate-level questions focusing on investigation and response</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 1 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣</span>
+                        <span>What is Incident Response?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Incident Response is a structured approach to handle security incidents to minimize damage and
+                        restore operations quickly.
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣</span>
+                        <span>Explain Incident Response Lifecycle</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="lifecycle-steps">
+                            <ol>
+                                <li><strong>Preparation</strong></li>
+                                <li><strong>Identification</strong></li>
+                                <li><strong>Containment</strong></li>
+                                <li><strong>Eradication</strong></li>
+                                <li><strong>Recovery</strong></li>
+                                <li><strong>Lessons Learned</strong></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣</span>
+                        <span>What is EDR?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        EDR (Endpoint Detection and Response) monitors endpoint activities, detects malicious behavior,
+                        and allows response actions like isolate, kill process, or quarantine files.
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">4️⃣</span>
+                        <span>Difference between IDS and IPS?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-table">
+                            <div class="comparison-row">
+                                <div class="comparison-label">IDS:</div>
+                                <div class="comparison-value">Detects and alerts</div>
+                            </div>
+                            <div class="comparison-row">
+                                <div class="comparison-label">IPS:</div>
+                                <div class="comparison-value">Detects and blocks automatically</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">5️⃣</span>
+                        <span>What is lateral movement?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Lateral movement is when an attacker moves from one compromised system to other systems inside
+                        the network to gain higher privileges.
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">6️⃣</span>
+                        <span>How do you detect brute-force attacks?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Multiple failed logins</li>
+                            <li>Same IP hitting multiple accounts</li>
+                            <li>Short time interval</li>
+                            <li>Windows Event ID 4625</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">7️⃣</span>
+                        <span>What is Sysmon and why used?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Sysmon provides detailed system activity logs such as process creation, network connections, and
+                        file changes, which helps SOC analysts in deep investigation.
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">8️⃣</span>
+                        <span>How do you investigate a malware alert?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Check file hash</li>
+                            <li>Analyze behavior</li>
+                            <li>Check parent process</li>
+                            <li>Review network connections</li>
+                            <li>Contain infected host</li>
+                            <li>Remove malware</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">9️⃣</span>
+                        <span>What is threat hunting?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Threat hunting is a proactive approach where analysts search for hidden threats that bypass
+                        automated security tools.
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">🔟</span>
+                        <span>What is CVSS?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        CVSS (Common Vulnerability Scoring System) rates vulnerabilities based on severity from 0 to 10.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenario-Based Questions -->
+            <div class="section-header">
+                <h2 class="section-title">🔥 Scenario-Based Questions</h2>
+                <p class="section-desc">Very Important - Real-world situations you'll face</p>
+            </div>
+
+            <div class="qa-container">
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: User reports suspicious login alert. What will you do?</div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Verify login logs</li>
+                            <li>Check IP & geo-location</li>
+                            <li>Reset password</li>
+                            <li>Check other accounts</li>
+                            <li>Escalate if confirmed breach</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: SIEM shows PowerShell execution alert. What next?</div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Review command line</li>
+                            <li>Check parent process</li>
+                            <li>Check user context</li>
+                            <li>Analyze for encoded commands</li>
+                            <li>Escalate if suspicious</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HR & Behavioral Questions -->
+            <div class="section-header">
+                <h2 class="section-title">🎯 HR + Behavioral Questions</h2>
+                <p class="section-desc">Common questions to assess your mindset and fit</p>
+            </div>
+
+            <div class="qa-container">
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">💬</span>
+                        <span>Why do you want to join SOC?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        SOC gives real-time exposure to attacks and helps build strong blue-team and incident response
+                        skills.
+                    </div>
+                </div>
+
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">💬</span>
+                        <span>How do you handle pressure?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        By following playbooks, prioritizing alerts, and communicating clearly with the team.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Last-Minute Tips -->
+            <div class="tips-section">
+                <h2 class="tips-title">🧠 LAST-MINUTE INTERVIEW TIPS</h2>
+                <ul class="tips-list">
+                    <li>Always mention logs + investigation steps</li>
+                    <li>Use MITRE ATT&CK terms</li>
+                    <li>Think like defender, not hacker</li>
+                    <li>Be calm & structured</li>
+                </ul>
+            </div>
+
+            <!-- Back Button -->
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="index.html" class="btn btn-primary">← Back to Interview Questions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Your career path starts here</p>
+            </div>
+            <div class="footer-section">
+                <h4>Interview Prep</h4>
+                <a href="index.html">All Categories</a>
+                <a href="soc-analyst.html">SOC Analyst</a>
+                <a href="pentesting.html">Pentesting</a>
+                <a href="red-team.html">Red Team</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="../disclaimer.html">Disclaimer</a>
+                <a href="../terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

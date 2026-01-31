@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering Nmap: From Basics to Advanced - EthicalHackHub</title>
+    <meta name="description"
+        content="Learn Nmap network scanning - concepts, practical usage, scan types, port analysis, and real-world use cases for ethical hacking and bug bounty.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .guide-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #1a2e1a 60%, #1a1a2e 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            position: relative;
+        }
+
+        .guide-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M25 0L50 25L25 50L0 25z' fill='%2300e5ff' fill-opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .guide-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #00e5ff, #00ff87, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .guide-hero .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .guide-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .legal-warning {
+            background: linear-gradient(145deg, rgba(255, 71, 87, 0.15), rgba(255, 107, 107, 0.15));
+            border: 2px solid #ff4757;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .legal-warning h3 {
+            color: #ff4757;
+            margin: 0 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .legal-warning p {
+            color: #ccc;
+            margin: 0 0 0.75rem;
+            line-height: 1.6;
+        }
+
+        .legal-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #00ff87;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), rgba(0, 255, 135, 0.1));
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .intro-box h3 {
+            color: #00e5ff;
+            margin: 0 0 1rem;
+        }
+
+        .intro-box p {
+            color: #ccc;
+            line-height: 1.8;
+            margin: 0 0 1rem;
+        }
+
+        .intro-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+        }
+
+        .intro-box li {
+            margin-bottom: 0.25rem;
+        }
+
+        .intro-note {
+            background: rgba(0, 229, 255, 0.2);
+            color: #00e5ff;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .importance-box {
+            background: rgba(254, 202, 87, 0.1);
+            border: 1px solid rgba(254, 202, 87, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .importance-box h3 {
+            color: #feca57;
+            margin: 0 0 1rem;
+        }
+
+        .importance-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+        }
+
+        .concept-box {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .concept-box h3 {
+            color: #a855f7;
+            margin: 0 0 1rem;
+        }
+
+        .concept-box p {
+            color: #888;
+            margin: 0 0 1rem;
+            line-height: 1.6;
+        }
+
+        .concept-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #888;
+        }
+
+        .concept-note {
+            background: rgba(168, 85, 247, 0.1);
+            border-left: 3px solid #a855f7;
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+
+        .concept-note strong {
+            color: #a855f7;
+        }
+
+        .concept-note span {
+            color: #aaa;
+        }
+
+        .methodology-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .methodology-table th,
+        .methodology-table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #333;
+        }
+
+        .methodology-table th {
+            background: rgba(0, 229, 255, 0.1);
+            color: #00e5ff;
+        }
+
+        .methodology-table td {
+            color: #aaa;
+        }
+
+        .methodology-note {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .methodology-note-item {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+            color: #ff4757;
+        }
+
+        .scan-card {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .scan-card h4 {
+            margin: 0 0 0.75rem;
+        }
+
+        .scan-card.discovery h4 {
+            color: #00ff87;
+        }
+
+        .scan-card.port h4 {
+            color: #00e5ff;
+        }
+
+        .scan-card.service h4 {
+            color: #a855f7;
+        }
+
+        .scan-card.os h4 {
+            color: #feca57;
+        }
+
+        .scan-card p {
+            color: #888;
+            margin: 0 0 0.75rem;
+            line-height: 1.6;
+        }
+
+        .scan-card ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #888;
+        }
+
+        .ports-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .ports-table th,
+        .ports-table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #333;
+        }
+
+        .ports-table th {
+            background: rgba(255, 107, 107, 0.1);
+            color: #ff6b6b;
+        }
+
+        .ports-table td {
+            color: #aaa;
+        }
+
+        .ports-table td:first-child {
+            color: #feca57;
+            font-weight: 600;
+        }
+
+        .examples-box {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #444;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .examples-box h4 {
+            color: #00ff87;
+            margin: 0 0 1rem;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .example-item {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #00ff87;
+        }
+
+        .examples-note {
+            background: rgba(0, 229, 255, 0.1);
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            color: #00e5ff;
+            font-weight: 500;
+        }
+
+        .usecase-card {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .usecase-card h4 {
+            margin: 0 0 0.75rem;
+        }
+
+        .usecase-card.audit h4 {
+            color: #00e5ff;
+        }
+
+        .usecase-card.bb h4 {
+            color: #a855f7;
+        }
+
+        .usecase-card.enterprise h4 {
+            color: #feca57;
+        }
+
+        .usecase-card ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #888;
+        }
+
+        .mistakes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .mistake-item {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #ff4757;
+        }
+
+        .practices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .practice-item {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #00ff87;
+        }
+
+        .interpret-box {
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .interpret-box h4 {
+            color: #a855f7;
+            margin: 0 0 1rem;
+        }
+
+        .interpret-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+        }
+
+        .interpret-note {
+            background: rgba(168, 85, 247, 0.2);
+            color: #a855f7;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .learning-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .learning-step {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .learning-num {
+            background: linear-gradient(135deg, #00e5ff, #00ff87);
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .learning-step span {
+            color: #aaa;
+        }
+
+        .tools-combo {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #444;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .tools-combo h4 {
+            color: #feca57;
+            margin: 0 0 1rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .tool-item {
+            background: rgba(254, 202, 87, 0.1);
+            border: 1px solid rgba(254, 202, 87, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .tool-item strong {
+            color: #feca57;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .tool-item span {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .tools-note {
+            background: rgba(254, 202, 87, 0.2);
+            color: #feca57;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .final-note {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), rgba(0, 255, 135, 0.1));
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .final-note p {
+            color: #fff;
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        .final-note .highlight {
+            color: #00e5ff;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .guide-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="nmap-guide.html" class="active">Nmap Guide</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="guide-hero">
+        <h1>🛠️ Mastering Nmap: From Basics to Advanced</h1>
+        <p class="subtitle">Network Scanning with Nmap – Concepts, Practical Usage & Real-World Use Cases</p>
+    </section>
+
+    <div class="guide-container">
+        <!-- Legal Warning -->
+        <div class="legal-warning">
+            <h3>⚠️ Legal & Ethical Notice (IMPORTANT)</h3>
+            <p>Nmap must be used only on systems you own or have <strong>written permission</strong> to test.</p>
+            <p>Unauthorized scanning can be <strong>illegal</strong> and against bug bounty program rules.</p>
+            <div class="legal-item">✔ Always follow scope</div>
+            <div class="legal-item">✔ Respect rate limits</div>
+            <div class="legal-item">✔ Responsible usage only</div>
+        </div>
+
+        <!-- What is Nmap -->
+        <div class="intro-box">
+            <h3>🔍 What is Nmap?</h3>
+            <p>Nmap (Network Mapper) is an open-source tool used to:</p>
+            <ul>
+                <li>Discover live hosts on a network</li>
+                <li>Identify open ports</li>
+                <li>Detect running services and versions</li>
+                <li>Understand network exposure</li>
+            </ul>
+            <div class="intro-note">Nmap is a reconnaissance & assessment tool, not an exploitation tool.</div>
+        </div>
+
+        <!-- Why Important -->
+        <div class="importance-box">
+            <h3>🎯 Why Nmap is Important in Cybersecurity</h3>
+            <ul>
+                <li>First step in network security assessment</li>
+                <li>Helps reduce unknown attack surface</li>
+                <li>Widely used by defenders, auditors & ethical hackers</li>
+                <li>Industry standard tool for network mapping</li>
+            </ul>
+        </div>
+
+        <!-- How It Works -->
+        <div class="concept-box">
+            <h3>🧠 How Nmap Works (Conceptual)</h3>
+            <p>Nmap sends carefully crafted packets to a target and analyzes responses to determine:</p>
+            <ul>
+                <li>Which hosts are online (alive)</li>
+                <li>Which ports are open, closed, or filtered</li>
+                <li>Which services are running on those ports</li>
+                <li>Potential operating system information</li>
+            </ul>
+            <div class="concept-note">
+                <strong>📌 Key Insight:</strong> <span>Output interpretation is more important than running
+                    commands.</span>
+            </div>
+        </div>
+
+        <!-- Methodology Table -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🗺️ Where Nmap Fits in Bug Bounty Methodology</h3>
+        <table class="methodology-table">
+            <thead>
+                <tr>
+                    <th>Phase</th>
+                    <th>Role of Nmap</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Reconnaissance</td>
+                    <td>Identify live hosts</td>
+                </tr>
+                <tr>
+                    <td>Attack Surface Mapping</td>
+                    <td>Discover open services</td>
+                </tr>
+                <tr>
+                    <td>Validation</td>
+                    <td>Confirm exposed services</td>
+                </tr>
+                <tr>
+                    <td>Reporting</td>
+                    <td>Support findings with evidence</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="methodology-note">
+            <div class="methodology-note-item">❌ Not for brute force</div>
+            <div class="methodology-note-item">❌ Not for exploitation</div>
+        </div>
+
+        <!-- Scan Types -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🧩 Nmap Scan Types (High-Level)</h3>
+
+        <div class="scan-card discovery">
+            <h4>🔹 Host Discovery</h4>
+            <p>Used to check which hosts are alive on the network.</p>
+            <p><strong>Use case:</strong></p>
+            <ul>
+                <li>Large network range assessment</li>
+                <li>Asset discovery</li>
+            </ul>
+        </div>
+
+        <div class="scan-card port">
+            <h4>🔹 Port Scanning</h4>
+            <p>Identifies open, closed, or filtered ports on target hosts.</p>
+            <p><strong>Use case:</strong></p>
+            <ul>
+                <li>Detect exposed services</li>
+                <li>Find unnecessary open ports</li>
+            </ul>
+        </div>
+
+        <div class="scan-card service">
+            <h4>🔹 Service & Version Detection</h4>
+            <p>Helps identify specific services and their versions:</p>
+            <ul>
+                <li>Web servers (Apache, Nginx)</li>
+                <li>Databases (MySQL, PostgreSQL)</li>
+                <li>SSH / FTP services</li>
+            </ul>
+            <p><strong>Use case:</strong></p>
+            <ul>
+                <li>Identify outdated or risky services</li>
+                <li>CVE research based on versions</li>
+            </ul>
+        </div>
+
+        <div class="scan-card os">
+            <h4>🔹 OS Detection (Authorized Only)</h4>
+            <p>Estimates the operating system type of the target.</p>
+            <p><strong>Use case:</strong></p>
+            <ul>
+                <li>Asset inventory</li>
+                <li>Security auditing</li>
+            </ul>
+        </div>
+
+        <!-- Commonly Observed Ports -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">📌 Commonly Observed Ports (Examples)</h3>
+        <table class="ports-table">
+            <thead>
+                <tr>
+                    <th>Port</th>
+                    <th>Service</th>
+                    <th>Risk Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>22</td>
+                    <td>SSH</td>
+                    <td>Weak configuration, brute force</td>
+                </tr>
+                <tr>
+                    <td>21</td>
+                    <td>FTP</td>
+                    <td>Anonymous access</td>
+                </tr>
+                <tr>
+                    <td>80</td>
+                    <td>HTTP</td>
+                    <td>Misconfigurations, exposed info</td>
+                </tr>
+                <tr>
+                    <td>443</td>
+                    <td>HTTPS</td>
+                    <td>TLS/SSL issues</td>
+                </tr>
+                <tr>
+                    <td>3306</td>
+                    <td>MySQL</td>
+                    <td>Exposed database</td>
+                </tr>
+                <tr>
+                    <td>8080</td>
+                    <td>HTTP Alt</td>
+                    <td>Admin panels, access control</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Practical Examples -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🧪 Practical Learning Examples (SAFE)</h3>
+        <div class="examples-box">
+            <h4>Example Scenarios:</h4>
+            <div class="examples-grid">
+                <div class="example-item">Checking if only required ports are open</div>
+                <div class="example-item">Verifying firewall behavior</div>
+                <div class="example-item">Identifying unexpected services</div>
+                <div class="example-item">Supporting bug bounty reports</div>
+            </div>
+            <div class="examples-note">📌 Stop scanning after confirmation</div>
+        </div>
+
+        <!-- Real-World Use Cases -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🐞 Real-World Use Cases</h3>
+
+        <div class="usecase-card audit">
+            <h4>🔐 1. Security Audits</h4>
+            <ul>
+                <li>Detect exposed internal services</li>
+                <li>Validate firewall rules</li>
+                <li>Identify shadow IT</li>
+            </ul>
+        </div>
+
+        <div class="usecase-card bb">
+            <h4>🐞 2. Bug Bounty Programs</h4>
+            <ul>
+                <li>Identify in-scope services</li>
+                <li>Find forgotten admin panels</li>
+                <li>Confirm misconfigurations</li>
+                <li>Discover non-standard ports</li>
+            </ul>
+        </div>
+
+        <div class="usecase-card enterprise">
+            <h4>🏢 3. Enterprise Defense</h4>
+            <ul>
+                <li>Asset inventory management</li>
+                <li>Attack surface reduction</li>
+                <li>Compliance validation</li>
+            </ul>
+        </div>
+
+        <!-- Common Mistakes -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">⚖️ Common Nmap Mistakes (Beginners)</h3>
+        <div class="mistakes-grid">
+            <div class="mistake-item">❌ Scanning entire internet</div>
+            <div class="mistake-item">❌ Ignoring scope</div>
+            <div class="mistake-item">❌ Aggressive scans on production</div>
+            <div class="mistake-item">❌ Not understanding results</div>
+        </div>
+
+        <!-- Best Practices -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🏆 Best Practices for Ethical Use</h3>
+        <div class="practices-grid">
+            <div class="practice-item">✔ Scan only what is allowed</div>
+            <div class="practice-item">✔ Start slow, increase gradually</div>
+            <div class="practice-item">✔ Combine with manual verification</div>
+            <div class="practice-item">✔ Document findings clearly</div>
+        </div>
+
+        <!-- Interpreting Results -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">📋 Interpreting Nmap Results (Key Skill)</h3>
+        <div class="interpret-box">
+            <h4>Focus on:</h4>
+            <ul>
+                <li>Unexpected open ports</li>
+                <li>Outdated service versions</li>
+                <li>Insecure configurations</li>
+                <li>Services that should not be public</li>
+            </ul>
+            <div class="interpret-note">Understanding output > Running commands</div>
+        </div>
+
+        <!-- Learning Path -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🚀 Learning Path for Nmap Mastery</h3>
+        <div class="learning-steps">
+            <div class="learning-step">
+                <div class="learning-num">1</div>
+                <span>Learn networking basics (TCP/IP, ports, protocols)</span>
+            </div>
+            <div class="learning-step">
+                <div class="learning-num">2</div>
+                <span>Understand port & protocol fundamentals</span>
+            </div>
+            <div class="learning-step">
+                <div class="learning-num">3</div>
+                <span>Read Nmap output carefully (don't just run commands)</span>
+            </div>
+            <div class="learning-step">
+                <div class="learning-num">4</div>
+                <span>Practice on legal labs (your own VMs, authorized targets)</span>
+            </div>
+            <div class="learning-step">
+                <div class="learning-num">5</div>
+                <span>Apply in bug bounty scope (authorized programs only)</span>
+            </div>
+        </div>
+
+        <!-- Nmap + Other Tools -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🧠 Nmap + Other Tools</h3>
+        <div class="tools-combo">
+            <h4>Tools work best together:</h4>
+            <div class="tools-grid">
+                <div class="tool-item">
+                    <strong>Nmap</strong>
+                    <span>Network view</span>
+                </div>
+                <div class="tool-item">
+                    <strong>Burp Suite</strong>
+                    <span>Application view</span>
+                </div>
+                <div class="tool-item">
+                    <strong>FFUF</strong>
+                    <span>Endpoint discovery</span>
+                </div>
+                <div class="tool-item">
+                    <strong>Subfinder</strong>
+                    <span>Subdomain enumeration</span>
+                </div>
+            </div>
+            <div class="tools-note">📌 Tools work best together, not alone</div>
+        </div>
+
+        <!-- Final Note -->
+        <div class="final-note">
+            <p>📌 <span class="highlight">Nmap doesn't find bugs —</span></p>
+            <p style="font-size: 1.5rem; margin-top: 0.5rem;"><span class="highlight">It reveals exposure. Thinking
+                    finds bugs.</span></p>
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Scan Responsibly! 🛠️</p>
+    </footer>
+
+    <script>
+        // No interactive sections in this guide
+    </script>
+</body>
+
+</html>

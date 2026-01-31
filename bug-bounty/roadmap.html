@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete Bug Bounty Hunter Roadmap - Beginner to Advanced">
+    <title>Bug Bounty Hunter Roadmap - EthicalHackHub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .roadmap-page {
+            padding: 8rem 0 4rem;
+            min-height: 100vh;
+        }
+
+        .roadmap-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .roadmap-intro {
+            max-width: 800px;
+            margin: 1rem auto 3rem;
+            text-align: center;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg,
+                    rgba(0, 229, 255, 1),
+                    rgba(255, 193, 7, 1),
+                    rgba(255, 152, 0, 1),
+                    rgba(33, 150, 243, 1),
+                    rgba(156, 39, 176, 1),
+                    rgba(244, 67, 54, 1),
+                    rgba(0, 255, 135, 1));
+            border-radius: 2px;
+        }
+
+        .phase-container {
+            position: relative;
+            margin-bottom: 4rem;
+        }
+
+        .phase-container:nth-child(even) .phase-card {
+            margin-left: auto;
+        }
+
+        .phase-card {
+            width: calc(50% - 3rem);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .phase-card:hover {
+            border-color: var(--color-accent-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.2);
+        }
+
+        .phase-number {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--color-bg-primary);
+            z-index: 10;
+            border: 4px solid var(--color-bg-primary);
+        }
+
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .phase-title {
+            color: var(--color-accent-cyan);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .phase-duration {
+            background: rgba(0, 229, 255, 0.2);
+            color: var(--color-accent-cyan);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .phase-content {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .phase-list {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .phase-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .tools-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .tool-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+        }
+
+        .mindset-box {
+            background: rgba(0, 229, 255, 0.1);
+            border-left: 4px solid var(--color-accent-cyan);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0.25rem;
+        }
+
+        .timeline-section {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .timeline-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .timeline-table th,
+        .timeline-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-table th {
+            color: var(--color-accent-cyan);
+            font-weight: 600;
+        }
+
+        .timeline-table td {
+            color: var(--color-text-secondary);
+        }
+
+        .warning-box {
+            background: rgba(255, 68, 68, 0.1);
+            border: 2px solid #ff4444;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin: 3rem auto;
+            max-width: 900px;
+        }
+
+        .warning-box h3 {
+            color: #ff4444;
+            margin-bottom: 1rem;
+        }
+
+        .tips-box {
+            background: rgba(0, 255, 135, 0.1);
+            border-left: 4px solid var(--color-accent-green);
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border-radius: 0.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .phase-card {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+            }
+
+            .phase-number {
+                left: 20px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../bug-bounty-hub.html" class="nav-link active">Bug Bounty</a>
+                <a href="../learn.html" class="nav-link">Learn</a>
+                <a href="../dashboard.html" class="nav-link">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='../login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="roadmap-page">
+        <div class="container">
+            <!-- Header -->
+            <div class="roadmap-header">
+                <h1 class="gradient-text">🛡️ Bug Bounty Hunter – Complete Roadmap</h1>
+                <p class="roadmap-intro"><strong>From Beginner to Advanced Bug Bounty Hunter</strong><br>Complete
+                    step-by-step roadmap that's practical and industry-ready. Follow this path and start earning
+                    bounties!</p>
+            </div>
+
+            <!-- Warning Box -->
+            <div class="warning-box">
+                <h3>⚠️ CRITICAL: Ethical & Legal Practice Only</h3>
+                <p><strong>Only test on authorized platforms with explicit permission.</strong> Bug bounty hunting must
+                    be conducted legally on official platforms like HackerOne, Bugcrowd, and Intigriti. Never test on
+                    websites without authorization.</p>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline">
+                <!-- Phase 1 -->
+                <div class="phase-container">
+                    <div class="phase-number">1</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🔰 PHASE 1: Fundamentals (Very Important)</h3>
+                            </div>
+                            <span class="phase-duration">1–2 months</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>1️⃣ Computer & Networking Basics</strong></p>
+                            <p style="margin-bottom: 0.5rem;">You must understand how the internet works:</p>
+                            <ul class="phase-list">
+                                <li>HTTP / HTTPS</li>
+                                <li>DNS</li>
+                                <li>IP, Ports</li>
+                                <li>TCP vs UDP</li>
+                                <li>Client–Server model</li>
+                                <li>Cookies & Sessions</li>
+                            </ul>
+                            <div class="tools-section">
+                                <strong>📚 Learn from:</strong>
+                                <div class="tools-list">
+                                    <span class="tool-tag">YouTube (NetworkChuck, FreeCodeCamp)</span>
+                                    <span class="tool-tag">TryHackMe</span>
+                                </div>
+                            </div>
+
+                            <p style="margin-top: 1.5rem;"><strong>2️⃣ Linux Basics</strong></p>
+                            <p style="margin-bottom: 0.5rem;">Most hacking tools run on Linux:</p>
+                            <ul class="phase-list">
+                                <li>Basic commands: ls, cd, cp, mv, rm</li>
+                                <li>File permissions</li>
+                                <li>Processes</li>
+                                <li>Bash basics</li>
+                            </ul>
+                            <div class="tools-section">
+                                <strong>🛠️ Practice:</strong>
+                                <div class="tools-list">
+                                    <span class="tool-tag">Kali Linux / Parrot OS</span>
+                                    <span class="tool-tag">OverTheWire (Bandit)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="phase-container">
+                    <div class="phase-number">2</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🔰 PHASE 2: Web Technology Basics</h3>
+                            </div>
+                            <span class="phase-duration">1–2 months</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>3️⃣ Web Fundamentals</strong></p>
+                            <p style="margin-bottom: 0.5rem;">Understand how websites are built:</p>
+                            <ul class="phase-list">
+                                <li>HTML</li>
+                                <li>CSS (basic)</li>
+                                <li>JavaScript (very important)</li>
+                                <li>Backend basics (PHP / Node / Python)</li>
+                                <li>Databases (MySQL basics)</li>
+                            </ul>
+                            <div class="mindset-box">
+                                <strong>👉 Focus on:</strong> Forms, APIs, Authentication, Cookies & JWT
+                            </div>
+
+                            <p style="margin-top: 1.5rem;"><strong>4️⃣ Programming (Minimum Required)</strong></p>
+                            <p style="margin-bottom: 0.5rem;">You don't need to be a developer, but:</p>
+                            <ul class="phase-list">
+                                <li>JavaScript (Must)</li>
+                                <li>Python (Automation)</li>
+                                <li>Basics of Bash scripting</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="phase-container">
+                    <div class="phase-number">3</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🔰 PHASE 3: Web Application Security (CORE)</h3>
+                            </div>
+                            <span class="phase-duration">3–4 months</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>5️⃣ OWASP Top 10 (Must Master)</strong></p>
+                            <p style="margin-bottom: 0.5rem;">Learn deeply, not just definitions:</p>
+                            <ul class="phase-list">
+                                <li>SQL Injection (SQLi)</li>
+                                <li>Cross-Site Scripting (XSS)</li>
+                                <li>CSRF</li>
+                                <li>IDOR</li>
+                                <li>Broken Authentication</li>
+                                <li>File Upload Vulnerabilities</li>
+                                <li>Command Injection</li>
+                                <li>SSRF</li>
+                                <li>Open Redirect</li>
+                                <li>Security Misconfiguration</li>
+                            </ul>
+                            <div class="tools-section">
+                                <strong>🧪 Practice on:</strong>
+                                <div class="tools-list">
+                                    <span class="tool-tag">PortSwigger Web Security Academy (BEST)</span>
+                                    <span class="tool-tag">DVWA</span>
+                                    <span class="tool-tag">Juice Shop</span>
+                                </div>
+                            </div>
+
+                            <p style="margin-top: 1.5rem;"><strong>6️⃣ Authentication & Authorization Bugs</strong></p>
+                            <p style="margin-bottom: 0.5rem;">Very high bounty bugs:</p>
+                            <ul class="phase-list">
+                                <li>IDOR</li>
+                                <li>Account takeover</li>
+                                <li>Password reset flaws</li>
+                                <li>OTP bypass</li>
+                                <li>JWT misconfiguration</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="phase-container">
+                    <div class="phase-number">4</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🔰 PHASE 4: Tools Mastery (Hands-On)</h3>
+                            </div>
+                            <span class="phase-duration">Parallel learning</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>7️⃣ Essential Bug Bounty Tools</strong></p>
+
+                            <p style="margin-top: 1rem;"><strong>Recon:</strong></p>
+                            <div class="tools-list">
+                                <span class="tool-tag">subfinder</span>
+                                <span class="tool-tag">amass</span>
+                                <span class="tool-tag">assetfinder</span>
+                                <span class="tool-tag">httpx</span>
+                            </div>
+
+                            <p style="margin-top: 1rem;"><strong>Scanning:</strong></p>
+                            <div class="tools-list">
+                                <span class="tool-tag">nuclei</span>
+                                <span class="tool-tag">nikto</span>
+                            </div>
+
+                            <p style="margin-top: 1rem;"><strong>Manual Testing:</strong></p>
+                            <div class="tools-list">
+                                <span class="tool-tag">Burp Suite (MASTER THIS)</span>
+                                <span class="tool-tag">Postman</span>
+                            </div>
+
+                            <p style="margin-top: 1rem;"><strong>Fuzzing:</strong></p>
+                            <div class="tools-list">
+                                <span class="tool-tag">ffuf</span>
+                                <span class="tool-tag">wfuzz</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 5 -->
+                <div class="phase-container">
+                    <div class="phase-number">5</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🔰 PHASE 5: Reconnaissance (Where Money Is)</h3>
+                            </div>
+                            <span class="phase-duration">Continuous</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>8️⃣ Recon Techniques</strong></p>
+                            <ul class="phase-list">
+                                <li>Subdomain enumeration</li>
+                                <li>Parameter discovery</li>
+                                <li>JS file analysis</li>
+                                <li>Endpoint discovery</li>
+                                <li>GitHub dorks</li>
+                                <li>Google dorks</li>
+                                <li>Wayback URLs</li>
+                            </ul>
+                            <div class="mindset-box">
+                                <strong>💡 Remember:</strong> Good recon = easy bugs
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 6 -->
+                <div class="phase-container">
+                    <div class="phase-number">6</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🔰 PHASE 6: Advanced Vulnerabilities</h3>
+                            </div>
+                            <span class="phase-duration">2–3 months</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>9️⃣ Advanced Bug Classes</strong></p>
+                            <ul class="phase-list">
+                                <li>Business logic flaws</li>
+                                <li>Race conditions</li>
+                                <li>API vulnerabilities</li>
+                                <li>OAuth misconfigurations</li>
+                                <li>GraphQL attacks</li>
+                                <li>Deserialization attacks</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 7 -->
+                <div class="phase-container">
+                    <div class="phase-number">7</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🔰 PHASE 7: Bug Bounty Platforms</h3>
+                            </div>
+                            <span class="phase-duration">Ongoing</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>🔟 Start Hunting</strong></p>
+                            <p style="margin-bottom: 0.5rem;">Create accounts on:</p>
+                            <div class="tools-list">
+                                <span class="tool-tag">HackerOne</span>
+                                <span class="tool-tag">Bugcrowd</span>
+                                <span class="tool-tag">Intigriti</span>
+                                <span class="tool-tag">YesWeHack</span>
+                            </div>
+
+                            <p style="margin-top: 1.5rem;"><strong>🎯 Start with:</strong></p>
+                            <ul class="phase-list">
+                                <li>VDP programs</li>
+                                <li>Low-scope programs</li>
+                                <li>Newly launched programs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 8 -->
+                <div class="phase-container">
+                    <div class="phase-number">8</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🔰 PHASE 8: Reporting & Communication</h3>
+                            </div>
+                            <span class="phase-duration">Ongoing</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>1️⃣1️⃣ Professional Bug Reports</strong></p>
+                            <p style="margin-bottom: 0.5rem;">Your report must include:</p>
+                            <ul class="phase-list">
+                                <li>Title</li>
+                                <li>Impact</li>
+                                <li>Steps to reproduce</li>
+                                <li>PoC (screenshots/video)</li>
+                                <li>Payloads</li>
+                                <li>Fix suggestion</li>
+                            </ul>
+                            <div class="warning-box" style="background: rgba(255, 193, 7, 0.1); border-color: #ffc107;">
+                                <h3 style="color: #ffc107;">📝 Warning</h3>
+                                <p>Poor report = duplicate / rejected</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 9 -->
+                <div class="phase-container">
+                    <div class="phase-number">9</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🔰 PHASE 9: Automation & Scaling</h3>
+                            </div>
+                            <span class="phase-duration">Ongoing</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>1️⃣2️⃣ Automation</strong></p>
+                            <ul class="phase-list">
+                                <li>Bash scripts</li>
+                                <li>Python recon automation</li>
+                                <li>Custom Nuclei templates</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 10 -->
+                <div class="phase-container">
+                    <div class="phase-number">10</div>
+                    <div class="phase-card">
+                        <div class="phase-header">
+                            <div>
+                                <h3 class="phase-title">🔰 PHASE 10: Consistency & Mindset</h3>
+                            </div>
+                            <span class="phase-duration">Continuous</span>
+                        </div>
+                        <div class="phase-content">
+                            <p><strong>1️⃣3️⃣ Mindset</strong></p>
+                            <ul class="phase-list">
+                                <li>Patience (first bug may take months)</li>
+                                <li>Avoid duplicates</li>
+                                <li>Read disclosed reports</li>
+                                <li>Learn every rejection</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Section -->
+            <div class="timeline-section">
+                <h2 style="color: var(--color-accent-cyan); margin-bottom: 1.5rem;">⏳ Suggested Timeline</h2>
+                <table class="timeline-table">
+                    <thead>
+                        <tr>
+                            <th>Level</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Beginner</td>
+                            <td><strong>0–3 months</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Intermediate</td>
+                            <td><strong>3–6 months</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Advanced</td>
+                            <td><strong>6–12 months</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- First Bounty Tips -->
+            <div class="tips-box">
+                <h3 style="color: var(--color-accent-green); margin-bottom: 1rem;">💰 First Bounty Tips</h3>
+                <ul class="phase-list" style="margin: 0;">
+                    <li>Focus on <strong>IDOR + XSS</strong></li>
+                    <li>Avoid big companies initially</li>
+                    <li>Read program rules carefully</li>
+                    <li><strong>Manual testing > automated scans</strong></li>
+                </ul>
+            </div>
+
+            <!-- Navigation -->
+            <p style="text-align: center; padding: 3rem 0;">
+                <a href="../bug-bounty-hub.html" class="btn btn-primary">← Back to Bug Bounty Hub</a>
+                <a href="../pentester/roadmap.html" class="btn btn-secondary" style="margin-left: 1rem;">View Pentester
+                    Roadmap →</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Your bug bounty journey</p>
+            </div>
+            <div class="footer-section">
+                <h4>Career Paths</h4>
+                <a href="../bug-bounty/roadmap.html">Bug Bounty Hunter</a>
+                <a href="../pentester/roadmap.html">Pentester</a>
+                <a href="../complete-roadmap.html">Complete Roadmap</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="../disclaimer.html">Disclaimer</a>
+                <a href="../terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

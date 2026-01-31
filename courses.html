@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .courses-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .courses-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #00e5ff, #a855f7, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .courses-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .course-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 229, 255, 0.15);
+        }
+
+        .course-badge {
+            background: linear-gradient(135deg, #00e5ff, #a855f7);
+            color: #000;
+            padding: 0.75rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .course-body {
+            padding: 1.5rem;
+        }
+
+        .course-body h3 {
+            color: #fff;
+            margin: 0 0 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .course-body p {
+            color: #888;
+            margin: 0 0 1rem;
+            line-height: 1.6;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+
+        .meta-value {
+            color: #00e5ff;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .meta-label {
+            color: #666;
+            font-size: 0.75rem;
+        }
+
+        .course-btn {
+            display: block;
+            width: 100%;
+            padding: 0.875rem;
+            background: linear-gradient(135deg, #00ff87, #00e5ff);
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .course-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 255, 135, 0.3);
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .level-badge.beginner {
+            background: rgba(0, 255, 135, 0.2);
+            color: #00ff87;
+        }
+
+        .level-badge.intermediate {
+            background: rgba(254, 202, 87, 0.2);
+            color: #feca57;
+        }
+
+        .level-badge.advanced {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+        }
+
+        .level-badge.pro {
+            background: rgba(168, 85, 247, 0.2);
+            color: #a855f7;
+        }
+
+        .section-title {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.75rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="courses.html" class="active">Courses</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="courses-hero">
+        <h1>🎓 Our Courses</h1>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto;">Structured learning paths from beginner to advanced.
+        </p>
+    </section>
+
+    <div class="courses-container">
+        <h2 class="section-title">30-Day Structured Programs</h2>
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-badge">🌱 BEGINNER TRACK</div>
+                <div class="course-body">
+                    <span class="level-badge beginner">Beginner</span>
+                    <h3>30-Day Beginner Course</h3>
+                    <p>Start your ethical hacking journey with fundamentals of networking, Linux, and basic security
+                        concepts.</p>
+                    <div class="course-meta">
+                        <div class="meta-item">
+                            <div class="meta-value">30</div>
+                            <div class="meta-label">Days</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">60+</div>
+                            <div class="meta-label">Lessons</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">Free</div>
+                            <div class="meta-label">Price</div>
+                        </div>
+                    </div>
+                    <a href="course-30day-beginner.html" class="course-btn">Start Learning →</a>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-badge" style="background: linear-gradient(135deg, #feca57, #ff9f43);">🔥 INTERMEDIATE
+                    TRACK</div>
+                <div class="course-body">
+                    <span class="level-badge intermediate">Intermediate</span>
+                    <h3>30-Day Intermediate Course</h3>
+                    <p>Level up with web application security, OWASP Top 10, and real-world vulnerability exploitation.
+                    </p>
+                    <div class="course-meta">
+                        <div class="meta-item">
+                            <div class="meta-value">30</div>
+                            <div class="meta-label">Days</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">80+</div>
+                            <div class="meta-label">Lessons</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">Free</div>
+                            <div class="meta-label">Price</div>
+                        </div>
+                    </div>
+                    <a href="course-30day-intermediate.html" class="course-btn">Start Learning →</a>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-badge" style="background: linear-gradient(135deg, #ff6b6b, #ee5a5a);">⚡ ADVANCED
+                    TRACK</div>
+                <div class="course-body">
+                    <span class="level-badge advanced">Advanced</span>
+                    <h3>30-Day Advanced Course</h3>
+                    <p>Master advanced topics like Active Directory attacks, binary exploitation, and red team
+                        operations.</p>
+                    <div class="course-meta">
+                        <div class="meta-item">
+                            <div class="meta-value">30</div>
+                            <div class="meta-label">Days</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">100+</div>
+                            <div class="meta-label">Lessons</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">Free</div>
+                            <div class="meta-label">Price</div>
+                        </div>
+                    </div>
+                    <a href="course-30day-advanced.html" class="course-btn">Start Learning →</a>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-badge" style="background: linear-gradient(135deg, #a855f7, #8b5cf6);">👑 PRO TRACK
+                </div>
+                <div class="course-body">
+                    <span class="level-badge pro">Professional</span>
+                    <h3>90-Day Bug Bounty Pro</h3>
+                    <p>Complete professional training for bug bounty hunting with real targets and mentorship.</p>
+                    <div class="course-meta">
+                        <div class="meta-item">
+                            <div class="meta-value">90</div>
+                            <div class="meta-label">Days</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">200+</div>
+                            <div class="meta-label">Lessons</div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-value">Pro</div>
+                            <div class="meta-label">Access</div>
+                        </div>
+                    </div>
+                    <a href="bug-bounty-pro-90day.html" class="course-btn">View Course →</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 3rem;">Learning Roadmaps</h2>
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-body">
+                    <h3>🎯 Bug Bounty Hunter</h3>
+                    <p>Complete path to becoming a professional bug bounty hunter.</p>
+                    <a href="bug-bounty-hunter-roadmap.html" class="course-btn">View Roadmap →</a>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="course-body">
+                    <h3>🔓 Penetration Tester</h3>
+                    <p>Professional penetration testing certification path.</p>
+                    <a href="pentester/roadmap.html" class="course-btn">View Roadmap →</a>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="course-body">
+                    <h3>🛡️ SOC Analyst</h3>
+                    <p>Security Operations Center analyst career path.</p>
+                    <a href="soc-analyst/roadmap.html" class="course-btn">View Roadmap →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

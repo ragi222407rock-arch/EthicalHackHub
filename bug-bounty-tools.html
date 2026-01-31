@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Bounty Tools - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .tools-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .tools-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #00ff87, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .tools-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .category-section {
+            margin-bottom: 3rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #00e5ff;
+        }
+
+        .category-icon {
+            font-size: 2rem;
+        }
+
+        .category-header h2 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin: 0;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .tool-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .tool-card:hover {
+            border-color: #00e5ff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.15);
+        }
+
+        .tool-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #00e5ff;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .tool-badge {
+            font-size: 0.65rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .badge-free {
+            background: rgba(0, 255, 135, 0.2);
+            color: #00ff87;
+        }
+
+        .badge-paid {
+            background: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+        }
+
+        .badge-freemium {
+            background: rgba(156, 39, 176, 0.2);
+            color: #ce93d8;
+        }
+
+        .tool-desc {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .tool-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.25rem 0.625rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: #ccc;
+        }
+
+        .tool-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .tool-link {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .link-github {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .link-github:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .link-docs {
+            background: rgba(0, 229, 255, 0.15);
+            color: #00e5ff;
+        }
+
+        .link-docs:hover {
+            background: rgba(0, 229, 255, 0.25);
+        }
+
+        .quick-install {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin-top: 1rem;
+            font-family: 'Consolas', monospace;
+            font-size: 0.8rem;
+            color: #00ff87;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .copy-btn:hover {
+            color: #00e5ff;
+        }
+
+        @media (max-width: 768px) {
+            .tools-hero h1 {
+                font-size: 2rem;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="blogs.html">Blog</a>
+                <a href="bug-bounty-tools.html" class="active">Tools</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="tools-hero">
+        <h1>🔧 Bug Bounty Tools</h1>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto;">Complete collection of tools used by professional bug
+            bounty hunters. From recon to exploitation.</p>
+    </section>
+
+    <!-- Tools Container -->
+    <div class="tools-container">
+
+        <!-- Reconnaissance Tools -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="category-icon">🔍</span>
+                <h2>Reconnaissance & Discovery</h2>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-name">Subfinder <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Fast passive subdomain enumeration tool. Discovers subdomains using multiple
+                        sources.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Go</span>
+                        <span class="tag">Subdomain</span>
+                        <span class="tag">Passive</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/projectdiscovery/subfinder" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                        <a href="https://docs.projectdiscovery.io/tools/subfinder" target="_blank"
+                            class="tool-link link-docs">Docs</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>go install github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">Amass <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">In-depth attack surface mapping and asset discovery. OWASP flagship project.
+                    </p>
+                    <div class="tool-tags">
+                        <span class="tag">Go</span>
+                        <span class="tag">OSINT</span>
+                        <span class="tag">Subdomain</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/owasp-amass/amass" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                        <a href="https://github.com/owasp-amass/amass/blob/master/doc/user_guide.md" target="_blank"
+                            class="tool-link link-docs">Docs</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>go install github.com/owasp-amass/amass/v4/...@master</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">httpx <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Fast HTTP toolkit for probing URLs. Supports multiple probes and filters.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Go</span>
+                        <span class="tag">HTTP</span>
+                        <span class="tag">Probing</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/projectdiscovery/httpx" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                        <a href="https://docs.projectdiscovery.io/tools/httpx" target="_blank"
+                            class="tool-link link-docs">Docs</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>go install github.com/projectdiscovery/httpx/cmd/httpx@latest</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">Assetfinder <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Find domains and subdomains related to a given domain. Simple and fast.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Go</span>
+                        <span class="tag">Subdomain</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/tomnomnom/assetfinder" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>go install github.com/tomnomnom/assetfinder@latest</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">dnsx <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Fast DNS toolkit for running multiple DNS queries. Supports wildcard filtering.
+                    </p>
+                    <div class="tool-tags">
+                        <span class="tag">Go</span>
+                        <span class="tag">DNS</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/projectdiscovery/dnsx" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>go install github.com/projectdiscovery/dnsx/cmd/dnsx@latest</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">Shodan <span class="tool-badge badge-freemium">Freemium</span></div>
+                    <p class="tool-desc">Search engine for Internet-connected devices. Find exposed services and
+                        vulnerabilities.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Web</span>
+                        <span class="tag">OSINT</span>
+                        <span class="tag">IoT</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://www.shodan.io" target="_blank" class="tool-link link-docs">Website</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Web Scanning Tools -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="category-icon">🌐</span>
+                <h2>Web Scanning & Fuzzing</h2>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-name">Nuclei <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Fast vulnerability scanner based on YAML templates. 7000+ community templates.
+                    </p>
+                    <div class="tool-tags">
+                        <span class="tag">Go</span>
+                        <span class="tag">Scanner</span>
+                        <span class="tag">Templates</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/projectdiscovery/nuclei" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                        <a href="https://docs.projectdiscovery.io/tools/nuclei" target="_blank"
+                            class="tool-link link-docs">Docs</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>go install github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">Burp Suite <span class="tool-badge badge-freemium">Freemium</span></div>
+                    <p class="tool-desc">Industry standard web security testing platform. Proxy, scanner, intruder &
+                        more.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Proxy</span>
+                        <span class="tag">Scanner</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://portswigger.net/burp" target="_blank" class="tool-link link-docs">Download</a>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">ffuf <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Fast web fuzzer written in Go. Directory brute-forcing, parameter fuzzing.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Go</span>
+                        <span class="tag">Fuzzing</span>
+                        <span class="tag">Fast</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/ffuf/ffuf" target="_blank" class="tool-link link-github">GitHub</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>go install github.com/ffuf/ffuf/v2@latest</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">Gobuster <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Directory/file, DNS and VHost brute-forcing tool. Very fast.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Go</span>
+                        <span class="tag">Brute-force</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/OJ/gobuster" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>go install github.com/OJ/gobuster/v3@latest</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">Feroxbuster <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Fast, recursive content discovery tool. Better than dirsearch in many cases.
+                    </p>
+                    <div class="tool-tags">
+                        <span class="tag">Rust</span>
+                        <span class="tag">Fast</span>
+                        <span class="tag">Recursive</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/epi052/feroxbuster" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>cargo install feroxbuster</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">Dirsearch <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Web path brute-forcer with recursive scanning and extension support.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Brute-force</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/maurosoria/dirsearch" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>pip install dirsearch</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- XSS Tools -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="category-icon">💉</span>
+                <h2>XSS & Injection Tools</h2>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-name">Dalfox <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Powerful XSS scanner with DOM analysis. Supports parameter analysis & blind
+                        XSS.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Go</span>
+                        <span class="tag">XSS</span>
+                        <span class="tag">Scanner</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/hahwul/dalfox" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>go install github.com/hahwul/dalfox/v2@latest</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">XSStrike <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Advanced XSS detection suite with fuzzing engine & WAF detection.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">XSS</span>
+                        <span class="tag">Fuzzing</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/s0md3v/XSStrike" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>git clone https://github.com/s0md3v/XSStrike && cd XSStrike && pip install -r requirements.txt</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">SQLMap <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Automatic SQL injection and database takeover tool. Supports all major DBs.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">SQLi</span>
+                        <span class="tag">Database</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/sqlmapproject/sqlmap" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>pip install sqlmap</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">Ghauri <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Advanced SQL injection tool. Faster alternative to SQLMap in many cases.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">SQLi</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/r0oth3x49/ghauri" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>pip install ghauri</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">kxss <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Check for XSS vulnerability by looking for reflected characters in response.
+                    </p>
+                    <div class="tool-tags">
+                        <span class="tag">Go</span>
+                        <span class="tag">XSS</span>
+                        <span class="tag">Reflection</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/Emoe/kxss" target="_blank" class="tool-link link-github">GitHub</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>go install github.com/Emoe/kxss@latest</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JS Analysis Tools -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="category-icon">📜</span>
+                <h2>JavaScript Analysis</h2>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-name">LinkFinder <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Find endpoints in JavaScript files. Discovers hidden API routes.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Endpoints</span>
+                        <span class="tag">JS</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/GerbenJavado/LinkFinder" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">SecretFinder <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Find secrets in JavaScript files. API keys, tokens, passwords.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Secrets</span>
+                        <span class="tag">API Keys</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/m4ll0k/SecretFinder" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">getJS <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Extract all JavaScript sources from URLs. Quick JS file collection.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Go</span>
+                        <span class="tag">JS</span>
+                        <span class="tag">Extraction</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/003random/getJS" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>go install github.com/003random/getJS@latest</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">JSBeautifier <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Beautify minified JavaScript for easier analysis.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Web</span>
+                        <span class="tag">JS</span>
+                        <span class="tag">Beautify</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://beautifier.io" target="_blank" class="tool-link link-docs">Website</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subdomain Takeover -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="category-icon">🎯</span>
+                <h2>Subdomain Takeover</h2>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-name">Subjack <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Subdomain takeover tool with fingerprinting for various services.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Go</span>
+                        <span class="tag">Takeover</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/haccer/subjack" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>go install github.com/haccer/subjack@latest</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">Can I Take Over XYZ? <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">List of services vulnerable to subdomain takeover & their fingerprints.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Reference</span>
+                        <span class="tag">Takeover</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/EdOverflow/can-i-take-over-xyz" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">Subzy <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Fast subdomain takeover checker with clean output.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Go</span>
+                        <span class="tag">Takeover</span>
+                        <span class="tag">Fast</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/LukaSikic/subzy" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                    <div class="quick-install">
+                        <code>go install github.com/LukaSikic/subzy@latest</code>
+                        <button class="copy-btn" onclick="copyCmd(this)">📋</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wordlists -->
+        <section class="category-section">
+            <div class="category-header">
+                <span class="category-icon">📚</span>
+                <h2>Wordlists & Payloads</h2>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-name">SecLists <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Collection of multiple types of lists used during security assessments.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Wordlists</span>
+                        <span class="tag">Fuzzing</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/danielmiessler/SecLists" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">PayloadsAllTheThings <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">A list of useful payloads for bypassing web application security.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Payloads</span>
+                        <span class="tag">Bypass</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/swisskyrepo/PayloadsAllTheThings" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-name">FuzzDB <span class="tool-badge badge-free">Free</span></div>
+                    <p class="tool-desc">Dictionary of attack patterns and primitives for black-box testing.</p>
+                    <div class="tool-tags">
+                        <span class="tag">Fuzzing</span>
+                        <span class="tag">Patterns</span>
+                    </div>
+                    <div class="tool-links">
+                        <a href="https://github.com/fuzzdb-project/fuzzdb" target="_blank"
+                            class="tool-link link-github">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Use responsibly and legally.</p>
+    </footer>
+
+    <script>
+        function copyCmd(btn) {
+            const code = btn.previousElementSibling.textContent;
+            navigator.clipboard.writeText(code);
+            btn.textContent = '✅';
+            setTimeout(() => btn.textContent = '📋', 2000);
+        }
+    </script>
+</body>
+
+</html>

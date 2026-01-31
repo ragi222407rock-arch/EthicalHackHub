@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP Headers Checker - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .headers-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #1a2e4e 70%, #1a1a2e 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .headers-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #00e5ff, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+
+        .headers-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .checker-panel {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .checker-panel h3 {
+            color: #00e5ff;
+            margin: 0 0 1.25rem;
+        }
+
+        .url-input-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .url-input-group input {
+            flex: 1;
+            padding: 1rem;
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .url-input-group input:focus {
+            outline: none;
+            border-color: #00e5ff;
+        }
+
+        .btn-check {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #00e5ff, #a855f7);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-check:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 229, 255, 0.3);
+        }
+
+        .btn-check:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results-panel {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .results-panel.show {
+            display: block;
+        }
+
+        .score-section {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .score-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .score-circle.good {
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.2), rgba(0, 255, 135, 0.1));
+            border: 3px solid #00ff87;
+        }
+
+        .score-circle.medium {
+            background: linear-gradient(135deg, rgba(254, 202, 87, 0.2), rgba(254, 202, 87, 0.1));
+            border: 3px solid #feca57;
+        }
+
+        .score-circle.bad {
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.2), rgba(255, 71, 87, 0.1));
+            border: 3px solid #ff4757;
+        }
+
+        .score-value {
+            font-size: 2rem;
+        }
+
+        .score-circle.good .score-value {
+            color: #00ff87;
+        }
+
+        .score-circle.medium .score-value {
+            color: #feca57;
+        }
+
+        .score-circle.bad .score-value {
+            color: #ff4757;
+        }
+
+        .score-label {
+            font-size: 0.7rem;
+            color: #888;
+        }
+
+        .score-details h3 {
+            color: #fff;
+            margin: 0 0 0.5rem;
+        }
+
+        .score-details p {
+            color: #888;
+            margin: 0;
+        }
+
+        .header-results {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .header-item {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .header-item.present {
+            border-left: 4px solid #00ff87;
+        }
+
+        .header-item.missing {
+            border-left: 4px solid #ff4757;
+        }
+
+        .header-item.warning {
+            border-left: 4px solid #feca57;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            cursor: pointer;
+        }
+
+        .header-top:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .header-name {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .header-name strong {
+            color: #fff;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-badge.present {
+            background: rgba(0, 255, 135, 0.2);
+            color: #00ff87;
+        }
+
+        .status-badge.missing {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+        }
+
+        .status-badge.warning {
+            background: rgba(254, 202, 87, 0.2);
+            color: #feca57;
+        }
+
+        .header-details {
+            padding: 1rem;
+            border-top: 1px solid #333;
+            display: none;
+        }
+
+        .header-item.open .header-details {
+            display: block;
+        }
+
+        .header-value {
+            background: rgba(0, 229, 255, 0.1);
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            color: #00e5ff;
+            font-family: monospace;
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+            word-break: break-all;
+        }
+
+        .header-desc {
+            color: #888;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .header-recommend {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 4px;
+            padding: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .header-recommend strong {
+            color: #00ff87;
+            font-size: 0.8rem;
+        }
+
+        .header-recommend code {
+            display: block;
+            color: #00ff87;
+            font-size: 0.8rem;
+            margin-top: 0.375rem;
+        }
+
+        .reference-section {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .reference-section h3 {
+            color: #feca57;
+            margin: 0 0 1rem;
+        }
+
+        .headers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .header-ref {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .header-ref h4 {
+            color: #00e5ff;
+            margin: 0 0 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .header-ref p {
+            color: #888;
+            margin: 0 0 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .header-ref code {
+            display: block;
+            background: rgba(0, 255, 135, 0.1);
+            padding: 0.5rem;
+            border-radius: 4px;
+            color: #00ff87;
+            font-size: 0.75rem;
+        }
+
+        .severity-tag {
+            display: inline-block;
+            padding: 0.125rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .severity-tag.critical {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+        }
+
+        .severity-tag.high {
+            background: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+        }
+
+        .severity-tag.medium {
+            background: rgba(254, 202, 87, 0.2);
+            color: #feca57;
+        }
+
+        @media (max-width: 768px) {
+            .headers-hero h1 {
+                font-size: 2rem;
+            }
+
+            .url-input-group {
+                flex-direction: column;
+            }
+
+            .score-section {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="headers-checker.html" class="active">Headers</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="headers-hero">
+        <h1>🛡️ HTTP Headers Checker</h1>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto;">Analyze security headers of any website. Essential for
+            bug bounty reconnaissance.</p>
+    </section>
+
+    <div class="headers-container">
+        <!-- URL Input -->
+        <div class="checker-panel">
+            <h3>🔍 Check Security Headers</h3>
+            <div class="url-input-group">
+                <input type="url" id="urlInput" placeholder="Enter URL (e.g., https://example.com)"
+                    value="https://example.com">
+                <button class="btn-check" id="checkBtn" onclick="checkHeaders()">🔍 Analyze</button>
+            </div>
+            <p style="color: #666; font-size: 0.8rem; margin-top: 0.75rem;">
+                ⚠️ Due to browser CORS restrictions, this demo shows simulated results. Use browser DevTools or curl for
+                real analysis.
+            </p>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="results-panel" id="resultsPanel">
+            <div class="score-section">
+                <div class="score-circle" id="scoreCircle">
+                    <span class="score-value" id="scoreValue">0</span>
+                    <span class="score-label">/ 100</span>
+                </div>
+                <div class="score-details">
+                    <h3 id="scoreGrade">Security Score</h3>
+                    <p id="scoreDesc">Analyzing headers...</p>
+                </div>
+            </div>
+
+            <div class="header-results" id="headerResults">
+                <!-- Results will be populated here -->
+            </div>
+        </div>
+
+        <!-- Reference Section -->
+        <div class="reference-section">
+            <h3>📚 Essential Security Headers Reference</h3>
+            <div class="headers-grid">
+                <div class="header-ref">
+                    <span class="severity-tag critical">Critical</span>
+                    <h4>Strict-Transport-Security (HSTS)</h4>
+                    <p>Forces HTTPS connection, prevents downgrade attacks</p>
+                    <code>Strict-Transport-Security: max-age=31536000; includeSubDomains</code>
+                </div>
+
+                <div class="header-ref">
+                    <span class="severity-tag critical">Critical</span>
+                    <h4>Content-Security-Policy (CSP)</h4>
+                    <p>Prevents XSS, data injection, clickjacking</p>
+                    <code>Content-Security-Policy: default-src 'self'</code>
+                </div>
+
+                <div class="header-ref">
+                    <span class="severity-tag high">High</span>
+                    <h4>X-Frame-Options</h4>
+                    <p>Prevents clickjacking attacks</p>
+                    <code>X-Frame-Options: DENY</code>
+                </div>
+
+                <div class="header-ref">
+                    <span class="severity-tag high">High</span>
+                    <h4>X-Content-Type-Options</h4>
+                    <p>Prevents MIME-type sniffing</p>
+                    <code>X-Content-Type-Options: nosniff</code>
+                </div>
+
+                <div class="header-ref">
+                    <span class="severity-tag medium">Medium</span>
+                    <h4>X-XSS-Protection</h4>
+                    <p>Legacy XSS filter (deprecated but still useful)</p>
+                    <code>X-XSS-Protection: 1; mode=block</code>
+                </div>
+
+                <div class="header-ref">
+                    <span class="severity-tag high">High</span>
+                    <h4>Referrer-Policy</h4>
+                    <p>Controls referrer information leakage</p>
+                    <code>Referrer-Policy: strict-origin-when-cross-origin</code>
+                </div>
+
+                <div class="header-ref">
+                    <span class="severity-tag high">High</span>
+                    <h4>Permissions-Policy</h4>
+                    <p>Controls browser features (camera, mic, etc.)</p>
+                    <code>Permissions-Policy: geolocation=(), microphone=()</code>
+                </div>
+
+                <div class="header-ref">
+                    <span class="severity-tag medium">Medium</span>
+                    <h4>Cache-Control</h4>
+                    <p>Controls caching of sensitive data</p>
+                    <code>Cache-Control: no-store, private</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bug Bounty Tips -->
+        <div class="checker-panel" style="margin-top: 2rem;">
+            <h3>🎯 Bug Bounty Tips for Missing Headers</h3>
+            <div style="color: #aaa; line-height: 1.8;">
+                <p><strong style="color: #ff6b6b;">Missing HSTS:</strong> Report as information disclosure / security
+                    misconfiguration. Medium severity if site handles sensitive data.</p>
+                <p><strong style="color: #ff6b6b;">Missing CSP:</strong> High severity if XSS is possible. Document
+                    specific attack scenarios.</p>
+                <p><strong style="color: #ff6b6b;">Missing X-Frame-Options:</strong> Report with clickjacking PoC.
+                    Include iframe demonstration.</p>
+                <p><strong style="color: #ff6b6b;">Missing X-Content-Type-Options:</strong> Low-Medium. Can enable MIME
+                    confusion attacks.</p>
+                <p><strong style="color: #ff6b6b;">Weak Referrer-Policy:</strong> Document sensitive data leakage
+                    scenarios.</p>
+            </div>
+        </div>
+
+        <!-- CLI Commands -->
+        <div class="checker-panel" style="margin-top: 2rem;">
+            <h3>💻 Command Line Tools</h3>
+            <div style="background: #0d1117; border-radius: 8px; padding: 1rem; margin-top: 1rem;">
+                <p style="color: #888; margin-bottom: 0.5rem;">Check headers with curl:</p>
+                <code style="color: #00ff87; display: block;">curl -I https://example.com</code>
+            </div>
+            <div style="background: #0d1117; border-radius: 8px; padding: 1rem; margin-top: 1rem;">
+                <p style="color: #888; margin-bottom: 0.5rem;">Full response headers:</p>
+                <code
+                    style="color: #00ff87; display: block;">curl -sI https://example.com | grep -i "strict\|content-security\|x-frame\|x-content-type"</code>
+            </div>
+            <div style="background: #0d1117; border-radius: 8px; padding: 1rem; margin-top: 1rem;">
+                <p style="color: #888; margin-bottom: 0.5rem;">Online tools:</p>
+                <code
+                    style="color: #00e5ff; display: block;">securityheaders.com | observatory.mozilla.org | webhint.io</code>
+            </div>
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Analyze Responsibly! 🛡️</p>
+    </footer>
+
+    <script>
+        const securityHeaders = [
+            {
+                name: 'Strict-Transport-Security',
+                severity: 'critical',
+                description: 'HSTS ensures the browser only connects via HTTPS, preventing downgrade attacks and cookie hijacking.',
+                recommendation: 'Strict-Transport-Security: max-age=31536000; includeSubDomains; preload'
+            },
+            {
+                name: 'Content-Security-Policy',
+                severity: 'critical',
+                description: 'CSP helps prevent XSS attacks by specifying which dynamic resources are allowed to load.',
+                recommendation: "Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'"
+            },
+            {
+                name: 'X-Frame-Options',
+                severity: 'high',
+                description: 'Prevents clickjacking attacks by controlling whether the page can be embedded in frames.',
+                recommendation: 'X-Frame-Options: DENY'
+            },
+            {
+                name: 'X-Content-Type-Options',
+                severity: 'high',
+                description: 'Prevents browsers from MIME-sniffing, forcing them to use declared content-type.',
+                recommendation: 'X-Content-Type-Options: nosniff'
+            },
+            {
+                name: 'Referrer-Policy',
+                severity: 'medium',
+                description: 'Controls how much referrer information is included with requests.',
+                recommendation: 'Referrer-Policy: strict-origin-when-cross-origin'
+            },
+            {
+                name: 'Permissions-Policy',
+                severity: 'medium',
+                description: 'Controls which browser features and APIs can be used.',
+                recommendation: 'Permissions-Policy: geolocation=(), microphone=(), camera=()'
+            },
+            {
+                name: 'X-XSS-Protection',
+                severity: 'low',
+                description: 'Legacy header that enables browser XSS filter. Deprecated but still useful.',
+                recommendation: 'X-XSS-Protection: 1; mode=block'
+            },
+            {
+                name: 'Cache-Control',
+                severity: 'medium',
+                description: 'Controls caching behavior. Important for pages with sensitive data.',
+                recommendation: 'Cache-Control: no-store, private'
+            }
+        ];
+
+        function checkHeaders() {
+            const url = document.getElementById('urlInput').value;
+            const btn = document.getElementById('checkBtn');
+            const panel = document.getElementById('resultsPanel');
+
+            if (!url) {
+                alert('Please enter a URL');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '🔄 Analyzing...';
+
+            // Simulate analysis (CORS prevents real header fetching in browser)
+            setTimeout(() => {
+                // Generate random demo results
+                const results = securityHeaders.map(header => ({
+                    ...header,
+                    present: Math.random() > 0.4,
+                    value: header.name === 'Strict-Transport-Security' ? 'max-age=31536000' :
+                        header.name === 'X-Frame-Options' ? 'SAMEORIGIN' :
+                            header.name === 'X-Content-Type-Options' ? 'nosniff' :
+                                Math.random() > 0.5 ? 'Present' : null
+                }));
+
+                displayResults(results, url);
+
+                btn.disabled = false;
+                btn.textContent = '🔍 Analyze';
+            }, 1500);
+        }
+
+        function displayResults(results, url) {
+            const panel = document.getElementById('resultsPanel');
+            const scoreCircle = document.getElementById('scoreCircle');
+            const scoreValue = document.getElementById('scoreValue');
+            const scoreGrade = document.getElementById('scoreGrade');
+            const scoreDesc = document.getElementById('scoreDesc');
+            const headerResults = document.getElementById('headerResults');
+
+            // Calculate score
+            const presentCount = results.filter(r => r.present).length;
+            const score = Math.round((presentCount / results.length) * 100);
+
+            // Update score display
+            scoreValue.textContent = score;
+            scoreCircle.className = 'score-circle ' + (score >= 70 ? 'good' : score >= 40 ? 'medium' : 'bad');
+
+            if (score >= 70) {
+                scoreGrade.textContent = '✅ Good Security';
+                scoreDesc.textContent = `${presentCount}/${results.length} security headers present. Well configured!`;
+            } else if (score >= 40) {
+                scoreGrade.textContent = '⚠️ Moderate Security';
+                scoreDesc.textContent = `${presentCount}/${results.length} security headers present. Some improvements needed.`;
+            } else {
+                scoreGrade.textContent = '❌ Poor Security';
+                scoreDesc.textContent = `${presentCount}/${results.length} security headers present. Critical improvements needed!`;
+            }
+
+            // Display individual headers
+            headerResults.innerHTML = results.map(h => `
+                <div class="header-item ${h.present ? 'present' : 'missing'}" onclick="this.classList.toggle('open')">
+                    <div class="header-top">
+                        <div class="header-name">
+                            <span>${h.present ? '✅' : '❌'}</span>
+                            <strong>${h.name}</strong>
+                        </div>
+                        <span class="status-badge ${h.present ? 'present' : 'missing'}">
+                            ${h.present ? 'Present' : 'Missing'}
+                        </span>
+                    </div>
+                    <div class="header-details">
+                        ${h.present && h.value ? `<div class="header-value">${h.value}</div>` : ''}
+                        <p class="header-desc">${h.description}</p>
+                        ${!h.present ? `
+                            <div class="header-recommend">
+                                <strong>Recommended:</strong>
+                                <code>${h.recommendation}</code>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            panel.classList.add('show');
+        }
+    </script>
+</body>
+
+</html>

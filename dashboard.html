@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EthicalHackHub User Dashboard - Track your cybersecurity learning progress">
+    <title>Dashboard - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body class="dashboard-body">
+    <!-- Top Bar -->
+    <header class="dashboard-header">
+        <div class="dashboard-header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+
+            <h1 class="dashboard-title">Dashboard</h1>
+
+            <div class="dashboard-header-actions">
+                <button class="notification-btn" id="notification-btn">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span class="notification-badge">3</span>
+                </button>
+
+                <div class="user-menu">
+                    <button class="user-menu-btn" id="user-menu-btn">
+                        <div class="user-avatar">R</div>
+                        <span class="user-name">Rahul</span>
+                        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                    </button>
+                    <div class="user-dropdown" id="user-dropdown">
+                        <a href="profile.html" class="dropdown-item">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"
+                                    stroke="currentColor" stroke-width="2" />
+                            </svg>
+                            Profile
+                        </a>
+                        <a href="settings.html" class="dropdown-item">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                                <path d="M12 1v6m0 6v6M23 12h-6m-6 0H5" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                            Settings
+                        </a>
+                        <a href="index.html" class="dropdown-item logout">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"
+                                    stroke="currentColor" stroke-width="2" />
+                            </svg>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+        <!-- Left Sidebar -->
+        <aside class="dashboard-sidebar">
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="sidebar-link active">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                        <rect x="14" y="3" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                        <rect x="14" y="14" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                        <rect x="3" y="14" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="learn.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    My Courses
+                </a>
+                <a href="labs.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M9 2v4m6-4v4M4 11h16M4 8a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Labs
+                </a>
+                <a href="tools.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Tools
+                </a>
+                <a href="encryption-playground.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2" />
+                        <path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Encryption Playground
+                </a>
+                <a href="smart-search.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" />
+                        <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    AI Smart Search
+                </a>
+                <a href="bug-bounty-hub.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                            fill="currentColor" />
+                    </svg>
+                    Bug Bounty Hub
+                </a>
+                <a href="bug-bounty-resources.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                        <circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="2" />
+                        <circle cx="12" cy="12" r="2" fill="currentColor" />
+                    </svg>
+                    Bug Bounty Resources
+                </a>
+                <a href="ctf-challenges.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" stroke="currentColor"
+                            stroke-width="2" />
+                        <line x1="4" y1="22" x2="4" y2="15" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    CTF Challenges
+                </a>
+                <a href="owasp-top10.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    OWASP Top 10
+                </a>
+                <a href="jwt-decoder.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2" />
+                        <path d="M7 8h10M7 12h6" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    JWT Decoder
+                </a>
+                <a href="reverse-shell.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M4 17l6-6-6-6" stroke="currentColor" stroke-width="2" />
+                        <path d="M12 19h8" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Reverse Shell
+                </a>
+                <a href="hash-identifier.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M4 4h4v4H4zM16 4h4v4h-4zM4 16h4v4H4zM16 16h4v4h-4z" stroke="currentColor"
+                            stroke-width="2" />
+                    </svg>
+                    Hash Identifier
+                </a>
+                <a href="nmap-cheatsheet.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Nmap Cheatsheet
+                </a>
+                <a href="privesc-guide.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" />
+                        <path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="2" />
+                        <path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    PrivEsc Guide
+                </a>
+                <a href="headers-checker.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" />
+                        <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Headers Checker
+                </a>
+                <a href="burp-cheatsheet.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" />
+                        <path d="M12 8v4l3 3" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Burp Suite
+                </a>
+                <a href="subdomain-finder.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" />
+                        <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Subdomain Finder
+                </a>
+                <a href="ad-attacks.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" />
+                        <path d="M9 9h6M9 13h6M9 17h4" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    AD Attacks
+                </a>
+                <a href="api-security.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" />
+                        <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    API Security
+                </a>
+                <a href="ctf-challenges-advanced.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M6 9l6-6 6 6M6 15l6 6 6-6" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    CTF Arena (50+)
+                </a>
+                <a href="complete-roadmap.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="2" />
+                        <polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Complete Roadmap
+                </a>
+                <a href="blogs.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor"
+                            stroke-width="2" />
+                        <polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Blogs
+                </a>
+                <a href="interview-questions/index.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                        <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3" stroke="currentColor" stroke-width="2" />
+                        <circle cx="12" cy="17" r="0.5" fill="currentColor" stroke="currentColor" stroke-width="1" />
+                    </svg>
+                    Interview Questions
+                </a>
+                <a href="#certificates" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 15l-3 3v-13a2 2 0 012-2h2a2 2 0 012 2v13l-3-3z" stroke="currentColor"
+                            stroke-width="2" />
+                        <path d="M6 3h12M6 21h12" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Certificates
+                </a>
+                <a href="settings.html" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="legal-notice">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <p>All content is for <strong>educational & ethical purposes</strong> only</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <h2>👋 Welcome back, <span class="gradient-text" data-user-name>User</span></h2>
+                <p>Continue your cybersecurity journey</p>
+            </section>
+
+            <!-- Quick Actions Bar -->
+            <section class="quick-actions-bar">
+                <button class="quick-action-btn primary" onclick="window.location.href='learn.html'">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M5 3l14 9-14 9V3z" fill="currentColor" />
+                    </svg>
+                    <div>
+                        <div class="action-title">Continue Learning</div>
+                        <div class="action-subtitle" data-current-course>No active course</div>
+                    </div>
+                </button>
+
+                <button class="quick-action-btn" onclick="alert('Quiz coming soon!')">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                        <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <div>
+                        <div class="action-title">Take Quiz</div>
+                        <div class="action-subtitle">Test your skills</div>
+                    </div>
+                </button>
+
+                <button class="quick-action-btn" onclick="window.location.href='complete-roadmap.html'">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="2" />
+                        <polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <div>
+                        <div class="action-title">View Roadmap</div>
+                        <div class="action-subtitle">See your path</div>
+                    </div>
+                </button>
+
+                <button class="quick-action-btn" onclick="window.location.href='labs.html'">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M9 2v4m6-4v4M4 11h16M4 8a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <div>
+                        <div class="action-title">Practice Lab</div>
+                        <div class="action-subtitle">Hands-on practice</div>
+                    </div>
+                </button>
+            </section>
+
+            <style>
+                .quick-actions-bar {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                    gap: 1rem;
+                    margin-bottom: 2rem;
+                }
+
+                .quick-action-btn {
+                    background: rgba(255, 255, 255, 0.03);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 0.75rem;
+                    padding: 1.25rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    text-align: left;
+                }
+
+                .quick-action-btn:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 8px 25px rgba(0, 229, 255, 0.2);
+                    border-color: var(--color-accent-cyan);
+                }
+
+                .quick-action-btn.primary {
+                    background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 255, 135, 0.1));
+                    border-color: var(--color-accent-cyan);
+                }
+
+                .quick-action-btn svg {
+                    width: 28px;
+                    height: 28px;
+                    color: var(--color-accent-cyan);
+                    flex-shrink: 0;
+                }
+
+                .action-title {
+                    color: var(--color-text-primary);
+                    font-weight: 600;
+                    font-size: 0.9375rem;
+                    margin-bottom: 0.25rem;
+                }
+
+                .action-subtitle {
+                    color: var(--color-text-muted);
+                    font-size: 0.75rem;
+                }
+
+                /* Tablet - 2 columns */
+                @media (max-width: 768px) {
+                    .quick-actions-bar {
+                        grid-template-columns: repeat(2, 1fr);
+                        gap: 0.875rem;
+                    }
+
+                    .quick-action-btn {
+                        padding: 1rem;
+                    }
+
+                    .quick-action-btn svg {
+                        width: 24px;
+                        height: 24px;
+                    }
+
+                    .action-title {
+                        font-size: 0.875rem;
+                    }
+
+                    .action-subtitle {
+                        font-size: 0.7rem;
+                    }
+                }
+
+                /* Mobile - 1 column */
+                @media (max-width: 480px) {
+                    .quick-actions-bar {
+                        grid-template-columns: 1fr;
+                        gap: 0.75rem;
+                    }
+
+                    .quick-action-btn {
+                        padding: 0.875rem;
+                    }
+
+                    .quick-action-btn svg {
+                        width: 20px;
+                        height: 20px;
+                    }
+
+                    .action-title {
+                        font-size: 0.8125rem;
+                    }
+
+                    .action-subtitle {
+                        font-size: 0.6875rem;
+                    }
+                }
+
+                /* Extra Small Mobile */
+                @media (max-width: 360px) {
+                    .quick-action-btn {
+                        padding: 0.75rem;
+                        gap: 0.75rem;
+                    }
+
+                    .quick-action-btn svg {
+                        width: 18px;
+                        height: 18px;
+                    }
+
+                    .action-title {
+                        font-size: 0.75rem;
+                    }
+
+                    .action-subtitle {
+                        font-size: 0.625rem;
+                    }
+                }
+            </style>
+
+
+            <!-- Daily Streak Tracker -->
+            <section class="dashboard-section">
+                <div class="streak-container">
+                    <div class="streak-main-card">
+                        <div class="streak-icon-large">🔥</div>
+                        <div class="streak-content">
+                            <h3 class="streak-number" data-streak-current>0 Days</h3>
+                            <p class="streak-label">Current Streak</p>
+                        </div>
+                    </div>
+
+                    <div class="streak-stats-grid">
+                        <div class="streak-stat-card">
+                            <div class="streak-stat-icon">🏆</div>
+                            <div>
+                                <p class="streak-stat-number" data-streak-longest>0 Days</p>
+                                <p class="streak-stat-label">Longest Streak</p>
+                            </div>
+                        </div>
+
+                        <div class="streak-stat-card">
+                            <div class="streak-stat-icon">📅</div>
+                            <div>
+                                <p class="streak-stat-number" data-streak-month>0/30</p>
+                                <p class="streak-stat-label">Days This Month</p>
+                            </div>
+                        </div>
+
+                        <div class="streak-stat-card">
+                            <div class="streak-stat-icon">⚡</div>
+                            <div>
+                                <p class="streak-stat-number" data-streak-consistency>0%</p>
+                                <p class="streak-stat-label">Consistency</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+                .streak-container {
+                    background: linear-gradient(135deg, rgba(255, 152, 0, 0.1) 0%, rgba(255, 87, 34, 0.05) 100%);
+                    border: 1px solid rgba(255, 152, 0, 0.3);
+                    border-radius: 1rem;
+                    padding: 2rem;
+                }
+
+                .streak-main-card {
+                    display: flex;
+                    align-items: center;
+                    gap: 2rem;
+                    margin-bottom: 1.5rem;
+                    padding-bottom: 1.5rem;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                }
+
+                .streak-icon-large {
+                    font-size: 5rem;
+                    animation: flicker 2s infinite;
+                }
+
+                @keyframes flicker {
+
+                    0%,
+                    100% {
+                        transform: scale(1);
+                        filter: brightness(1);
+                    }
+
+                    50% {
+                        transform: scale(1.1);
+                        filter: brightness(1.3);
+                    }
+                }
+
+                .streak-content h3 {
+                    font-size: 3rem;
+                    font-weight: 800;
+                    background: linear-gradient(90deg, #ff9800, #ff5722);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                    margin: 0;
+                }
+
+                .streak-label {
+                    color: var(--color-text-secondary);
+                    font-size: 1.125rem;
+                    margin: 0.5rem 0 0 0;
+                }
+
+                .streak-stats-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                    gap: 1rem;
+                }
+
+                .streak-stat-card {
+                    background: rgba(255, 255, 255, 0.03);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 0.75rem;
+                    padding: 1.5rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                }
+
+                .streak-stat-icon {
+                    font-size: 2.5rem;
+                }
+
+                .streak-stat-number {
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                    color: var(--color-accent-cyan);
+                    margin: 0;
+                }
+
+                .streak-stat-label {
+                    color: var(--color-text-muted);
+                    font-size: 0.875rem;
+                    margin: 0.25rem 0 0 0;
+                }
+            </style>
+
+            <!-- Weekly Study Analytics Chart -->
+            <section class="dashboard-section">
+                <div
+                    style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; padding: 2rem;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <div>
+                            <h3 class="section-heading">📊 Weekly Study Time</h3>
+                            <p style="color: var(--color-text-muted); font-size: 0.875rem; margin-top: 0.5rem;">Your
+                                learning activity for the past 7 days</p>
+                        </div>
+                        <a href="study-analytics.html" class="btn btn-secondary btn-small">View Details</a>
+                    </div>
+                    <div style="position: relative; height: 250px;">
+                        <canvas id="weeklyStudyChart"></canvas>
+                    </div>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                        <div
+                            style="text-align: center; padding: 1rem; background: rgba(255, 255, 255, 0.02); border-radius: 0.5rem;">
+                            <div style="color: var(--color-text-muted); font-size: 0.75rem; margin-bottom: 0.25rem;">
+                                This Week</div>
+                            <div style="color: var(--color-accent-cyan); font-size: 1.5rem; font-weight: 700;">16.5h
+                            </div>
+                        </div>
+                        <div
+                            style="text-align: center; padding: 1rem; background: rgba(255, 255, 255, 0.02); border-radius: 0.5rem;">
+                            <div style="color: var(--color-text-muted); font-size: 0.75rem; margin-bottom: 0.25rem;">
+                                Daily Avg</div>
+                            <div style="color: var(--color-accent-green); font-size: 1.5rem; font-weight: 700;">2.4h
+                            </div>
+                        </div>
+                        <div
+                            style="text-align: center; padding: 1rem; background: rgba(255, 255, 255, 0.02); border-radius: 0.5rem;">
+                            <div style="color: var(--color-text-muted); font-size: 0.75rem; margin-bottom: 0.25rem;">
+                                Best Day</div>
+                            <div style="color: var(--color-text-primary); font-size: 1.5rem; font-weight: 700;">Wed
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Learning Progress -->
+            <section class="dashboard-section">
+                <h3 class="section-heading">📊 Learning Progress</h3>
+                <div class="progress-grid">
+                    <div class="progress-card">
+                        <div class="progress-card-header">
+                            <h4>Current Course</h4>
+                            <span class="level-badge beginner">Beginner</span>
+                        </div>
+                        <h3>Ethical Hacking Basics</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 45%"></div>
+                        </div>
+                        <p class="progress-text">45% completed • 6 of 12 lessons</p>
+                        <button class="btn btn-primary btn-small">Continue Learning</button>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="2" />
+                                <polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <h4>Courses Completed</h4>
+                            <p class="stat-number">3</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                                <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <h4>Labs Completed</h4>
+                            <p class="stat-number">8</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 15l-3 3v-13a2 2 0 012-2h2a2 2 0 012 2v13l-3-3z" stroke="currentColor"
+                                    stroke-width="2" />
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <h4>Certificates</h4>
+                            <p class="stat-number">2</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skill Progress Radar Chart -->
+            <section class="dashboard-section">
+                <div
+                    style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; padding: 2rem;">
+                    <div style="margin-bottom: 1.5rem;">
+                        <h3 class="section-heading">📈 Skill Progress</h3>
+                        <p style="color: var(--color-text-muted); font-size: 0.875rem; margin-top: 0.5rem;">Your
+                            competency across different domains</p>
+                    </div>
+                    <div style="position: relative; height: 350px; max-width: 500px; margin: 0 auto;">
+                        <canvas id="skillRadarChart"></canvas>
+                    </div>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem; margin-top: 1.5rem;">
+                        <div style="text-align: center;" data-skill-highest>
+                            <div style="color: var(--color-accent-cyan); font-weight: 700;">0%</div>
+                            <div style="color: var(--color-text-muted); font-size: 0.75rem;">Highest Skill</div>
+                        </div>
+                        <div style="text-align: center;" data-skill-average>
+                            <div style="color: var(--color-text-primary); font-weight: 700;">0%</div>
+                            <div style="color: var(--color-text-muted); font-size: 0.75rem;">Average</div>
+                        </div>
+                        <div style="text-align: center;" data-skill-lowest>
+                            <div style="color: #ff9800; font-weight: 700;">0%</div>
+                            <div style="color: var(--color-text-muted); font-size: 0.75rem;">Focus Area</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leaderboard & Rank -->
+            <section class="dashboard-section">
+                <div class="leaderboard-container">
+                    <div class="leaderboard-header">
+                        <h3 class="section-heading">🏅 Your Rank</h3>
+                        <span class="rank-badge" data-user-rank>#0</span>
+                    </div>
+
+                    <div class="rank-stats-grid">
+                        <div class="rank-stat">
+                            <div class="rank-stat-label">Total Users</div>
+                            <div class="rank-stat-value">10,000</div>
+                        </div>
+                        <div class="rank-stat">
+                            <div class="rank-stat-label">Your Percentile</div>
+                            <div class="rank-stat-value">Top 2%</div>
+                        </div>
+                        <div class="rank-stat">
+                            <div class="rank-stat-label">Total Points</div>
+                            <div class="rank-stat-value" data-user-points>0</div>
+                        </div>
+                        <div class="rank-stat highlighted">
+                            <div class="rank-stat-label">This Week</div>
+                            <div class="rank-stat-value" data-week-points>+0 ↑</div>
+                        </div>
+                    </div>
+
+                    <div class="leaderboard-top3" data-leaderboard-top>
+                        <!-- Top 3 users will be populated dynamically -->
+                        <div class="empty-state"
+                            style="text-align: center; padding: 2rem; color: var(--color-text-muted);">
+                            <p>🏆 Leaderboard will be populated with top performers</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+                .leaderboard-container {
+                    background: linear-gradient(135deg, rgba(156, 39, 176, 0.1) 0%, rgba(103, 58, 183, 0.05) 100%);
+                    border: 1px solid rgba(156, 39, 176, 0.3);
+                    border-radius: 1rem;
+                    padding: 2rem;
+                }
+
+                .leaderboard-header {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 1.5rem;
+                }
+
+                .rank-badge {
+                    display: inline-block;
+                    padding: 0.75rem 1.5rem;
+                    background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-green));
+                    border-radius: 2rem;
+                    font-size: 1.5rem;
+                    font-weight: 800;
+                    color: white;
+                }
+
+                .rank-stats-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                    gap: 1rem;
+                    margin-bottom: 2rem;
+                }
+
+                .rank-stat {
+                    background: rgba(255, 255, 255, 0.03);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 0.75rem;
+                    padding: 1rem;
+                    text-align: center;
+                }
+
+                .rank-stat.highlighted {
+                    border-color: var(--color-accent-green);
+                    background: rgba(0, 255, 135, 0.1);
+                }
+
+                .rank-stat-label {
+                    color: var(--color-text-muted);
+                    font-size: 0.75rem;
+                    margin-bottom: 0.5rem;
+                }
+
+                .rank-stat-value {
+                    color: var(--color-accent-cyan);
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                }
+
+                .rank-stat.highlighted .rank-stat-value {
+                    color: var(--color-accent-green);
+                }
+
+                .leaderboard-top3 {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 1rem;
+                }
+
+                .top-user {
+                    background: rgba(255, 255, 255, 0.02);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 0.75rem;
+                    padding: 1.5rem 1rem;
+                    text-align: center;
+                }
+
+                .top-user-rank {
+                    font-size: 0.875rem;
+                    color: var(--color-text-muted);
+                    margin-bottom: 0.5rem;
+                }
+
+                .top-user-avatar {
+                    width: 60px;
+                    height: 60px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                    margin: 0 auto 0.75rem;
+                    color: white;
+                }
+
+                .top-user-avatar.gold {
+                    background: linear-gradient(135deg, #ffd700, #ffed4e);
+                    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+                }
+
+                .top-user-avatar.silver {
+                    background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+                    box-shadow: 0 4px 15px rgba(192, 192, 192, 0.3);
+                }
+
+                .top-user-avatar.bronze {
+                    background: linear-gradient(135deg, #cd7f32, #d4a574);
+                    box-shadow: 0 4px 15px rgba(205, 127, 50, 0.3);
+                }
+
+                .top-user-name {
+                    color: var(--color-text-primary);
+                    font-weight: 600;
+                    margin-bottom: 0.25rem;
+                }
+
+                .top-user-points {
+                    color: var(--color-text-muted);
+                    font-size: 0.875rem;
+                }
+            </style>
+
+            <!-- Recent Activity Feed -->
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h3 class="section-heading">🔔 Recent Activity</h3>
+                    <a href="#" class="view-all">View All →</a>
+                </div>
+                <div class="activity-feed">
+                    <div class="activity-item">
+                        <div class="activity-icon success">✓</div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>Completed</strong> "XSS Lab" challenge</p>
+                            <p class="activity-time">2 hours ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon achievement">🏆</div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>Earned</strong> "Web Security Pro" badge</p>
+                            <p class="activity-time">Yesterday at 4:30 PM</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon course"> 📚</div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>Started</strong> "Active Directory Enumeration" course</p>
+                            <p class="activity-time">3 days ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon streak">🔥</div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>Reached</strong> 7-day learning streak</p>
+                            <p class="activity-time">5 days ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon points">⭐</div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>Earned</strong> 100 points from lab completion</p>
+                            <p class="activity-time">1 week ago</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+                .activity-feed {
+                    background: rgba(255, 255, 255, 0.03);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 1rem;
+                    padding: 1.5rem;
+                }
+
+                .activity-item {
+                    display: flex;
+                    gap: 1rem;
+                    padding: 1rem;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                }
+
+                .activity-item:last-child {
+                    border-bottom: none;
+                }
+
+                .activity-icon {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.25rem;
+                    flex-shrink: 0;
+                }
+
+                .activity-icon.success {
+                    background: rgba(0, 255, 135, 0.2);
+                }
+
+                .activity-icon.achievement {
+                    background: rgba(255, 193, 7, 0.2);
+                }
+
+                .activity-icon.course {
+                    background: rgba(33, 150, 243, 0.2);
+                }
+
+                .activity-icon.streak {
+                    background: rgba(255, 87, 34, 0.2);
+                }
+
+                .activity-icon.points {
+                    background: rgba(156, 39, 176, 0.2);
+                }
+
+                .activity-content {
+                    flex: 1;
+                }
+
+                .activity-text {
+                    color: var(--color-text-secondary);
+                    margin: 0 0 0.25rem 0;
+                    line-height: 1.5;
+                }
+
+                .activity-text strong {
+                    color: var(--color-text-primary);
+                }
+
+                .activity-time {
+                    color: var(--color-text-muted);
+                    font-size: 0.75rem;
+                    margin: 0;
+                }
+            </style>
+
+            <!-- Recommended For You -->
+            <section class="dashboard-section">
+                <h3 class="section-heading">🎯 Recommended For You</h3>
+                <div class="recommended-grid">
+                    <div class="recommended-card">
+                        <span class="recommended-badge course">Next Course</span>
+                        <h4>Web Application Hacking</h4>
+                        <p>Based on your Ethical Hacking progress</p>
+                        <button class="btn btn-secondary btn-small">Start Course →</button>
+                    </div>
+                    <div class="recommended-card">
+                        <span class="recommended-badge lab">Suggested Lab</span>
+                        <h4>SQL Injection Practice</h4>
+                        <p>Perfect for your current skill level</p>
+                        <button class="btn btn-secondary btn-small">Try Lab →</button>
+                    </div>
+                    <div class="recommended-card">
+                        <span class="recommended-badge blog">Popular Blog</span>
+                        <h4>Bug Bounty Tips 2026</h4>
+                        <p>High engagement from similar users</p>
+                        <button class="btn btn-secondary btn-small">Read Now →</button>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+                .recommended-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                    gap: 1.5rem;
+                }
+
+                .recommended-card {
+                    background: rgba(255, 255, 255, 0.03);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 1rem;
+                    padding: 1.5rem;
+                    transition: transform 0.3s ease, box-shadow 0.3s ease;
+                }
+
+                .recommended-card:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 8px 25px rgba(0, 229, 255, 0.15);
+                }
+
+                .recommended-badge {
+                    display: inline-block;
+                    padding: 0.375rem 0.75rem;
+                    border-radius: 1rem;
+                    font-size: 0.75rem;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    margin-bottom: 1rem;
+                }
+
+                .recommended-badge.course {
+                    background: rgba(33, 150, 243, 0.2);
+                    color: #2196f3;
+                }
+
+                .recommended-badge.lab {
+                    background: rgba(76, 175, 80, 0.2);
+                    color: #4caf50;
+                }
+
+                .recommended-badge.blog {
+                    background: rgba(156, 39, 176, 0.2);
+                    color: #9c27b0;
+                }
+
+                .recommended-card h4 {
+                    color: var(--color-text-primary);
+                    font-size: 1.125rem;
+                    margin-bottom: 0.5rem;
+                }
+
+                .recommended-card p {
+                    color: var(--color-text-secondary);
+                    font-size: 0.875rem;
+                    margin-bottom: 1rem;
+                }
+            </style>
+
+            <!-- My Courses -->
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h3 class="section-heading">📚 My Courses</h3>
+                    <a href="learn.html" class="view-all">View All →</a>
+                </div>
+                <div class="course-cards-grid">
+                    <div class="dashboard-course-card">
+                        <div class="course-card-header">
+                            <span class="level-badge beginner">Beginner</span>
+                            <span class="course-status in-progress">In Progress</span>
+                        </div>
+                        <h4>Ethical Hacking Basics</h4>
+                        <p>Fundamentals of ethical hacking and cybersecurity</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 45%"></div>
+                        </div>
+                        <p class="progress-text">45% • 6/12 lessons</p>
+                        <button class="btn btn-secondary btn-small btn-full">Continue</button>
+                    </div>
+
+                    <div class="dashboard-course-card">
+                        <div class="course-card-header">
+                            <span class="level-badge intermediate">Intermediate</span>
+                            <span class="course-status not-started">Not Started</span>
+                        </div>
+                        <h4>Web Application Hacking</h4>
+                        <p>Learn to exploit common web vulnerabilities</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <p class="progress-text">0% • 0/25 lessons</p>
+                        <button class="btn btn-secondary btn-small btn-full">Start Course</button>
+                    </div>
+
+                    <div class="dashboard-course-card">
+                        <div class="course-card-header">
+                            <span class="level-badge beginner">Beginner</span>
+                            <span class="course-status completed">Completed</span>
+                        </div>
+                        <h4>Linux Fundamentals</h4>
+                        <p>Master Linux command line and shell scripting</p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 100%"></div>
+                        </div>
+                        <p class="progress-text">100% • 15/15 lessons</p>
+                        <button class="btn btn-secondary btn-small btn-full">Review</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Current Learning (Simplified) -->
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h3 class="section-heading">📚 Current Learning</h3>
+                    <a href="learn.html" class="view-all">View All Courses →</a>
+                </div>
+                <div class="current-learning-card">
+                    <div class="course-card-header">
+                        <span class="level-badge beginner">Beginner</span>
+                        <span class="course-status in-progress">In Progress</span>
+                    </div>
+                    <h4>Ethical Hacking Basics</h4>
+                    <p>Fundamentals of ethical hacking and cybersecurity</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 45%"></div>
+                    </div>
+                    <p class="progress-text">45% • 6/12 lessons</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button class="btn btn-primary btn-small" onclick="window.location.href='learn.html'">Continue
+                            Learning →</button>
+                        <button class="btn btn-secondary btn-small">View Details</button>
+                    </div>
+                </div>
+            </section>
+
+            <style>
+                .current-learning-card {
+                    background: rgba(255, 255, 255, 0.03);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 1rem;
+                    padding: 2rem;
+                    transition: transform 0.3s ease, box-shadow 0.3s ease;
+                }
+
+                .current-learning-card:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 10px 30px rgba(0, 229, 255, 0.15);
+                }
+
+                .current-learning-card h4 {
+                    font-size: 1.5rem;
+                    color: var(--color-text-primary);
+                    margin: 1rem 0 0.5rem 0;
+                }
+
+                .current-learning-card p {
+                    color: var(--color-text-secondary);
+                    margin-bottom: 1.5rem;
+                }
+
+                /* Responsive Current Learning Card */
+                @media (max-width: 768px) {
+                    .current-learning-card {
+                        padding: 1.5rem;
+                    }
+
+                    .current-learning-card h4 {
+                        font-size: 1.25rem;
+                    }
+
+                    .current-learning-card p {
+                        font-size: 0.875rem;
+                        margin-bottom: 1rem;
+                    }
+                }
+
+                @media (max-width: 480px) {
+                    .current-learning-card {
+                        padding: 1.25rem;
+                    }
+
+                    .current-learning-card h4 {
+                        font-size: 1.125rem;
+                    }
+
+                    .current-learning-card p {
+                        font-size: 0.8125rem;
+                    }
+                }
+
+                @media (max-width: 360px) {
+                    .current-learning-card {
+                        padding: 1rem;
+                    }
+
+                    .current-learning-card h4 {
+                        font-size: 1rem;
+                    }
+
+                    .current-learning-card p {
+                        font-size: 0.75rem;
+                    }
+                }
+            </style>
+
+
+            <!-- Active Lab (Simplified) -->
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h3 class="section-heading">🧪 Labs & Practice</h3>
+                    <a href="labs.html" class="view-all">View All →</a>
+                </div>
+                <div class="labs-cards-grid">
+                    <div class="dashboard-lab-card">
+                        <div class="lab-card-header">
+                            <span class="lab-difficulty easy">Easy</span>
+                            <span class="lab-status completed">✓ Completed</span>
+                        </div>
+                        <h4>Basic Web Exploitation</h4>
+                        <p>Practice XSS, SQL injection, and command injection</p>
+                        <div class="lab-meta">
+                            <span>⏱️ 2-3 hours</span>
+                            <span>🏆 100 points</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-lab-card">
+                        <div class="lab-card-header">
+                            <span class="lab-difficulty medium">Medium</span>
+                            <span class="lab-status in-progress">🔄 In Progress</span>
+                        </div>
+                        <h4>Active Directory Enumeration</h4>
+                        <p>Enumerate AD environments and identify attack paths</p>
+                        <div class="lab-meta">
+                            <span>⏱️ 4-5 hours</span>
+                            <span>🏆 250 points</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-lab-card">
+                        <div class="lab-card-header">
+                            <span class="lab-difficulty hard">Hard</span>
+                            <span class="lab-status not-started">⏳ Not Started</span>
+                        </div>
+                        <h4>Red Team Simulation</h4>
+                        <p>Complete red team engagement simulation</p>
+                        <div class="lab-meta">
+                            <span>⏱️ 12-15 hours</span>
+                            <span>🏆 500 points</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- Roadmap Tracker -->
+            <section class="dashboard-section">
+                <h3 class="section-heading">🗺️ Roadmap Tracker</h3>
+                <div class="roadmap-tracker">
+                    <div class="roadmap-step completed">
+                        <div class="roadmap-icon">✔️</div>
+                        <div class="roadmap-content">
+                            <h4>Beginner</h4>
+                            <p>Foundations completed</p>
+                        </div>
+                    </div>
+                    <div class="roadmap-connector"></div>
+                    <div class="roadmap-step active">
+                        <div class="roadmap-icon">🔄</div>
+                        <div class="roadmap-content">
+                            <h4>Intermediate</h4>
+                            <p>Currently learning</p>
+                        </div>
+                    </div>
+                    <div class="roadmap-connector"></div>
+                    <div class="roadmap-step locked">
+                        <div class="roadmap-icon">⏳</div>
+                        <div class="roadmap-content">
+                            <h4>Advanced</h4>
+                            <p>Locked - Complete intermediate first</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certifications & Achievements -->
+            <section class="dashboard-section">
+                <h3 class="section-heading">🏆 Certifications & Achievements</h3>
+                <div class="achievements-grid">
+                    <div class="achievement-card earned">
+                        <div class="achievement-icon">🎖️</div>
+                        <h4>Beginner Hacker</h4>
+                        <p>Completed 3 beginner courses</p>
+                    </div>
+                    <div class="achievement-card earned">
+                        <div class="achievement-icon">🛡️</div>
+                        <h4>Web Security Pro</h4>
+                        <p>Completed all web security labs</p>
+                    </div>
+                    <div class="achievement-card locked">
+                        <div class="achievement-icon">👑</div>
+                        <h4>Red Team Expert</h4>
+                        <p>Complete advanced red teaming</p>
+                    </div>
+                    <div class="achievement-card locked">
+                        <div class="achievement-icon">💎</div>
+                        <h4>Bug Bounty Hunter</h4>
+                        <p>Find and report 10 vulnerabilities</p>
+                    </div>
+                </div>
+            </section>
+
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+    <script>
+        // Initialize Weekly Study Chart
+        if (document.getElementById('weeklyStudyChart')) {
+            const ctx = document.getElementById('weeklyStudyChart').getContext('2d');
+            const weeklyChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Study Hours',
+                        data: [2.5, 3.0, 3.75, 2.25, 2.8, 1.5, 0.8],
+                        backgroundColor: [
+                            'rgba(0, 229, 255, 0.8)',
+                            'rgba(0, 229, 255, 0.8)',
+                            'rgba(0, 255, 135, 0.8)', // Wednesday highlighted
+                            'rgba(0, 229, 255, 0.8)',
+                            'rgba(0, 229, 255, 0.8)',
+                            'rgba(0, 229, 255, 0.8)',
+                            'rgba(0, 229, 255, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(0, 229, 255, 1)',
+                            'rgba(0, 229, 255, 1)',
+                            'rgba(0, 255, 135, 1)',
+                            'rgba(0, 229, 255, 1)',
+                            'rgba(0, 229, 255, 1)',
+                            'rgba(0, 229, 255, 1)',
+                            'rgba(0, 229, 255, 1)'
+                        ],
+                        borderWidth: 2,
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 14, 26, 0.95)',
+                            titleColor: '#00e5ff',
+                            bodyColor: '#ffffff',
+                            borderColor: '#00e5ff',
+                            borderWidth: 1,
+                            padding: 12,
+                            displayColors: false,
+                            callbacks: {
+                                label: function (context) {
+                                    const hours = Math.floor(context.parsed.y);
+                                    const minutes = Math.round((context.parsed.y - hours) * 60);
+                                    return `Study Time: ${hours}h ${minutes}m`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)',
+                                callback: function (value) {
+                                    return value + 'h';
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize Skill Radar Chart
+        if (document.getElementById('skillRadarChart')) {
+            const ctx = document.getElementById('skillRadarChart').getContext('2d');
+            const skillRadarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Web Security', 'Network Security', 'Linux', 'Scripting', 'Tools Mastery', 'Bug Hunting'],
+                    datasets: [{
+                        label: 'Your Skills',
+                        data: [75, 60, 85, 50, 70, 65],
+                        backgroundColor: 'rgba(0, 229, 255, 0.2)',
+                        borderColor: 'rgba(0, 229, 255, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(0, 255, 135, 1)',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        pointHoverBackgroundColor: 'rgba(0, 255, 135, 1)',
+                        pointHoverBorderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(10, 14, 26, 0.95)',
+                            titleColor: '#00e5ff',
+                            bodyColor: '#ffffff',
+                            borderColor: '#00e5ff',
+                            borderWidth: 1,
+                            padding: 12,
+                            displayColors: false,
+                            callbacks: {
+                                label: function (context) {
+                                    return `Skill Level: ${context.parsed.r}%`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                stepSize: 20,
+                                color: 'rgba(255, 255, 255, 0.5)',
+                                backdropColor: 'transparent',
+                                font: {
+                                    size: 11
+                                },
+                                callback: function (value) {
+                                    return value + '%';
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            angleLines: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            pointLabels: {
+                                color: 'rgba(255, 255, 255, 0.8)',
+                                font: {
+                                    size: 12,
+                                    weight: '600'
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+
+    <!-- Dashboard Dynamic Data Script -->
+    <script src="dashboard-data.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTF Challenges - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .ctf-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #2d1b4e 70%, #1a1a2e 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .ctf-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+
+        .ctf-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .difficulty-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .diff-tab {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #333;
+            border-radius: 25px;
+            color: #aaa;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .diff-tab:hover,
+        .diff-tab.active {
+            background: rgba(0, 229, 255, 0.1);
+            border-color: #00e5ff;
+            color: #00e5ff;
+        }
+
+        .diff-tab.easy.active {
+            border-color: #00ff87;
+            color: #00ff87;
+        }
+
+        .diff-tab.medium.active {
+            border-color: #feca57;
+            color: #feca57;
+        }
+
+        .diff-tab.hard.active {
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .challenge-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.1);
+        }
+
+        .challenge-card.solved {
+            border-color: #00ff87;
+            background: linear-gradient(145deg, #1a2e1a, #163e16);
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .challenge-title {
+            font-size: 1.2rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .challenge-points {
+            background: linear-gradient(135deg, #feca57, #ff9f43);
+            color: #000;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .challenge-meta {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .meta-tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .meta-tag.easy {
+            background: rgba(0, 255, 135, 0.2);
+            color: #00ff87;
+        }
+
+        .meta-tag.medium {
+            background: rgba(254, 202, 87, 0.2);
+            color: #feca57;
+        }
+
+        .meta-tag.hard {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+        }
+
+        .meta-tag.category {
+            background: rgba(0, 229, 255, 0.2);
+            color: #00e5ff;
+        }
+
+        .challenge-desc {
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .challenge-hint {
+            background: rgba(255, 152, 0, 0.1);
+            border: 1px solid rgba(255, 152, 0, 0.3);
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .challenge-hint.show {
+            display: block;
+        }
+
+        .challenge-hint p {
+            color: #ffcc80;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        .challenge-input {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .challenge-input input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-family: monospace;
+        }
+
+        .challenge-input input:focus {
+            outline: none;
+            border-color: #00e5ff;
+        }
+
+        .btn-submit {
+            padding: 0.75rem 1.25rem;
+            background: linear-gradient(135deg, #00e5ff, #00ff87);
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-hint {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 152, 0, 0.2);
+            border: 1px solid #ff9800;
+            border-radius: 6px;
+            color: #ff9800;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-top: 0.75rem;
+        }
+
+        .challenge-result {
+            margin-top: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .challenge-result.correct {
+            display: block;
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid #00ff87;
+            color: #00ff87;
+        }
+
+        .challenge-result.wrong {
+            display: block;
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        .scoreboard {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .scoreboard h3 {
+            color: #feca57;
+            margin: 0 0 1rem;
+        }
+
+        .score-stats {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00e5ff;
+        }
+
+        .score-label {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .ctf-hero h1 {
+                font-size: 2rem;
+            }
+
+            .challenges-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="ctf-challenges.html" class="active">CTF</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="ctf-hero">
+        <h1>🏆 CTF Challenges</h1>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto;">Test your hacking skills with interactive Capture The
+            Flag challenges. Learn by doing!</p>
+    </section>
+
+    <div class="ctf-container">
+        <!-- Scoreboard -->
+        <div class="scoreboard">
+            <h3>📊 Your Progress</h3>
+            <div class="score-stats">
+                <div class="score-item">
+                    <div class="score-value" id="totalPoints">0</div>
+                    <div class="score-label">Total Points</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-value" id="solvedCount">0</div>
+                    <div class="score-label">Solved</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-value" id="totalChallenges">12</div>
+                    <div class="score-label">Total Challenges</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Difficulty Tabs -->
+        <div class="difficulty-tabs">
+            <button class="diff-tab active" onclick="filterChallenges('all')">🎯 All</button>
+            <button class="diff-tab easy" onclick="filterChallenges('easy')">🟢 Easy</button>
+            <button class="diff-tab medium" onclick="filterChallenges('medium')">🟡 Medium</button>
+            <button class="diff-tab hard" onclick="filterChallenges('hard')">🔴 Hard</button>
+        </div>
+
+        <!-- Challenges Grid -->
+        <div class="challenges-grid" id="challengesGrid">
+
+            <!-- XSS Challenge 1 -->
+            <div class="challenge-card" data-difficulty="easy" data-id="xss1">
+                <div class="challenge-header">
+                    <div class="challenge-title">🎯 XSS Basics</div>
+                    <div class="challenge-points">50 pts</div>
+                </div>
+                <div class="challenge-meta">
+                    <span class="meta-tag easy">Easy</span>
+                    <span class="meta-tag category">XSS</span>
+                </div>
+                <p class="challenge-desc">The flag is hidden in this encoded string. Can you decode
+                    it?<br><code>PHNjcmlwdD5hbGVydCgnRkxBR3tYU1NfQkFTSUNTX01BU1RFUkVEfScpPC9zY3JpcHQ+</code></p>
+                <div class="challenge-hint" id="hint-xss1">
+                    <p>💡 Hint: This looks like Base64 encoding...</p>
+                </div>
+                <div class="challenge-input">
+                    <input type="text" placeholder="FLAG{...}" id="answer-xss1">
+                    <button class="btn-submit"
+                        onclick="checkAnswer('xss1', 'FLAG{XSS_BASICS_MASTERED}', 50)">Submit</button>
+                </div>
+                <button class="btn-hint" onclick="showHint('xss1')">💡 Show Hint</button>
+                <div class="challenge-result" id="result-xss1"></div>
+            </div>
+
+            <!-- SQL Injection Challenge -->
+            <div class="challenge-card" data-difficulty="easy" data-id="sqli1">
+                <div class="challenge-header">
+                    <div class="challenge-title">💉 SQL Login Bypass</div>
+                    <div class="challenge-points">50 pts</div>
+                </div>
+                <div class="challenge-meta">
+                    <span class="meta-tag easy">Easy</span>
+                    <span class="meta-tag category">SQLi</span>
+                </div>
+                <p class="challenge-desc">What payload would you use to bypass this
+                    login?<br><code>SELECT * FROM users WHERE user='$input' AND pass='$pass'</code><br>Flag format:
+                    FLAG{payload_here}</p>
+                <div class="challenge-hint" id="hint-sqli1">
+                    <p>💡 Hint: Try to make the WHERE clause always true using OR...</p>
+                </div>
+                <div class="challenge-input">
+                    <input type="text" placeholder="FLAG{...}" id="answer-sqli1">
+                    <button class="btn-submit" onclick="checkAnswer('sqli1', 'FLAG{\\' OR 1=1--}', 50)">Submit</button>
+                </div>
+                <button class="btn-hint" onclick="showHint('sqli1')">💡 Show Hint</button>
+                <div class="challenge-result" id="result-sqli1"></div>
+            </div>
+
+            <!-- Caesar Cipher -->
+            <div class="challenge-card" data-difficulty="easy" data-id="crypto1">
+                <div class="challenge-header">
+                    <div class="challenge-title">🔐 Caesar's Secret</div>
+                    <div class="challenge-points">50 pts</div>
+                </div>
+                <div class="challenge-meta">
+                    <span class="meta-tag easy">Easy</span>
+                    <span class="meta-tag category">Crypto</span>
+                </div>
+                <p class="challenge-desc">Decode this Caesar cipher (shift
+                    3):<br><code>IODJ{FDHVDU_FLSKHU_FUDFNHG}</code></p>
+                <div class="challenge-hint" id="hint-crypto1">
+                    <p>💡 Hint: Shift each letter back by 3 positions. F→C, L→I...</p>
+                </div>
+                <div class="challenge-input">
+                    <input type="text" placeholder="FLAG{...}" id="answer-crypto1">
+                    <button class="btn-submit"
+                        onclick="checkAnswer('crypto1', 'FLAG{CAESAR_CIPHER_CRACKED}', 50)">Submit</button>
+                </div>
+                <button class="btn-hint" onclick="showHint('crypto1')">💡 Show Hint</button>
+                <div class="challenge-result" id="result-crypto1"></div>
+            </div>
+
+            <!-- Hex Decode -->
+            <div class="challenge-card" data-difficulty="easy" data-id="encoding1">
+                <div class="challenge-header">
+                    <div class="challenge-title">📦 Hex Mystery</div>
+                    <div class="challenge-points">50 pts</div>
+                </div>
+                <div class="challenge-meta">
+                    <span class="meta-tag easy">Easy</span>
+                    <span class="meta-tag category">Encoding</span>
+                </div>
+                <p class="challenge-desc">Convert this hex to ASCII:<br><code>464c41477b4845585f4d41535445527d</code>
+                </p>
+                <div class="challenge-hint" id="hint-encoding1">
+                    <p>💡 Hint: Each pair of hex digits represents one ASCII character. 46=F, 4c=L...</p>
+                </div>
+                <div class="challenge-input">
+                    <input type="text" placeholder="FLAG{...}" id="answer-encoding1">
+                    <button class="btn-submit"
+                        onclick="checkAnswer('encoding1', 'FLAG{HEX_MASTER}', 50)">Submit</button>
+                </div>
+                <button class="btn-hint" onclick="showHint('encoding1')">💡 Show Hint</button>
+                <div class="challenge-result" id="result-encoding1"></div>
+            </div>
+
+            <!-- Medium: JWT -->
+            <div class="challenge-card" data-difficulty="medium" data-id="jwt1">
+                <div class="challenge-header">
+                    <div class="challenge-title">🎫 JWT Inspector</div>
+                    <div class="challenge-points">100 pts</div>
+                </div>
+                <div class="challenge-meta">
+                    <span class="meta-tag medium">Medium</span>
+                    <span class="meta-tag category">Web</span>
+                </div>
+                <p class="challenge-desc">Find the secret in this JWT payload:<br><code
+                        style="font-size: 0.7rem; word-break: break-all;">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmbGFnIjoiRkxBR3tKV1RfREVDT0RFRF9TVUNDRVNTfSIsInVzZXIiOiJhZG1pbiJ9.abc</code>
+                </p>
+                <div class="challenge-hint" id="hint-jwt1">
+                    <p>💡 Hint: JWT has 3 parts separated by dots. The middle part is Base64 encoded payload.</p>
+                </div>
+                <div class="challenge-input">
+                    <input type="text" placeholder="FLAG{...}" id="answer-jwt1">
+                    <button class="btn-submit"
+                        onclick="checkAnswer('jwt1', 'FLAG{JWT_DECODED_SUCCESS}', 100)">Submit</button>
+                </div>
+                <button class="btn-hint" onclick="showHint('jwt1')">💡 Show Hint</button>
+                <div class="challenge-result" id="result-jwt1"></div>
+            </div>
+
+            <!-- Medium: IDOR -->
+            <div class="challenge-card" data-difficulty="medium" data-id="idor1">
+                <div class="challenge-header">
+                    <div class="challenge-title">🔓 IDOR Discovery</div>
+                    <div class="challenge-points">100 pts</div>
+                </div>
+                <div class="challenge-meta">
+                    <span class="meta-tag medium">Medium</span>
+                    <span class="meta-tag category">Web</span>
+                </div>
+                <p class="challenge-desc">You're logged in as user ID 1337. The admin's profile is at user ID 1. What
+                    URL would access admin's data?<br>Current: <code>/api/users/1337/profile</code><br>Flag: The admin
+                    profile URL path</p>
+                <div class="challenge-hint" id="hint-idor1">
+                    <p>💡 Hint: Just change the user ID in the URL...</p>
+                </div>
+                <div class="challenge-input">
+                    <input type="text" placeholder="/api/users/..." id="answer-idor1">
+                    <button class="btn-submit"
+                        onclick="checkAnswer('idor1', '/api/users/1/profile', 100)">Submit</button>
+                </div>
+                <button class="btn-hint" onclick="showHint('idor1')">💡 Show Hint</button>
+                <div class="challenge-result" id="result-idor1"></div>
+            </div>
+
+            <!-- Medium: Command Injection -->
+            <div class="challenge-card" data-difficulty="medium" data-id="cmdi1">
+                <div class="challenge-header">
+                    <div class="challenge-title">⌨️ Command Escape</div>
+                    <div class="challenge-points">100 pts</div>
+                </div>
+                <div class="challenge-meta">
+                    <span class="meta-tag medium">Medium</span>
+                    <span class="meta-tag category">Injection</span>
+                </div>
+                <p class="challenge-desc">A ping tool runs: <code>ping -c 4 $userInput</code><br>What input would also
+                    run 'cat /etc/passwd'?<br>Flag format: FLAG{your_payload}</p>
+                <div class="challenge-hint" id="hint-cmdi1">
+                    <p>💡 Hint: Use ; or | or && to chain commands...</p>
+                </div>
+                <div class="challenge-input">
+                    <input type="text" placeholder="FLAG{...}" id="answer-cmdi1">
+                    <button class="btn-submit"
+                        onclick="checkAnswer('cmdi1', 'FLAG{;cat /etc/passwd}', 100)">Submit</button>
+                </div>
+                <button class="btn-hint" onclick="showHint('cmdi1')">💡 Show Hint</button>
+                <div class="challenge-result" id="result-cmdi1"></div>
+            </div>
+
+            <!-- Medium: Hash Cracking -->
+            <div class="challenge-card" data-difficulty="medium" data-id="hash1">
+                <div class="challenge-header">
+                    <div class="challenge-title">🔢 Hash Cracker</div>
+                    <div class="challenge-points">100 pts</div>
+                </div>
+                <div class="challenge-meta">
+                    <span class="meta-tag medium">Medium</span>
+                    <span class="meta-tag category">Crypto</span>
+                </div>
+                <p class="challenge-desc">What is the original password?<br>MD5:
+                    <code>5f4dcc3b5aa765d61d8327deb882cf99</code><br>Flag: FLAG{password}</p>
+                <div class="challenge-hint" id="hint-hash1">
+                    <p>💡 Hint: This is a very common password. Try crackstation.net or Google the hash...</p>
+                </div>
+                <div class="challenge-input">
+                    <input type="text" placeholder="FLAG{...}" id="answer-hash1">
+                    <button class="btn-submit" onclick="checkAnswer('hash1', 'FLAG{password}', 100)">Submit</button>
+                </div>
+                <button class="btn-hint" onclick="showHint('hash1')">💡 Show Hint</button>
+                <div class="challenge-result" id="result-hash1"></div>
+            </div>
+
+            <!-- Hard: SSRF -->
+            <div class="challenge-card" data-difficulty="hard" data-id="ssrf1">
+                <div class="challenge-header">
+                    <div class="challenge-title">🌐 Cloud Metadata</div>
+                    <div class="challenge-points">200 pts</div>
+                </div>
+                <div class="challenge-meta">
+                    <span class="meta-tag hard">Hard</span>
+                    <span class="meta-tag category">SSRF</span>
+                </div>
+                <p class="challenge-desc">A URL fetcher is vulnerable to SSRF. What URL fetches AWS metadata
+                    credentials?<br>Flag format: The full URL path</p>
+                <div class="challenge-hint" id="hint-ssrf1">
+                    <p>💡 Hint: AWS metadata service is at 169.254.169.254. Look for IAM credentials...</p>
+                </div>
+                <div class="challenge-input">
+                    <input type="text" placeholder="http://..." id="answer-ssrf1">
+                    <button class="btn-submit"
+                        onclick="checkAnswer('ssrf1', 'http://169.254.169.254/latest/meta-data/iam/security-credentials/', 200)">Submit</button>
+                </div>
+                <button class="btn-hint" onclick="showHint('ssrf1')">💡 Show Hint</button>
+                <div class="challenge-result" id="result-ssrf1"></div>
+            </div>
+
+            <!-- Hard: XXE -->
+            <div class="challenge-card" data-difficulty="hard" data-id="xxe1">
+                <div class="challenge-header">
+                    <div class="challenge-title">📄 XXE Attack</div>
+                    <div class="challenge-points">200 pts</div>
+                </div>
+                <div class="challenge-meta">
+                    <span class="meta-tag hard">Hard</span>
+                    <span class="meta-tag category">XXE</span>
+                </div>
+                <p class="challenge-desc">What entity declaration reads /etc/passwd in XXE?<br>Flag: The DOCTYPE line
+                    with entity</p>
+                <div class="challenge-hint" id="hint-xxe1">
+                    <p>💡 Hint: Use SYSTEM entity with file:// protocol...</p>
+                </div>
+                <div class="challenge-input">
+                    <input type="text" placeholder="<!DOCTYPE..." id="answer-xxe1">
+                    <button class="btn-submit" onclick="checkAnswer('xxe1', '<!DOCTYPE foo [<!ENTITY xxe SYSTEM \"
+                        file:///etc/passwd\">]>', 200)">Submit</button>
+                </div>
+                <button class="btn-hint" onclick="showHint('xxe1')">💡 Show Hint</button>
+                <div class="challenge-result" id="result-xxe1"></div>
+            </div>
+
+            <!-- Hard: Privilege Escalation -->
+            <div class="challenge-card" data-difficulty="hard" data-id="privesc1">
+                <div class="challenge-header">
+                    <div class="challenge-title">👑 Sudo Misconfiguration</div>
+                    <div class="challenge-points">200 pts</div>
+                </div>
+                <div class="challenge-meta">
+                    <span class="meta-tag hard">Hard</span>
+                    <span class="meta-tag category">PrivEsc</span>
+                </div>
+                <p class="challenge-desc">sudoers file shows: <code>user ALL=(ALL) NOPASSWD: /usr/bin/vim</code><br>What
+                    command spawns a root shell?<br>Flag: The full command</p>
+                <div class="challenge-hint" id="hint-privesc1">
+                    <p>💡 Hint: Vim can execute shell commands with :! prefix...</p>
+                </div>
+                <div class="challenge-input">
+                    <input type="text" placeholder="sudo vim..." id="answer-privesc1">
+                    <button class="btn-submit" onclick="checkAnswer('privesc1', 'sudo vim -c \" :!sh\"',
+                        200)">Submit</button>
+                </div>
+                <button class="btn-hint" onclick="showHint('privesc1')">💡 Show Hint</button>
+                <div class="challenge-result" id="result-privesc1"></div>
+            </div>
+
+            <!-- Hard: JWT Algorithm Confusion -->
+            <div class="challenge-card" data-difficulty="hard" data-id="jwt2">
+                <div class="challenge-header">
+                    <div class="challenge-title">🔑 JWT Algorithm Attack</div>
+                    <div class="challenge-points">200 pts</div>
+                </div>
+                <div class="challenge-meta">
+                    <span class="meta-tag hard">Hard</span>
+                    <span class="meta-tag category">Web</span>
+                </div>
+                <p class="challenge-desc">A JWT uses RS256 but accepts "none" algorithm. What should the header "alg"
+                    value be to bypass signature?<br>Flag: FLAG{algorithm}</p>
+                <div class="challenge-hint" id="hint-jwt2">
+                    <p>💡 Hint: Setting algorithm to "none" skips signature verification...</p>
+                </div>
+                <div class="challenge-input">
+                    <input type="text" placeholder="FLAG{...}" id="answer-jwt2">
+                    <button class="btn-submit" onclick="checkAnswer('jwt2', 'FLAG{none}', 200)">Submit</button>
+                </div>
+                <button class="btn-hint" onclick="showHint('jwt2')">💡 Show Hint</button>
+                <div class="challenge-result" id="result-jwt2"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Happy Hacking! 🏆</p>
+    </footer>
+
+    <script>
+        let solvedChallenges = JSON.parse(localStorage.getItem('ctf_solved') || '{}');
+        let totalPoints = parseInt(localStorage.getItem('ctf_points') || '0');
+
+        function init() {
+            updateScoreboard();
+            markSolvedChallenges();
+        }
+
+        function updateScoreboard() {
+            document.getElementById('totalPoints').textContent = totalPoints;
+            document.getElementById('solvedCount').textContent = Object.keys(solvedChallenges).length;
+        }
+
+        function markSolvedChallenges() {
+            Object.keys(solvedChallenges).forEach(id => {
+                const card = document.querySelector(`[data-id="${id}"]`);
+                if (card) {
+                    card.classList.add('solved');
+                    const result = document.getElementById(`result-${id}`);
+                    result.className = 'challenge-result correct';
+                    result.textContent = '✅ Solved!';
+                }
+            });
+        }
+
+        function checkAnswer(challengeId, correctAnswer, points) {
+            const input = document.getElementById(`answer-${challengeId}`);
+            const result = document.getElementById(`result-${challengeId}`);
+            const card = document.querySelector(`[data-id="${challengeId}"]`);
+
+            // Handle multiple correct answers
+            const answers = [correctAnswer];
+            if (challengeId === 'sqli1') {
+                answers.push("FLAG{' OR 1=1--}", "FLAG{' OR '1'='1'--}", "FLAG{' OR 1=1 --}");
+            }
+            if (challengeId === 'cmdi1') {
+                answers.push("FLAG{| cat /etc/passwd}", "FLAG{&& cat /etc/passwd}", "FLAG{;cat /etc/passwd}");
+            }
+
+            const userAnswer = input.value.trim();
+
+            if (solvedChallenges[challengeId]) {
+                result.className = 'challenge-result correct';
+                result.textContent = '✅ Already solved!';
+                return;
+            }
+
+            if (answers.some(a => userAnswer.toLowerCase() === a.toLowerCase())) {
+                result.className = 'challenge-result correct';
+                result.textContent = `✅ Correct! +${points} points`;
+                card.classList.add('solved');
+
+                solvedChallenges[challengeId] = true;
+                totalPoints += points;
+
+                localStorage.setItem('ctf_solved', JSON.stringify(solvedChallenges));
+                localStorage.setItem('ctf_points', totalPoints.toString());
+
+                updateScoreboard();
+            } else {
+                result.className = 'challenge-result wrong';
+                result.textContent = '❌ Incorrect. Try again!';
+            }
+        }
+
+        function showHint(challengeId) {
+            const hint = document.getElementById(`hint-${challengeId}`);
+            hint.classList.toggle('show');
+        }
+
+        function filterChallenges(difficulty) {
+            document.querySelectorAll('.diff-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            document.querySelectorAll('.challenge-card').forEach(card => {
+                if (difficulty === 'all' || card.dataset.difficulty === difficulty) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

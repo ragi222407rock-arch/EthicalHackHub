@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-styles.css">
+</head>
+
+<body class="admin-body">
+    <aside class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>🔥 EthicalHackHub</h2>
+            <span class="admin-badge">Admin</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link active"><span class="nav-icon">📊</span><span>Dashboard</span></a>
+            <a href="file-manager.html" class="nav-link"><span class="nav-icon">🗂️</span><span>File Manager</span></a>
+            <a href="courses.html" class="nav-link"><span class="nav-icon">📚</span><span>Courses</span></a>
+            <a href="blogs.html" class="nav-link"><span class="nav-icon">📝</span><span>Blogs</span></a>
+            <a href="labs.html" class="nav-link"><span class="nav-icon">🧪</span><span>Labs</span></a>
+            <a href="media.html" class="nav-link"><span class="nav-icon">📁</span><span>Media</span></a>
+            <a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span>Settings</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+        </div>
+    </aside>
+
+    <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+
+    <main class="admin-main">
+        <header class="admin-header">
+            <div>
+                <h1>📊 Dashboard</h1>
+                <p style="color: var(--admin-muted); margin: 0.5rem 0 0;">Welcome back, <span
+                        id="adminName">Admin</span>!</p>
+            </div>
+            <div class="header-actions">
+                <span id="lastUpdate" style="color: var(--admin-muted); font-size: 0.875rem;">Last updated: --</span>
+            </div>
+        </header>
+
+        <!-- Main Stats Grid -->
+        <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+            <div class="stat-card">
+                <div class="stat-icon blue">📚</div>
+                <div class="stat-info">
+                    <span class="stat-number" id="totalCourses">0</span>
+                    <span class="stat-label">Courses</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">📝</div>
+                <div class="stat-info">
+                    <span class="stat-number" id="totalBlogs">0</span>
+                    <span class="stat-label">Blogs</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">🧪</div>
+                <div class="stat-info">
+                    <span class="stat-number" id="totalLabs">0</span>
+                    <span class="stat-label">Labs</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue">👥</div>
+                <div class="stat-info">
+                    <span class="stat-number" id="totalUsers">0</span>
+                    <span class="stat-label">Users</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">📁</div>
+                <div class="stat-info">
+                    <span class="stat-number" id="totalUploads">0</span>
+                    <span class="stat-label">Uploads</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="content-card" style="margin-bottom: 1.5rem;">
+            <div class="card-header">
+                <h2>⚡ Quick Actions</h2>
+            </div>
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; padding: 1.5rem;">
+                <a href="file-manager.html" class="quick-action-btn">
+                    <span class="qa-icon">🗂️</span>
+                    <span>Edit Website Files</span>
+                </a>
+                <a href="courses.html" class="quick-action-btn">
+                    <span class="qa-icon">📚</span>
+                    <span>Add New Course</span>
+                </a>
+                <a href="blogs.html" class="quick-action-btn">
+                    <span class="qa-icon">📝</span>
+                    <span>Write Blog Post</span>
+                </a>
+                <a href="labs.html" class="quick-action-btn">
+                    <span class="qa-icon">🧪</span>
+                    <span>Create Lab</span>
+                </a>
+                <a href="media.html" class="quick-action-btn">
+                    <span class="qa-icon">📁</span>
+                    <span>Upload Media</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Recent Activity & Content Overview -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+            <!-- Recent Courses -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2>📚 Recent Courses</h2>
+                    <a href="courses.html"
+                        style="color: var(--admin-accent); text-decoration: none; font-size: 0.875rem;">View All →</a>
+                </div>
+                <div id="recentCourses" style="padding: 1rem;">
+                    <div class="empty-state" style="padding: 2rem;">
+                        <span class="empty-icon" style="font-size: 2rem;">📚</span>
+                        <p>No courses yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Blogs -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h2>📝 Recent Blogs</h2>
+                    <a href="blogs.html"
+                        style="color: var(--admin-accent); text-decoration: none; font-size: 0.875rem;">View All →</a>
+                </div>
+                <div id="recentBlogs" style="padding: 1rem;">
+                    <div class="empty-state" style="padding: 2rem;">
+                        <span class="empty-icon" style="font-size: 2rem;">📝</span>
+                        <p>No blogs yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .quick-action-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: var(--admin-bg);
+            border: 1px solid var(--admin-border);
+            border-radius: 0.5rem;
+            color: var(--admin-text);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .quick-action-btn:hover {
+            border-color: var(--admin-accent);
+            background: rgba(0, 229, 255, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .qa-icon {
+            font-size: 1.5rem;
+        }
+
+        .recent-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--admin-border);
+        }
+
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+
+        .recent-item-title {
+            font-weight: 500;
+            color: white;
+        }
+
+        .recent-item-meta {
+            font-size: 0.75rem;
+            color: var(--admin-muted);
+        }
+    </style>
+
+    <script src="js/admin-common.js"></script>
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadAdminInfo();
+            loadDashboardStats();
+            loadRecentContent();
+        });
+
+        function loadAdminInfo() {
+            const user = JSON.parse(localStorage.getItem('adminUser') || '{}');
+            document.getElementById('adminName').textContent = user.name || 'Admin';
+        }
+
+        async function loadDashboardStats() {
+            try {
+                const response = await fetch(`${API_URL}/uploads/stats/dashboard`, {
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    const stats = data.data;
+                    document.getElementById('totalCourses').textContent = stats.courses || 0;
+                    document.getElementById('totalBlogs').textContent = stats.blogs || 0;
+                    document.getElementById('totalLabs').textContent = stats.labs || 0;
+                    document.getElementById('totalUsers').textContent = stats.users || 0;
+                    document.getElementById('totalUploads').textContent = stats.uploads || 0;
+                }
+
+                document.getElementById('lastUpdate').textContent = 'Last updated: ' + new Date().toLocaleTimeString();
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        async function loadRecentContent() {
+            // Load recent courses
+            try {
+                const response = await fetch(`${API_URL}/courses`, {
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+                const data = await response.json();
+
+                if (data.success && data.data.length > 0) {
+                    const recent = data.data.slice(0, 5);
+                    document.getElementById('recentCourses').innerHTML = recent.map(course => `
+                        <div class="recent-item">
+                            <div>
+                                <div class="recent-item-title">${course.title}</div>
+                                <div class="recent-item-meta">${course.level} • ${course.is_published ? 'Published' : 'Draft'}</div>
+                            </div>
+                            <span class="badge badge-${course.level}">${course.level}</span>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) { }
+
+            // Load recent blogs
+            try {
+                const response = await fetch(`${API_URL}/blogs`, {
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+                const data = await response.json();
+
+                if (data.success && data.data.length > 0) {
+                    const recent = data.data.slice(0, 5);
+                    document.getElementById('recentBlogs').innerHTML = recent.map(blog => `
+                        <div class="recent-item">
+                            <div>
+                                <div class="recent-item-title">${blog.title}</div>
+                                <div class="recent-item-meta">${blog.views || 0} views • ${blog.is_published ? 'Published' : 'Draft'}</div>
+                            </div>
+                            <span style="color: ${blog.is_published ? 'var(--admin-green)' : 'var(--admin-orange)'};">
+                                ${blog.is_published ? '✅' : '📝'}
+                            </span>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) { }
+        }
+
+        // Refresh stats every 30 seconds
+        setInterval(loadDashboardStats, 30000);
+    </script>
+</body>
+
+</html>

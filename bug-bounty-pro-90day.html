@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="90-Day Bug Bounty Pro Roadmap - Professional Bug Hunter Training">
+    <title>90-Day Bug Bounty Pro - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .course-hero {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            background: radial-gradient(circle at 50% 0%, rgba(0, 255, 135, 0.15), transparent 50%);
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+        }
+
+        .month-section {
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.03), rgba(0, 229, 255, 0.03));
+            border: 1px solid rgba(0, 255, 135, 0.2);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .month-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--color-accent-green);
+        }
+
+        .month-number {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #00ff87, #00e5ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #000;
+        }
+
+        .week-block {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .week-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-accent-green);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .day-range {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            margin-left: auto;
+        }
+
+        .topics-list {
+            list-style: none;
+            padding-left: 1.5rem;
+        }
+
+        .topics-list li {
+            position: relative;
+            padding: 0.5rem 0;
+            color: var(--color-text-secondary);
+        }
+
+        .topics-list li::before {
+            content: '•';
+            position: absolute;
+            left: -1rem;
+            color: var(--color-accent-green);
+            font-weight: 700;
+        }
+
+        .legal-warning {
+            background: rgba(255, 193, 7, 0.05);
+            border-left: 4px solid #ffc107;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .legal-warning svg {
+            width: 24px;
+            height: 24px;
+            color: #ffc107;
+            flex-shrink: 0;
+        }
+
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .outcome-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .outcome-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .progress-overview {
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1), rgba(0, 229, 255, 0.1));
+            border: 2px solid rgba(0, 255, 135, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .progress-stat {
+            text-align: center;
+        }
+
+        .progress-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ff87, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .prerequisite-box {
+            background: rgba(0, 229, 255, 0.05);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .pro-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00ff87, #00e5ff);
+            color: #000;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            box-shadow: 0 0 20px rgba(0, 255, 135, 0.3);
+        }
+
+        .highlight-box {
+            background: rgba(0, 255, 135, 0.05);
+            border: 1px solid rgba(0, 255, 135, 0.2);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="learn.html" class="nav-link active">Learn</a>
+                <a href="bug-bounty.html" class="nav-link">Bug Bounty</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='dashboard.html'">Dashboard</button>
+        </div>
+    </header>
+
+    <!-- Course Hero -->
+    <section class="course-hero">
+        <div class="container">
+            <span class="pro-badge">🐞 BUG BOUNTY PRO</span>
+            <h1 class="gradient-text">90-Day Bug Bounty Pro Roadmap</h1>
+            <p class="hero-subtitle">Complete professional training for real-world bug bounty hunting</p>
+
+            <div class="course-meta">
+                <div class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" style="width: 20px; height: 20px;">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke="currentColor"
+                            stroke-width="2" />
+                    </svg>
+                    <span>90 Days</span>
+                </div>
+                <div class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" style="width: 20px; height: 20px;">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span>3 Months</span>
+                </div>
+                <div class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" style="width: 20px; height: 20px;">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span>Professional Level</span>
+                </div>
+                <div class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" style="width: 20px; height: 20px;">
+                        <path d="M12 15l-3 3v-13a2 2 0 012-2h2a2 2 0 012 2v13l-3-3z" stroke="currentColor"
+                            stroke-width="2" />
+                    </svg>
+                    <span>Pro Certificate</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 4rem 0;">
+        <!-- Prerequisite Notice -->
+        <div class="prerequisite-box">
+            <h3 style="margin-bottom: 0.5rem; color: var(--color-accent-cyan);">🎯 Prerequisites Required</h3>
+            <p style="margin-bottom: 0;">This is a specialized bug bounty program. You should have completed the <a
+                    href="course-30day-advanced.html" style="color: #ff6b6b;">Advanced 30-Day Course</a> or have
+                equivalent web security experience with OWASP vulnerabilities, security tools, and professional
+                methodology.</p>
+        </div>
+
+        <!-- Progress Overview -->
+        <div class="progress-overview">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Your Progress</h2>
+            <div class="progress-stats">
+                <div class="progress-stat">
+                    <div class="progress-number">0</div>
+                    <p>Days Completed</p>
+                </div>
+                <div class="progress-stat">
+                    <div class="progress-number">90</div>
+                    <p>Days Remaining</p>
+                </div>
+                <div class="progress-stat">
+                    <div class="progress-number">0%</div>
+                    <p>Course Progress</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legal Warning -->
+        <div class="legal-warning">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                    stroke="currentColor" stroke-width="2" />
+            </svg>
+            <div>
+                <h4 style="color: #ffc107; margin-bottom: 0.5rem;">⚠️ PRACTICE ONLY ON LABS & ALLOWED SCOPES</h4>
+                <p><strong>No real company hacking demos.</strong> Only methodology, labs & case studies. Clear legal
+                    disclaimer everywhere. Focus on thinking, not shortcuts. Unauthorized testing is ILLEGAL.</p>
+            </div>
+        </div>
+
+        <!-- Month 1 -->
+        <div class="month-section">
+            <div class="month-header">
+                <div class="month-number">1</div>
+                <div>
+                    <h2>Month 1: Strong Foundation + Recon</h2>
+                    <p style="color: var(--color-text-muted); margin-top: 0.5rem;">Days 1-30 • Master reconnaissance and
+                        target understanding</p>
+                </div>
+            </div>
+
+            <!-- Week 1 -->
+            <div class="week-block">
+                <div style="display: flex; align-items: center;">
+                    <h3 class="week-title">
+                        <span>🎯 Week 1: Bug Bounty Basics & Mindset</span>
+                    </h3>
+                    <span class="day-range">Days 1-7</span>
+                </div>
+                <ul class="topics-list">
+                    <li><strong>Days 1-2:</strong> What is Bug Bounty (deep understanding), Legal boundaries & scope
+                        rules, Responsible disclosure</li>
+                    <li><strong>Days 3-4:</strong> How companies think about security, Why most reports get rejected
+                    </li>
+                    <li><strong>Days 5-6:</strong> Web application attack surface, Asset types (web, api, auth, business
+                        logic)</li>
+                    <li><strong>Day 7:</strong> Revision + mindset test</li>
+                </ul>
+            </div>
+
+            <!-- Week 2 -->
+            <div class="week-block">
+                <div style="display: flex; align-items: center;">
+                    <h3 class="week-title">
+                        <span>🔍 Week 2: Reconnaissance (MOST IMPORTANT)</span>
+                    </h3>
+                    <span class="day-range">Days 8-14</span>
+                </div>
+                <ul class="topics-list">
+                    <li><strong>Days 8-9:</strong> Passive vs Active recon, Recon workflow (step-by-step)</li>
+                    <li><strong>Days 10-11:</strong> Subdomain discovery (conceptual), Why subdomains matter</li>
+                    <li><strong>Days 12-13:</strong> URL & parameter discovery, Hidden endpoints mindset</li>
+                    <li><strong>Day 14:</strong> Recon notes + practice labs</li>
+                </ul>
+                <div class="highlight-box">
+                    <strong>💡 Critical Focus:</strong> Recon is 70% of bug bounty success. Master this week!
+                </div>
+            </div>
+
+            <!-- Week 3 -->
+            <div class="week-block">
+                <div style="display: flex; align-items: center;">
+                    <h3 class="week-title">
+                        <span>🎯 Week 3: Target Understanding</span>
+                    </h3>
+                    <span class="day-range">Days 15-21</span>
+                </div>
+                <ul class="topics-list">
+                    <li><strong>Days 15-16:</strong> Understanding application functionality, Mapping user roles</li>
+                    <li><strong>Days 17-18:</strong> Authentication & authorization flow, Session & token handling</li>
+                    <li><strong>Days 19-20:</strong> Identifying weak logic areas, High-risk features</li>
+                    <li><strong>Day 21:</strong> Practice + case studies</li>
+                </ul>
+            </div>
+
+            <!-- Week 4 -->
+            <div class="week-block">
+                <div style="display: flex; align-items: center;">
+                    <h3 class="week-title">
+                        <span>✅ Week 4: Validation Basics</span>
+                    </h3>
+                    <span class="day-range">Days 22-30</span>
+                </div>
+                <ul class="topics-list">
+                    <li><strong>Days 22-23:</strong> What is a real bug vs false positive, Proof of Concept mindset</li>
+                    <li><strong>Days 24-25:</strong> Impact analysis, Severity calculation</li>
+                    <li><strong>Days 26-27:</strong> Reproducing bugs cleanly, Avoiding duplicates</li>
+                    <li><strong>Days 28-30:</strong> Month-1 assessment, Recon + validation challenge</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Month 2 -->
+        <div class="month-section">
+            <div class="month-header">
+                <div class="month-number">2</div>
+                <div>
+                    <h2>Month 2: Core Vulnerabilities + Chaining</h2>
+                    <p style="color: var(--color-text-muted); margin-top: 0.5rem;">Days 31-60 • Advanced bugs and impact
+                        escalation</p>
+                </div>
+            </div>
+
+            <!-- Week 5 -->
+            <div class="week-block">
+                <div style="display: flex; align-items: center;">
+                    <h3 class="week-title">
+                        <span>🔐 Week 5: OWASP Core Bugs (Advanced Thinking)</span>
+                    </h3>
+                    <span class="day-range">Days 31-37</span>
+                </div>
+                <ul class="topics-list">
+                    <li>SQL Injection (logic & blind)</li>
+                    <li>XSS (impact-based)</li>
+                    <li>CSRF</li>
+                    <li>IDOR (advanced cases)</li>
+                    <li>Auth bypass scenarios</li>
+                </ul>
+            </div>
+
+            <!-- Week 6 -->
+            <div class="week-block">
+                <div style="display: flex; align-items: center;">
+                    <h3 class="week-title">
+                        <span>🎯 Week 6: High-Impact Vulnerabilities</span>
+                    </h3>
+                    <span class="day-range">Days 38-44</span>
+                </div>
+                <ul class="topics-list">
+                    <li>Business logic flaws</li>
+                    <li>File upload issues</li>
+                    <li>SSRF</li>
+                    <li>Race conditions</li>
+                    <li>Misconfigurations</li>
+                </ul>
+                <div class="highlight-box">
+                    <strong>💡 Focus:</strong> Impact > Exploit. Think like a business owner.
+                </div>
+            </div>
+
+            <!-- Week 7 -->
+            <div class="week-block">
+                <div style="display: flex; align-items: center;">
+                    <h3 class="week-title">
+                        <span>🔗 Week 7: Chaining Vulnerabilities</span>
+                    </h3>
+                    <span class="day-range">Days 45-51</span>
+                </div>
+                <ul class="topics-list">
+                    <li>Low → High impact chaining</li>
+                    <li>Combining auth + logic bugs</li>
+                    <li>Why single bugs fail</li>
+                </ul>
+            </div>
+
+            <!-- Week 8 -->
+            <div class="week-block">
+                <div style="display: flex; align-items: center;">
+                    <h3 class="week-title">
+                        <span>📝 Week 8: Bug Report Writing (CRITICAL)</span>
+                    </h3>
+                    <span class="day-range">Days 52-60</span>
+                </div>
+                <ul class="topics-list">
+                    <li>How companies read reports</li>
+                    <li>Clear reproduction steps</li>
+                    <li>Screenshots & video proof</li>
+                    <li>Impact explanation</li>
+                    <li>Fix suggestion (optional)</li>
+                </ul>
+                <div class="highlight-box">
+                    <strong>End of Month 2:</strong> Report writing challenge • Rejected vs accepted report comparison
+                </div>
+            </div>
+        </div>
+
+        <!-- Month 3 -->
+        <div class="month-section">
+            <div class="month-header">
+                <div class="month-number">3</div>
+                <div>
+                    <h2>Month 3: Pro Level Skills</h2>
+                    <p style="color: var(--color-text-muted); margin-top: 0.5rem;">Days 61-90 • Automation, platform
+                        strategy, and career mastery</p>
+                </div>
+            </div>
+
+            <!-- Week 9 -->
+            <div class="week-block">
+                <div style="display: flex; align-items: center;">
+                    <h3 class="week-title">
+                        <span>🤖 Week 9: Automation + Manual Balance</span>
+                    </h3>
+                    <span class="day-range">Days 61-67</span>
+                </div>
+                <ul class="topics-list">
+                    <li>When automation helps</li>
+                    <li>Why manual testing wins</li>
+                    <li>Filtering noise</li>
+                </ul>
+            </div>
+
+            <!-- Week 10 -->
+            <div class="week-block">
+                <div style="display: flex; align-items: center;">
+                    <h3 class="week-title">
+                        <span>🎯 Week 10: Platform Strategy</span>
+                    </h3>
+                    <span class="day-range">Days 68-74</span>
+                </div>
+                <ul class="topics-list">
+                    <li>Choosing the right programs</li>
+                    <li>New vs old programs</li>
+                    <li>Public vs private programs</li>
+                    <li>Time management</li>
+                </ul>
+            </div>
+
+            <!-- Week 11 -->
+            <div class="week-block">
+                <div style="display: flex; align-items: center;">
+                    <h3 class="week-title">
+                        <span>💡 Week 11: Real-World Scenarios</span>
+                    </h3>
+                    <span class="day-range">Days 75-81</span>
+                </div>
+                <ul class="topics-list">
+                    <li>Case studies (sanitized)</li>
+                    <li>Why some hunters earn more</li>
+                    <li>Mistakes that cause bans</li>
+                </ul>
+            </div>
+
+            <!-- Week 12 -->
+            <div class="week-block">
+                <div style="display: flex; align-items: center;">
+                    <h3 class="week-title">
+                        <span>💼 Week 12: Career & Scaling</span>
+                    </h3>
+                    <span class="day-range">Days 82-90</span>
+                </div>
+                <ul class="topics-list">
+                    <li>Building hacker mindset</li>
+                    <li>Consistency strategy</li>
+                    <li>From learner → earner</li>
+                    <li>Bug bounty as career vs side income</li>
+                </ul>
+                <div class="highlight-box">
+                    <strong>Day 90:</strong> Final Pro Assessment • Bug Bounty Pro Certificate • Personal next roadmap
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Outcomes -->
+        <section style="margin-top: 4rem;">
+            <h2 class="section-title gradient-text" style="text-align: center;">After 90 Days, You Can:</h2>
+            <div class="outcomes-grid">
+                <div class="outcome-card">
+                    <div class="outcome-icon">🎯</div>
+                    <h4>Choose Good Programs</h4>
+                    <p>Select bug bounty programs strategically</p>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">🔍</div>
+                    <h4>Structured Recon</h4>
+                    <p>Perform professional reconnaissance workflows</p>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">🐞</div>
+                    <h4>High-Impact Bugs</h4>
+                    <p>Identify vulnerabilities that companies pay for</p>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">📝</div>
+                    <h4>Accepted Reports</h4>
+                    <p>Write professional, accepted-quality reports</p>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">🧠</div>
+                    <h4>Hunter Mindset</h4>
+                    <p>Think like a professional bug hunter</p>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">💰</div>
+                    <h4>Platform Ready</h4>
+                    <p>Start earning on HackerOne/Bugcrowd</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Success Factors -->
+        <section
+            style="margin-top: 4rem; background: rgba(0, 255, 135, 0.03); padding: 2rem; border-radius: 1rem; border: 1px solid rgba(0, 255, 135, 0.2);">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 2rem;">🔑 Key Success Factors</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div style="padding: 1.5rem; background: rgba(255, 255, 255, 0.03); border-radius: 0.75rem;">
+                    <h4 style="color: var(--color-accent-green); margin-bottom: 0.5rem;">✅ Consistency > Intensity</h4>
+                    <p style="color: var(--color-text-secondary); font-size: 0.9375rem;">Daily practice beats weekend
+                        marathons</p>
+                </div>
+                <div style="padding: 1.5rem; background: rgba(255, 255, 255, 0.03); border-radius: 0.75rem;">
+                    <h4 style="color: var(--color-accent-green); margin-bottom: 0.5rem;">✅ Quality > Quantity</h4>
+                    <p style="color: var(--color-text-secondary); font-size: 0.9375rem;">One good report > 10 spam
+                        reports</p>
+                </div>
+                <div style="padding: 1.5rem; background: rgba(255, 255, 255, 0.03); border-radius: 0.75rem;">
+                    <h4 style="color: var(--color-accent-green); margin-bottom: 0.5rem;">✅ Patience is Key</h4>
+                    <p style="color: var(--color-text-secondary); font-size: 0.9375rem;">First bugs may take weeks -
+                        don't quit</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <div
+            style="text-align: center; margin-top: 4rem; padding: 3rem; background: linear-gradient(135deg, rgba(0, 255, 135, 0.05), rgba(0, 229, 255, 0.05)); border: 2px solid rgba(0, 255, 135, 0.3); border-radius: 1rem;">
+            <h2>Ready to Become a Bug Bounty Pro?</h2>
+            <p style="color: var(--color-text-secondary); margin: 1rem 0 2rem;">Join professionals earning from bug
+                bounty hunting</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-primary btn-large" onclick="window.location.href='pricing.html'">Enroll in Bug
+                    Bounty Pro</button>
+                <button class="btn btn-secondary btn-large" onclick="window.location.href='bug-bounty.html'">Explore Bug
+                    Bounty Dashboard</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Professional bug bounty training</p>
+            </div>
+            <div class="footer-section">
+                <h4>Roadmaps</h4>
+                <a href="course-30day-beginner.html">Beginner (30 Days)</a>
+                <a href="course-30day-intermediate.html">Intermediate (30 Days)</a>
+                <a href="course-30day-advanced.html">Advanced (30 Days)</a>
+                <a href="bug-bounty-pro-90day.html">Bug Bounty Pro (90 Days)</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="terms.html">Terms</a>
+                <a href="privacy-policy.html">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. Bug bounty training for authorized testing only.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

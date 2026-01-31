@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Bounty Methodology - EthicalHackHub</title>
+    <meta name="description"
+        content="Learn professional bug bounty methodology - reconnaissance, attack surface mapping, vulnerability testing, validation, and professional reporting.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .bb-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #2e1a2e 60%, #1a1a2e 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            position: relative;
+        }
+
+        .bb-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M25 5L45 25L25 45L5 25z' fill='%23a855f7' fill-opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .bb-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #a855f7, #feca57, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .bb-hero .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .bb-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(254, 202, 87, 0.1));
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .intro-box p {
+            color: #ccc;
+            line-height: 1.8;
+            margin: 0 0 1rem;
+        }
+
+        .intro-box p:last-child {
+            margin: 0;
+        }
+
+        .highlight-box {
+            background: rgba(168, 85, 247, 0.2);
+            color: #a855f7;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .why-item {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #00ff87;
+            font-weight: 500;
+        }
+
+        .flow-container {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .flow-container h3 {
+            color: #feca57;
+            margin: 0 0 1.5rem;
+            text-align: center;
+        }
+
+        .flow-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .flow-step {
+            background: #0d1117;
+            border: 1px solid #444;
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .flow-num {
+            background: linear-gradient(135deg, #a855f7, #feca57);
+            color: #000;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        .flow-step span {
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .section-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: rgba(168, 85, 247, 0.1);
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .section-header:hover {
+            background: rgba(168, 85, 247, 0.15);
+        }
+
+        .section-title {
+            color: #a855f7;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toggle-icon {
+            color: #666;
+            transition: transform 0.3s;
+        }
+
+        .section-card.open .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .section-card.open .section-content {
+            max-height: 3000px;
+        }
+
+        .section-body {
+            padding: 1.5rem;
+        }
+
+        .scope-box {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .scope-box h4 {
+            color: #ff4757;
+            margin: 0 0 0.75rem;
+        }
+
+        .scope-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+        }
+
+        .scope-box li {
+            margin-bottom: 0.25rem;
+        }
+
+        .warning-text {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .recon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .recon-card {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .recon-card h4 {
+            color: #00e5ff;
+            margin: 0 0 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .recon-card ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .recon-card li {
+            margin-bottom: 0.25rem;
+        }
+
+        .recon-note {
+            background: rgba(0, 255, 135, 0.1);
+            padding: 0.5rem;
+            border-radius: 6px;
+            margin-top: 0.75rem;
+            color: #00ff87;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .mapping-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .mapping-item {
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #00e5ff;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .test-item {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #ff6b6b;
+            font-weight: 500;
+        }
+
+        .validation-box {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .validation-box h4 {
+            color: #feca57;
+            margin: 0 0 0.75rem;
+        }
+
+        .validation-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #888;
+        }
+
+        .poc-box {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #444;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .poc-box h4 {
+            color: #00e5ff;
+            margin: 0 0 1rem;
+        }
+
+        .poc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .poc-item {
+            background: rgba(0, 229, 255, 0.1);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            color: #aaa;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .poc-item::before {
+            content: '✓';
+            color: #00e5ff;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .report-box {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .report-box h4 {
+            color: #00ff87;
+            margin: 0 0 0.75rem;
+        }
+
+        .report-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .report-item {
+            background: rgba(0, 255, 135, 0.1);
+            padding: 0.75rem;
+            border-radius: 6px;
+            color: #aaa;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #333;
+        }
+
+        .comparison-table th {
+            background: rgba(168, 85, 247, 0.1);
+            color: #a855f7;
+        }
+
+        .comparison-table td {
+            color: #aaa;
+        }
+
+        .triage-flow {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .triage-step {
+            background: rgba(254, 202, 87, 0.1);
+            border: 1px solid rgba(254, 202, 87, 0.3);
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            color: #feca57;
+            font-weight: 500;
+        }
+
+        .triage-arrow {
+            color: #666;
+            font-size: 1.5rem;
+        }
+
+        .legal-box {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .legal-box h4 {
+            color: #ff4757;
+            margin: 0 0 0.75rem;
+        }
+
+        .legal-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+        }
+
+        .beginner-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .beginner-step {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .beginner-num {
+            background: linear-gradient(135deg, #00ff87, #00e5ff);
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .beginner-step span {
+            color: #aaa;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .tip-card {
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #a855f7;
+        }
+
+        .final-note {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(254, 202, 87, 0.1));
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .final-note p {
+            color: #fff;
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        .final-note .highlight {
+            color: #a855f7;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .bb-hero h1 {
+                font-size: 2rem;
+            }
+
+            .triage-flow {
+                flex-direction: column;
+            }
+
+            .triage-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="bug-bounty-methodology.html" class="active">BB Methodology</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="bb-hero">
+        <h1>🐞 Bug Bounty Methodology</h1>
+        <p class="subtitle">Professional Bug Hunting, Recon & Validation</p>
+    </section>
+
+    <div class="bb-container">
+        <!-- Introduction -->
+        <div class="intro-box">
+            <p>🎯 <strong>What is Bug Bounty Methodology?</strong></p>
+            <p>Bug bounty methodology is a structured, step-by-step approach where security researchers identify,
+                validate, and professionally report vulnerabilities within legal scope.</p>
+            <div class="highlight-box">💡 Process and mindset matter more than tools!</div>
+        </div>
+
+        <!-- Why Methodology Matters -->
+        <h3 style="color: #fff; margin-bottom: 1rem;">🧠 Why Methodology Matters?</h3>
+        <div class="why-grid">
+            <div class="why-item">✔ Better than Random Testing</div>
+            <div class="why-item">✔ Higher Quality Bugs</div>
+            <div class="why-item">✔ Faster Triage & Acceptance</div>
+            <div class="why-item">✔ Professional Reputation</div>
+        </div>
+
+        <!-- High Level Flow -->
+        <div class="flow-container">
+            <h3>🗺️ Bug Bounty Methodology – High Level Flow</h3>
+            <div class="flow-steps">
+                <div class="flow-step">
+                    <div class="flow-num">1</div>
+                    <span>Scope Understanding</span>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-num">2</div>
+                    <span>Reconnaissance</span>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-num">3</div>
+                    <span>Attack Surface Mapping</span>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-num">4</div>
+                    <span>Vulnerability Testing</span>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-num">5</div>
+                    <span>Validation & Impact Analysis</span>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-num">6</div>
+                    <span>Reporting & Disclosure</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. Scope Understanding -->
+        <div class="section-card open" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">1️⃣ Scope Understanding (MOST IMPORTANT)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="scope-box">
+                        <h4>Before Testing:</h4>
+                        <ul>
+                            <li>Read program rules carefully</li>
+                            <li>Identify in-scope & out-of-scope assets</li>
+                            <li>Understand severity guidelines</li>
+                            <li>Check allowed testing methods</li>
+                        </ul>
+                    </div>
+                    <div class="warning-text">❌ Out-of-scope testing = Account ban!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Reconnaissance -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">2️⃣ Reconnaissance (Information Gathering)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="recon-grid">
+                        <div class="recon-card">
+                            <h4>🔍 Passive Recon</h4>
+                            <ul>
+                                <li>Subdomain enumeration</li>
+                                <li>IP ranges discovery</li>
+                                <li>Technology stack identification</li>
+                                <li>Public files & documents</li>
+                                <li>GitHub/GitLab searches</li>
+                            </ul>
+                            <div class="recon-note">✔ No direct interaction with target</div>
+                        </div>
+                        <div class="recon-card">
+                            <h4>🔍 Active Recon (Authorized)</h4>
+                            <ul>
+                                <li>Port scanning</li>
+                                <li>Directory discovery</li>
+                                <li>Endpoint mapping</li>
+                                <li>Service fingerprinting</li>
+                                <li>Parameter discovery</li>
+                            </ul>
+                            <div class="recon-note" style="background: rgba(255, 107, 107, 0.1); color: #ff6b6b;">⚠️
+                                Only on authorized targets</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Attack Surface Mapping -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">3️⃣ Attack Surface Mapping</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <p style="color: #888; margin-bottom: 1rem;">Understand how the application works:</p>
+                    <div class="mapping-list">
+                        <div class="mapping-item">Login Flows</div>
+                        <div class="mapping-item">APIs</div>
+                        <div class="mapping-item">User Roles</div>
+                        <div class="mapping-item">File Uploads</div>
+                        <div class="mapping-item">Third-party Integrations</div>
+                        <div class="mapping-item">Payment Systems</div>
+                    </div>
+                    <p style="color: #00ff87; margin-top: 1.5rem; text-align: center; font-weight: 500;">📌 More
+                        understanding = Better bugs!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Vulnerability Testing -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">4️⃣ Vulnerability Testing</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <h4 style="color: #feca57; margin: 0 0 1rem;">🧪 Common Tests:</h4>
+                    <div class="test-grid">
+                        <div class="test-item">Broken Access Control (IDOR)</div>
+                        <div class="test-item">XSS</div>
+                        <div class="test-item">SQL Injection</div>
+                        <div class="test-item">CSRF</div>
+                        <div class="test-item">File Upload</div>
+                        <div class="test-item">Business Logic Flaws</div>
+                        <div class="test-item">SSRF</div>
+                        <div class="test-item">Authentication Bypass</div>
+                    </div>
+                    <p style="color: #00e5ff; margin-top: 1.5rem; text-align: center;">✔ Focus on manual testing for
+                        better results</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Validation & Impact Analysis -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">5️⃣ Validation & Impact Analysis</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="validation-box">
+                        <h4>Before Reporting:</h4>
+                        <ul>
+                            <li>Confirm vulnerability is real and reproducible</li>
+                            <li>Check if it's already reported (avoid duplicates)</li>
+                            <li>Analyze business impact</li>
+                            <li>Avoid any data damage or theft</li>
+                            <li>Test in isolated environment if possible</li>
+                        </ul>
+                    </div>
+                    <p style="color: #a855f7; margin-top: 1rem; text-align: center; font-weight: 600;">📌 Impact >
+                        Complexity</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Proof of Concept -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">6️⃣ Proof of Concept (PoC)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="poc-box">
+                        <h4>A Good PoC Includes:</h4>
+                        <div class="poc-list">
+                            <div class="poc-item">Step-by-step reproduction steps</div>
+                            <div class="poc-item">Screenshots or video demonstration</div>
+                            <div class="poc-item">Request/response logs</div>
+                            <div class="poc-item">Clear explanation of the vulnerability</div>
+                            <div class="poc-item">No destructive actions or data theft</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Reporting -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">7️⃣ Reporting (Professional Level)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="report-box">
+                        <h4>Strong Report Includes:</h4>
+                        <div class="report-list">
+                            <div class="report-item"><strong>Clear Title:</strong> Descriptive and specific</div>
+                            <div class="report-item"><strong>Vulnerability Summary:</strong> What is the issue?</div>
+                            <div class="report-item"><strong>Steps to Reproduce:</strong> Detailed, numbered steps</div>
+                            <div class="report-item"><strong>Impact Explanation:</strong> What can an attacker do?</div>
+                            <div class="report-item"><strong>Suggested Remediation:</strong> How to fix it</div>
+                            <div class="report-item"><strong>Supporting Evidence:</strong> Screenshots, logs, PoC</div>
+                        </div>
+                    </div>
+                    <div class="warning-text" style="margin-top: 1rem;">❌ Poor reports = Duplicate / N/A / Informative
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools vs Mindset -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🧰 Tools vs Mindset</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Tools</th>
+                                <th>Mindset</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Burp Suite</td>
+                                <td>Logical Thinking</td>
+                            </tr>
+                            <tr>
+                                <td>Nmap</td>
+                                <td>Curiosity</td>
+                            </tr>
+                            <tr>
+                                <td>FFUF</td>
+                                <td>Patience</td>
+                            </tr>
+                            <tr>
+                                <td>SQLmap</td>
+                                <td>Observation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="color: #feca57; margin-top: 1rem; text-align: center; font-weight: 500;">💡 Tools support
+                        methodology, they don't replace it!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Triage Process -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🐞 Bug Bounty Triage Process</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="triage-flow">
+                        <div class="triage-step">Submitted</div>
+                        <div class="triage-arrow">→</div>
+                        <div class="triage-step">Under Review</div>
+                        <div class="triage-arrow">→</div>
+                        <div class="triage-step">Needs More Info</div>
+                        <div class="triage-arrow">→</div>
+                        <div class="triage-step">Accepted / Rejected</div>
+                        <div class="triage-arrow">→</div>
+                        <div class="triage-step">Rewarded</div>
+                    </div>
+                    <p style="color: #00ff87; margin-top: 1.5rem; text-align: center;">✔ Clear communication helps
+                        acceptance rate</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legal Rules -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">⚖️ Ethical & Legal Rules</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="legal-box">
+                        <h4>⚖️ Always Follow:</h4>
+                        <ul>
+                            <li>✔ Written permission required</li>
+                            <li>✔ Follow program scope strictly</li>
+                            <li>✔ No DoS or brute force attacks</li>
+                            <li>✔ No social engineering</li>
+                            <li>✔ Responsible disclosure always</li>
+                            <li>✔ Respect user privacy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Beginner Methodology -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🚀 Beginner-Friendly Methodology (Simple)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="beginner-steps">
+                        <div class="beginner-step">
+                            <div class="beginner-num">1</div>
+                            <span>Pick one program (start small)</span>
+                        </div>
+                        <div class="beginner-step">
+                            <div class="beginner-num">2</div>
+                            <span>Focus on one vulnerability type (e.g., IDOR)</span>
+                        </div>
+                        <div class="beginner-step">
+                            <div class="beginner-num">3</div>
+                            <span>Test deeply, not broadly</span>
+                        </div>
+                        <div class="beginner-step">
+                            <div class="beginner-num">4</div>
+                            <span>Write quality report with clear PoC</span>
+                        </div>
+                        <div class="beginner-step">
+                            <div class="beginner-num">5</div>
+                            <span>Learn from triage feedback</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pro Tips -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🏆 Pro Tips</h3>
+        <div class="tips-grid">
+            <div class="tip-card">Quality > Quantity</div>
+            <div class="tip-card">One Good Bug > 10 Low Impact</div>
+            <div class="tip-card">Logic Bugs Pay More</div>
+            <div class="tip-card">Read Public Write-ups</div>
+            <div class="tip-card">Build Your Methodology</div>
+            <div class="tip-card">Stay Consistent</div>
+        </div>
+
+        <!-- Final Note -->
+        <div class="final-note">
+            <p>📌 <span class="highlight">Bug Bounty Success</span> =</p>
+            <p style="font-size: 1.5rem; margin-top: 0.5rem;"><span class="highlight">Methodology + Patience +
+                    Consistency</span></p>
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Hunt Responsibly! 🐞</p>
+    </footer>
+
+    <script>
+        function toggleSection(section) {
+            if (event.target.tagName === 'A') return;
+            section.classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>

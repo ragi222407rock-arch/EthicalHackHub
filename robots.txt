@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+
+# Disallow admin and backend areas
+Disallow: /admin-panel/
+Disallow: /admin-panel/backend/
+Disallow: /admin-panel/database/
+Disallow: /.gemini/
+
+# Disallow private directories
+Disallow: /encrypt-password/
+
+# Allow all other content
+Allow: /*.html$
+Allow: /*.css$
+Allow: /*.js$
+
+# Sitemap location
+Sitemap: https://ethicalhackhub.com/sitemap.xml
+
+# Crawl-delay (optional - prevents server overload)
+Crawl-delay: 1

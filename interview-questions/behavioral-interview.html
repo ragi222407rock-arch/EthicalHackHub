@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Behavioral Interview Questions & Answers - IT & Cybersecurity Roles">
+    <title>Behavioral Interview Questions - EthicalHackHub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .questions-hero {
+            padding: 10rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(46, 125, 50, 0.05) 100%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 2rem;
+            color: #4caf50;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #4caf50, #2e7d32);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            color: var(--color-text-secondary);
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .star-method {
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(255, 152, 0, 0.05));
+            border: 2px solid rgba(255, 193, 7, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 900px;
+        }
+
+        .star-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffc107;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .star-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .star-item {
+            background: rgba(255, 193, 7, 0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid #ffc107;
+        }
+
+        .star-label {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+
+        .star-desc {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 4rem 0 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #4caf50;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .qa-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .qa-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #4caf50;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .qa-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.15);
+        }
+
+        .question {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .question-number {
+            color: #4caf50;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .answer-label {
+            color: #4caf50;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .answer {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .answer ul {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .answer li {
+            margin: 0.5rem 0;
+        }
+
+        .sample-answer {
+            background: rgba(76, 175, 80, 0.05);
+            border-left: 3px solid #4caf50;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        .strengths-box {
+            background: rgba(33, 150, 243, 0.1);
+            border-left: 3px solid #2196f3;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .strengths-box ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .strengths-box li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .scenario-card {
+            background: linear-gradient(135deg, rgba(255, 87, 34, 0.1), rgba(244, 67, 54, 0.05));
+            border: 2px solid rgba(255, 87, 34, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .scenario-question {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ff5722;
+            margin-bottom: 1.5rem;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1), rgba(0, 229, 255, 0.05));
+            border: 2px solid rgba(0, 255, 135, 0.3);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .tips-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent-green);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            padding: 0.75rem 0;
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .tips-list li::before {
+            content: '✔';
+            color: var(--color-accent-green);
+            font-weight: 700;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(76, 175, 80, 0.2);
+            border-radius: 0.5rem;
+            color: #4caf50;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .level-badge.intermediate {
+            background: rgba(33, 150, 243, 0.2);
+            color: #2196f3;
+        }
+
+        .level-badge.advanced {
+            background: rgba(156, 39, 176, 0.2);
+            color: #9c27b0;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .question {
+                font-size: 1.2rem;
+            }
+
+            .star-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../learn.html" class="nav-link">Learn</a>
+                <a href="../roadmaps.html" class="nav-link">Roadmaps</a>
+                <a href="../dashboard.html" class="nav-link active">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='../login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="questions-hero">
+        <div class="container">
+            <div class="hero-badge">🧠 SOFT SKILLS / HR ROUND / FRESHERS & EXPERIENCED</div>
+            <h1 class="hero-title">Behavioral Interview Questions</h1>
+            <p class="hero-subtitle">
+                Tailored for IT / Cybersecurity roles (SOC, Pentest, Cloud, Red Team, Freshers & Experienced). Use the
+                STAR method when answering.
+            </p>
+        </div>
+    </section>
+
+    <!-- STAR Method -->
+    <section class="section">
+        <div class="container">
+            <div class="star-method">
+                <div class="star-title">📋 STAR Method Framework</div>
+                <div class="star-grid">
+                    <div class="star-item">
+                        <div class="star-label">S - Situation</div>
+                        <div class="star-desc">Set the context</div>
+                    </div>
+                    <div class="star-item">
+                        <div class="star-label">T - Task</div>
+                        <div class="star-desc">Describe the challenge</div>
+                    </div>
+                    <div class="star-item">
+                        <div class="star-label">A - Action</div>
+                        <div class="star-desc">Explain what you did</div>
+                    </div>
+                    <div class="star-item">
+                        <div class="star-label">R - Result</div>
+                        <div class="star-desc">Share the outcome</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <!-- Most Common Questions -->
+            <div class="section-header">
+                <span class="level-badge">MOST COMMON QUESTIONS</span>
+                <h2 class="section-title">🔰 Essential Interview Questions</h2>
+                <p class="section-desc">Questions asked in almost every interview</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 1 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣</span>
+                        <span>Tell me about yourself</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I'm a cybersecurity professional with strong fundamentals in networking, security concepts, and
+                        hands-on labs. I enjoy solving security problems and continuously learning new attack and
+                        defense techniques."
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣</span>
+                        <span>Why do you want to work in cybersecurity?</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I like problem-solving and protecting systems from real threats. Cybersecurity constantly
+                        evolves, which motivates me to keep learning and improving my skills."
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣</span>
+                        <span>Why should we hire you?</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I have strong fundamentals, hands-on practice, and a disciplined learning mindset. I focus on
+                        understanding both attack and defense, which helps me think like an attacker while acting as a
+                        defender."
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">4️⃣</span>
+                        <span>What are your strengths?</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="answer">
+                        <div class="strengths-box">
+                            <ul>
+                                <li>Analytical thinking</li>
+                                <li>Quick learner</li>
+                                <li>Calm under pressure</li>
+                                <li>Good documentation skills</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">5️⃣</span>
+                        <span>What are your weaknesses?</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I sometimes spend extra time perfecting solutions, but I've learned to balance quality with
+                        deadlines."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teamwork & Communication -->
+            <div class="section-header">
+                <span class="level-badge">TEAMWORK & COMMUNICATION</span>
+                <h2 class="section-title">🟡 Teamwork & Communication</h2>
+                <p class="section-desc">Demonstrating collaboration skills</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 6 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">6️⃣</span>
+                        <span>Tell me about a time you worked in a team</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I worked with a team on a security lab where we divided tasks like recon, exploitation, and
+                        reporting. Clear communication helped us finish on time."
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">7️⃣</span>
+                        <span>How do you handle conflict in a team?</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I listen first, understand perspectives, and focus on facts and solutions rather than
+                        emotions."
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">8️⃣</span>
+                        <span>How do you explain technical issues to non-technical people?</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I use simple language and real-life examples, focusing on impact rather than technical
+                        details."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pressure & Problem Solving -->
+            <div class="section-header">
+                <span class="level-badge intermediate">PRESSURE & PROBLEM SOLVING</span>
+                <h2 class="section-title">🟢 Pressure & Problem Solving</h2>
+                <p class="section-desc">Handling challenges and stress</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 9 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">9️⃣</span>
+                        <span>Tell me about a time you failed</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I missed a vulnerability initially, but after reviewing logs and methodology, I improved my
+                        checklist to avoid repeating the mistake."
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">🔟</span>
+                        <span>How do you handle tight deadlines?</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I prioritize critical tasks first, stay organized, and communicate early if support is needed."
+                    </div>
+                </div>
+
+                <!-- Question 11 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣1️⃣</span>
+                        <span>Tell me about a challenging problem you solved</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I analyzed unusual traffic during a lab exercise, identified beaconing behavior, and documented
+                        IOCs for mitigation."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ethics & Responsibility -->
+            <div class="section-header">
+                <span class="level-badge advanced">ETHICS & RESPONSIBILITY</span>
+                <h2 class="section-title">🔵 Ethics & Responsibility (Very Important in Security)</h2>
+                <p class="section-desc">Demonstrating professional ethics</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 12 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣2️⃣</span>
+                        <span>What would you do if you find a critical vulnerability outside scope?</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I would stop testing immediately and report it responsibly according to company policy."
+                    </div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣3️⃣</span>
+                        <span>How do you ensure ethical behavior?</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "By strictly following authorization, scope, and responsible disclosure practices."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning & Growth -->
+            <div class="section-header">
+                <h2 class="section-title">🟣 Learning & Growth</h2>
+                <p class="section-desc">Continuous improvement mindset</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 14 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣4️⃣</span>
+                        <span>How do you keep your skills updated?</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I practice labs, follow security blogs, read advisories, and stay active in security
+                        communities."
+                    </div>
+                </div>
+
+                <!-- Question 15 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣5️⃣</span>
+                        <span>Where do you see yourself in 5 years?</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I see myself as a skilled security professional with deeper specialization and mentoring
+                        juniors."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attitude & Culture Fit -->
+            <div class="section-header">
+                <h2 class="section-title">🔴 Attitude & Culture Fit</h2>
+                <p class="section-desc">Work ethic and motivation</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 16 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣6️⃣</span>
+                        <span>How do you handle repetitive tasks?</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I automate where possible and stay focused on accuracy."
+                    </div>
+                </div>
+
+                <!-- Question 17 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣7️⃣</span>
+                        <span>What motivates you?</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "Learning new skills and solving real-world security challenges."
+                    </div>
+                </div>
+
+                <!-- Question 18 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣8️⃣</span>
+                        <span>How do you handle feedback?</span>
+                    </div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I see feedback as a chance to improve and apply it quickly."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenario-Based Behavioral Questions -->
+            <div class="section-header">
+                <h2 class="section-title">🔥 Scenario-Based Behavioral Questions</h2>
+                <p class="section-desc">Real-world professional scenarios</p>
+            </div>
+
+            <div class="qa-container">
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: You made a mistake that caused an incident. What do you do?</div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I report it immediately, help with remediation, and document lessons learned."
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: You disagree with your senior's approach?</div>
+                    <div class="answer-label">Sample Answer:</div>
+                    <div class="sample-answer">
+                        "I respectfully share my perspective with facts and support the final decision."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interview Tips -->
+            <div class="tips-section">
+                <h2 class="tips-title">🧠 INTERVIEW TIPS</h2>
+                <ul class="tips-list">
+                    <li>Be honest</li>
+                    <li>Use STAR method</li>
+                    <li>Focus on learning & responsibility</li>
+                    <li>Avoid blaming others</li>
+                </ul>
+            </div>
+
+            <!-- Back Button -->
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="index.html" class="btn btn-primary">← Back to Interview Questions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Your career path starts here</p>
+            </div>
+            <div class="footer-section">
+                <h4>Interview Prep</h4>
+                <a href="index.html">All Categories</a>
+                <a href="behavioral-interview.html">Behavioral</a>
+                <a href="general-security.html">General Security</a>
+                <a href="soc-analyst.html">SOC Analyst</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="../disclaimer.html">Disclaimer</a>
+                <a href="../terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

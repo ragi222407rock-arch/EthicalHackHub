@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Bounty Writeups - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .writeups-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .writeups-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .writeups-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 12px;
+            border: 1px solid #333;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .filter-group label {
+            color: #888;
+            font-size: 0.875rem;
+        }
+
+        .filter-group select {
+            padding: 0.5rem 1rem;
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 6px;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 6px;
+            color: #fff;
+        }
+
+        .writeups-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .writeup-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 1.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .writeup-card:hover {
+            border-color: #fbbf24;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.1);
+        }
+
+        .writeup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .writeup-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.4;
+        }
+
+        .writeup-title:hover {
+            color: #fbbf24;
+        }
+
+        .bounty-amount {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #000;
+            padding: 0.375rem 0.875rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .writeup-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .writeup-desc {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .writeup-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            padding: 0.25rem 0.625rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .tag-vuln {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+        }
+
+        .tag-company {
+            background: rgba(0, 229, 255, 0.2);
+            color: #00e5ff;
+        }
+
+        .tag-severity-critical {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff4444;
+        }
+
+        .tag-severity-high {
+            background: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+        }
+
+        .tag-severity-medium {
+            background: rgba(255, 235, 59, 0.2);
+            color: #ffeb3b;
+        }
+
+        .writeup-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #333;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .author-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00e5ff, #00ff87);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #000;
+            font-size: 0.9rem;
+        }
+
+        .author-name {
+            color: #fff;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .author-platform {
+            color: #888;
+            font-size: 0.75rem;
+        }
+
+        .read-more {
+            padding: 0.625rem 1.25rem;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #000;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: transform 0.2s;
+        }
+
+        .read-more:hover {
+            transform: translateY(-2px);
+        }
+
+        .resources-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+        }
+
+        .resources-section h2 {
+            color: #fbbf24;
+            margin-bottom: 1.5rem;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .resource-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .resource-link:hover {
+            background: rgba(251, 191, 36, 0.1);
+        }
+
+        .resource-icon {
+            font-size: 1.5rem;
+        }
+
+        .resource-text {
+            flex: 1;
+        }
+
+        .resource-text h4 {
+            color: #fff;
+            margin: 0 0 0.25rem;
+        }
+
+        .resource-text p {
+            color: #888;
+            font-size: 0.8rem;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .writeups-hero h1 {
+                font-size: 2rem;
+            }
+
+            .writeup-header {
+                flex-direction: column;
+            }
+
+            .bounty-amount {
+                align-self: flex-start;
+            }
+
+            .writeup-footer {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="bug-bounty-tools.html">Tools</a>
+                <a href="bug-bounty-platforms.html">Platforms</a>
+                <a href="bug-bounty-writeups.html" class="active">Writeups</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="writeups-hero">
+        <h1>📝 Bug Bounty Writeups</h1>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto;">Learn from real-world vulnerabilities discovered by
+            top researchers. Study techniques, understand impact.</p>
+    </section>
+
+    <div class="writeups-container">
+        <div class="filters">
+            <div class="filter-group">
+                <label>Vulnerability:</label>
+                <select id="vulnFilter" onchange="filterWriteups()">
+                    <option value="">All Types</option>
+                    <option value="xss">XSS</option>
+                    <option value="sqli">SQL Injection</option>
+                    <option value="idor">IDOR</option>
+                    <option value="ssrf">SSRF</option>
+                    <option value="rce">RCE</option>
+                    <option value="auth">Authentication</option>
+                    <option value="logic">Business Logic</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Severity:</label>
+                <select id="severityFilter" onchange="filterWriteups()">
+                    <option value="">All</option>
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                </select>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchWriteups" placeholder="Search writeups..." onkeyup="filterWriteups()">
+            </div>
+        </div>
+
+        <div class="writeups-grid">
+            <!-- Writeup 1 -->
+            <div class="writeup-card" data-vuln="ssrf" data-severity="critical">
+                <div class="writeup-header">
+                    <a href="https://hackerone.com/reports/341876" target="_blank" class="writeup-title">SSRF in
+                        Exchange leads to ROOT access in all instances</a>
+                    <span class="bounty-amount">$25,000</span>
+                </div>
+                <div class="writeup-meta">
+                    <span class="meta-item">📅 2023</span>
+                    <span class="meta-item">🏢 Shopify</span>
+                    <span class="meta-item">⏱️ 8 min read</span>
+                </div>
+                <p class="writeup-desc">Discovered SSRF vulnerability in Exchange API that allowed accessing internal
+                    metadata service, leading to complete server takeover and access to all cloud instances.</p>
+                <div class="writeup-tags">
+                    <span class="tag tag-vuln">SSRF</span>
+                    <span class="tag tag-vuln">Cloud Metadata</span>
+                    <span class="tag tag-severity-critical">Critical</span>
+                    <span class="tag tag-company">Shopify</span>
+                </div>
+                <div class="writeup-footer">
+                    <div class="author-info">
+                        <div class="author-avatar">OB</div>
+                        <div>
+                            <div class="author-name">Orange Tsai</div>
+                            <div class="author-platform">HackerOne</div>
+                        </div>
+                    </div>
+                    <a href="https://blog.orange.tw" target="_blank" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Writeup 2 -->
+            <div class="writeup-card" data-vuln="idor" data-severity="critical">
+                <div class="writeup-header">
+                    <a href="#" class="writeup-title">Account Takeover via IDOR in Password Reset</a>
+                    <span class="bounty-amount">$15,000</span>
+                </div>
+                <div class="writeup-meta">
+                    <span class="meta-item">📅 2023</span>
+                    <span class="meta-item">🏢 Twitter</span>
+                    <span class="meta-item">⏱️ 5 min read</span>
+                </div>
+                <p class="writeup-desc">Found an IDOR vulnerability in the password reset functionality that allowed
+                    resetting any user's password by manipulating the user ID parameter.</p>
+                <div class="writeup-tags">
+                    <span class="tag tag-vuln">IDOR</span>
+                    <span class="tag tag-vuln">Account Takeover</span>
+                    <span class="tag tag-severity-critical">Critical</span>
+                    <span class="tag tag-company">Twitter</span>
+                </div>
+                <div class="writeup-footer">
+                    <div class="author-info">
+                        <div class="author-avatar">SA</div>
+                        <div>
+                            <div class="author-name">Sam Curry</div>
+                            <div class="author-platform">Bugcrowd</div>
+                        </div>
+                    </div>
+                    <a href="https://samcurry.net" target="_blank" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Writeup 3 -->
+            <div class="writeup-card" data-vuln="xss" data-severity="high">
+                <div class="writeup-header">
+                    <a href="#" class="writeup-title">Stored XSS in Email Template Leading to Admin Access</a>
+                    <span class="bounty-amount">$5,000</span>
+                </div>
+                <div class="writeup-meta">
+                    <span class="meta-item">📅 2023</span>
+                    <span class="meta-item">🏢 Slack</span>
+                    <span class="meta-item">⏱️ 6 min read</span>
+                </div>
+                <p class="writeup-desc">Discovered stored XSS vulnerability in email template feature that executed when
+                    admin viewed the template, allowing session hijacking.</p>
+                <div class="writeup-tags">
+                    <span class="tag tag-vuln">Stored XSS</span>
+                    <span class="tag tag-vuln">Session Hijacking</span>
+                    <span class="tag tag-severity-high">High</span>
+                    <span class="tag tag-company">Slack</span>
+                </div>
+                <div class="writeup-footer">
+                    <div class="author-info">
+                        <div class="author-avatar">FK</div>
+                        <div>
+                            <div class="author-name">Frans Rosén</div>
+                            <div class="author-platform">HackerOne</div>
+                        </div>
+                    </div>
+                    <a href="https://detectify.com/blog" target="_blank" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Writeup 4 -->
+            <div class="writeup-card" data-vuln="rce" data-severity="critical">
+                <div class="writeup-header">
+                    <a href="#" class="writeup-title">Remote Code Execution via ImageMagick Policy Bypass</a>
+                    <span class="bounty-amount">$30,000</span>
+                </div>
+                <div class="writeup-meta">
+                    <span class="meta-item">📅 2023</span>
+                    <span class="meta-item">🏢 GitLab</span>
+                    <span class="meta-item">⏱️ 10 min read</span>
+                </div>
+                <p class="writeup-desc">Bypassed ImageMagick security policies to achieve remote code execution through
+                    malicious image upload in CI/CD pipeline.</p>
+                <div class="writeup-tags">
+                    <span class="tag tag-vuln">RCE</span>
+                    <span class="tag tag-vuln">ImageMagick</span>
+                    <span class="tag tag-severity-critical">Critical</span>
+                    <span class="tag tag-company">GitLab</span>
+                </div>
+                <div class="writeup-footer">
+                    <div class="author-info">
+                        <div class="author-avatar">WV</div>
+                        <div>
+                            <div class="author-name">William Bowling</div>
+                            <div class="author-platform">HackerOne</div>
+                        </div>
+                    </div>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Writeup 5 -->
+            <div class="writeup-card" data-vuln="sqli" data-severity="high">
+                <div class="writeup-header">
+                    <a href="#" class="writeup-title">Blind SQL Injection in Search Functionality</a>
+                    <span class="bounty-amount">$7,500</span>
+                </div>
+                <div class="writeup-meta">
+                    <span class="meta-item">📅 2023</span>
+                    <span class="meta-item">🏢 Yahoo</span>
+                    <span class="meta-item">⏱️ 7 min read</span>
+                </div>
+                <p class="writeup-desc">Identified time-based blind SQL injection in advanced search feature, allowing
+                    full database extraction including user credentials.</p>
+                <div class="writeup-tags">
+                    <span class="tag tag-vuln">SQL Injection</span>
+                    <span class="tag tag-vuln">Blind SQLi</span>
+                    <span class="tag tag-severity-high">High</span>
+                    <span class="tag tag-company">Yahoo</span>
+                </div>
+                <div class="writeup-footer">
+                    <div class="author-info">
+                        <div class="author-avatar">JH</div>
+                        <div>
+                            <div class="author-name">Jason Haddix</div>
+                            <div class="author-platform">Bugcrowd</div>
+                        </div>
+                    </div>
+                    <a href="https://jhaddix.com" target="_blank" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Writeup 6 -->
+            <div class="writeup-card" data-vuln="auth" data-severity="critical">
+                <div class="writeup-header">
+                    <a href="#" class="writeup-title">2FA Bypass Leading to Complete Account Takeover</a>
+                    <span class="bounty-amount">$20,000</span>
+                </div>
+                <div class="writeup-meta">
+                    <span class="meta-item">📅 2023</span>
+                    <span class="meta-item">🏢 Uber</span>
+                    <span class="meta-item">⏱️ 8 min read</span>
+                </div>
+                <p class="writeup-desc">Discovered that 2FA could be bypassed by manipulating the response from the
+                    authentication server, allowing access to any account.</p>
+                <div class="writeup-tags">
+                    <span class="tag tag-vuln">2FA Bypass</span>
+                    <span class="tag tag-vuln">Authentication</span>
+                    <span class="tag tag-severity-critical">Critical</span>
+                    <span class="tag tag-company">Uber</span>
+                </div>
+                <div class="writeup-footer">
+                    <div class="author-info">
+                        <div class="author-avatar">ZS</div>
+                        <div>
+                            <div class="author-name">Zseano</div>
+                            <div class="author-platform">HackerOne</div>
+                        </div>
+                    </div>
+                    <a href="https://bugbountyhunting.com" target="_blank" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Writeup 7 -->
+            <div class="writeup-card" data-vuln="logic" data-severity="high">
+                <div class="writeup-header">
+                    <a href="#" class="writeup-title">Race Condition in Payment Processing</a>
+                    <span class="bounty-amount">$10,000</span>
+                </div>
+                <div class="writeup-meta">
+                    <span class="meta-item">📅 2023</span>
+                    <span class="meta-item">🏢 PayPal</span>
+                    <span class="meta-item">⏱️ 6 min read</span>
+                </div>
+                <p class="writeup-desc">Exploited race condition in payment API to process duplicate transactions,
+                    effectively doubling the credited amount.</p>
+                <div class="writeup-tags">
+                    <span class="tag tag-vuln">Race Condition</span>
+                    <span class="tag tag-vuln">Payment Bypass</span>
+                    <span class="tag tag-severity-high">High</span>
+                    <span class="tag tag-company">PayPal</span>
+                </div>
+                <div class="writeup-footer">
+                    <div class="author-info">
+                        <div class="author-avatar">AT</div>
+                        <div>
+                            <div class="author-name">Arne Swinnen</div>
+                            <div class="author-platform">HackerOne</div>
+                        </div>
+                    </div>
+                    <a href="https://arneswinnen.net" target="_blank" class="read-more">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Writeup 8 -->
+            <div class="writeup-card" data-vuln="ssrf" data-severity="high">
+                <div class="writeup-header">
+                    <a href="#" class="writeup-title">Blind SSRF via PDF Generation Feature</a>
+                    <span class="bounty-amount">$8,000</span>
+                </div>
+                <div class="writeup-meta">
+                    <span class="meta-item">📅 2023</span>
+                    <span class="meta-item">🏢 Dropbox</span>
+                    <span class="meta-item">⏱️ 5 min read</span>
+                </div>
+                <p class="writeup-desc">Found SSRF through HTML injection in PDF export functionality, allowing internal
+                    network scanning and metadata access.</p>
+                <div class="writeup-tags">
+                    <span class="tag tag-vuln">SSRF</span>
+                    <span class="tag tag-vuln">PDF Generation</span>
+                    <span class="tag tag-severity-high">High</span>
+                    <span class="tag tag-company">Dropbox</span>
+                </div>
+                <div class="writeup-footer">
+                    <div class="author-info">
+                        <div class="author-avatar">BM</div>
+                        <div>
+                            <div class="author-name">Ben Sadeghipour</div>
+                            <div class="author-platform">HackerOne</div>
+                        </div>
+                    </div>
+                    <a href="https://nahamsec.com" target="_blank" class="read-more">Read More →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Writeup Resources -->
+        <div class="resources-section">
+            <h2>📚 More Writeup Resources</h2>
+            <div class="resources-grid">
+                <a href="https://pentester.land/list-of-bug-bounty-writeups.html" target="_blank" class="resource-link">
+                    <span class="resource-icon">🏴‍☠️</span>
+                    <div class="resource-text">
+                        <h4>Pentester.Land</h4>
+                        <p>Massive collection of categorized writeups</p>
+                    </div>
+                </a>
+                <a href="https://hackerone.com/hacktivity" target="_blank" class="resource-link">
+                    <span class="resource-icon">🟢</span>
+                    <div class="resource-text">
+                        <h4>HackerOne Hacktivity</h4>
+                        <p>Recent disclosed reports on HackerOne</p>
+                    </div>
+                </a>
+                <a href="https://github.com/devanshbatham/Awesome-Bugbounty-Writeups" target="_blank"
+                    class="resource-link">
+                    <span class="resource-icon">📂</span>
+                    <div class="resource-text">
+                        <h4>Awesome Bug Bounty Writeups</h4>
+                        <p>GitHub collection of quality writeups</p>
+                    </div>
+                </a>
+                <a href="https://infosecwriteups.com" target="_blank" class="resource-link">
+                    <span class="resource-icon">📝</span>
+                    <div class="resource-text">
+                        <h4>InfoSec Writeups (Medium)</h4>
+                        <p>Community-driven security writeups</p>
+                    </div>
+                </a>
+                <a href="https://portswigger.net/research" target="_blank" class="resource-link">
+                    <span class="resource-icon">🔬</span>
+                    <div class="resource-text">
+                        <h4>PortSwigger Research</h4>
+                        <p>Advanced web security research</p>
+                    </div>
+                </a>
+                <a href="https://www.bugcrowd.com/resources/" target="_blank" class="resource-link">
+                    <span class="resource-icon">🔴</span>
+                    <div class="resource-text">
+                        <h4>Bugcrowd Resources</h4>
+                        <p>Educational security content</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Learn. Hunt. Earn. 💰</p>
+    </footer>
+
+    <script>
+        function filterWriteups() {
+            const vulnFilter = document.getElementById('vulnFilter').value;
+            const severityFilter = document.getElementById('severityFilter').value;
+            const searchQuery = document.getElementById('searchWriteups').value.toLowerCase();
+
+            document.querySelectorAll('.writeup-card').forEach(card => {
+                const vuln = card.dataset.vuln;
+                const severity = card.dataset.severity;
+                const text = card.textContent.toLowerCase();
+
+                const matchesVuln = !vulnFilter || vuln === vulnFilter;
+                const matchesSeverity = !severityFilter || severity === severityFilter;
+                const matchesSearch = !searchQuery || text.includes(searchQuery);
+
+                card.style.display = matchesVuln && matchesSeverity && matchesSearch ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+
+</html>

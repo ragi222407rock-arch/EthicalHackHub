@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Application Security - EthicalHackHub</title>
+    <meta name="description"
+        content="Learn web application security - XSS, SQL Injection, IDOR, CSRF, file upload vulnerabilities with testing methodology and bug bounty tips.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .web-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #1a2e1a 60%, #1a1a2e 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            position: relative;
+        }
+
+        .web-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='1' fill='%2300ff87' fill-opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .web-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #00ff87, #00e5ff, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .web-hero .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .web-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1), rgba(0, 229, 255, 0.1));
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .intro-box p {
+            color: #ccc;
+            line-height: 1.8;
+            margin: 0 0 1rem;
+        }
+
+        .intro-box p:last-child {
+            margin: 0;
+        }
+
+        .highlight-box {
+            background: rgba(0, 255, 135, 0.2);
+            color: #00ff87;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .why-item {
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #00e5ff;
+            font-weight: 500;
+        }
+
+        .section-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: rgba(0, 255, 135, 0.1);
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .section-header:hover {
+            background: rgba(0, 255, 135, 0.15);
+        }
+
+        .section-title {
+            color: #00ff87;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toggle-icon {
+            color: #666;
+            transition: transform 0.3s;
+        }
+
+        .section-card.open .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .section-card.open .section-content {
+            max-height: 5000px;
+        }
+
+        .section-body {
+            padding: 1.5rem;
+        }
+
+        .core-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .core-item {
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #a855f7;
+            font-weight: 500;
+        }
+
+        .vuln-card {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .vuln-header {
+            background: rgba(255, 107, 107, 0.1);
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .vuln-header:hover {
+            background: rgba(255, 107, 107, 0.15);
+        }
+
+        .vuln-title {
+            color: #ff6b6b;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .vuln-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .vuln-card.open .vuln-content {
+            max-height: 1000px;
+        }
+
+        .vuln-body {
+            padding: 1.25rem;
+        }
+
+        .info-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .info-box h4 {
+            color: #00e5ff;
+            margin: 0 0 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .info-box p {
+            color: #888;
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        .info-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .type-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .type-tag {
+            background: rgba(168, 85, 247, 0.2);
+            color: #a855f7;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .impact-box {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 8px;
+            padding: 0.75rem;
+        }
+
+        .impact-box h4 {
+            color: #ff4757;
+            margin: 0 0 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .impact-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+            font-size: 0.8rem;
+        }
+
+        .tip-box {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .tip-box h4 {
+            color: #00ff87;
+            margin: 0 0 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .tip-box p {
+            color: #aaa;
+            margin: 0;
+            font-size: 0.8rem;
+        }
+
+        .owasp-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .owasp-item {
+            background: rgba(254, 202, 87, 0.1);
+            border: 1px solid rgba(254, 202, 87, 0.3);
+            border-radius: 6px;
+            padding: 0.75rem;
+            color: #feca57;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .owasp-num {
+            background: rgba(254, 202, 87, 0.3);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .method-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .method-step {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .step-num {
+            background: linear-gradient(135deg, #00ff87, #00e5ff);
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .method-step span {
+            color: #aaa;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .tool-item {
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #00e5ff;
+            font-weight: 600;
+        }
+
+        .legal-box {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .legal-box h4 {
+            color: #00ff87;
+            margin: 0 0 0.75rem;
+        }
+
+        .legal-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+        }
+
+        .bb-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .bb-item {
+            background: rgba(254, 202, 87, 0.1);
+            border: 1px solid rgba(254, 202, 87, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #feca57;
+        }
+
+        .path-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .path-step {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .path-num {
+            background: linear-gradient(135deg, #a855f7, #00e5ff);
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .path-step span {
+            color: #aaa;
+        }
+
+        .final-note {
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1), rgba(0, 229, 255, 0.1));
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .final-note p {
+            color: #fff;
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        .final-note .highlight {
+            color: #00ff87;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .web-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="web-app-security.html" class="active">Web Security</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="web-hero">
+        <h1>🌐 Web Application Security</h1>
+        <p class="subtitle">OWASP Top 10, XSS, SQL Injection & More</p>
+    </section>
+
+    <div class="web-container">
+        <!-- Introduction -->
+        <div class="intro-box">
+            <p>🔐 <strong>What is Web Application Security?</strong></p>
+            <p>Web Application Security focuses on protecting websites and web apps from attacks that exploit
+                application-level weaknesses such as poor input validation, broken authentication, and insecure logic.
+            </p>
+            <div class="highlight-box">🐞 Most bug bounty findings come from web application vulnerabilities!</div>
+        </div>
+
+        <!-- Why Important -->
+        <h3 style="color: #fff; margin-bottom: 1rem;">🧠 Why Web App Security is Important?</h3>
+        <div class="why-grid">
+            <div class="why-item">✔ Protects User Data</div>
+            <div class="why-item">✔ Prevents Account Takeover</div>
+            <div class="why-item">✔ Reduces Business Risk</div>
+            <div class="why-item">✔ Core Skill for Bug Bounty</div>
+        </div>
+
+        <!-- Core Areas -->
+        <div class="section-card open" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🧩 Core Areas of Web Application Security</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="core-grid">
+                        <div class="core-item">Input Validation</div>
+                        <div class="core-item">Authentication & Authorization</div>
+                        <div class="core-item">Session Management</div>
+                        <div class="core-item">Secure Data Handling</div>
+                        <div class="core-item">Error Handling & Logging</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OWASP Reference -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🔟 OWASP Top 10 (Foundation)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <p style="color: #888; margin-bottom: 1rem;">OWASP Top 10 defines the most critical web security
+                        risks:</p>
+                    <div class="owasp-list">
+                        <div class="owasp-item"><span class="owasp-num">1</span> Broken Access Control</div>
+                        <div class="owasp-item"><span class="owasp-num">2</span> Cryptographic Failures</div>
+                        <div class="owasp-item"><span class="owasp-num">3</span> Injection</div>
+                        <div class="owasp-item"><span class="owasp-num">4</span> Insecure Design</div>
+                        <div class="owasp-item"><span class="owasp-num">5</span> Security Misconfiguration</div>
+                        <div class="owasp-item"><span class="owasp-num">6</span> Vulnerable Components</div>
+                        <div class="owasp-item"><span class="owasp-num">7</span> Authentication Failures</div>
+                        <div class="owasp-item"><span class="owasp-num">8</span> Integrity Failures</div>
+                        <div class="owasp-item"><span class="owasp-num">9</span> Logging & Monitoring Failures</div>
+                        <div class="owasp-item"><span class="owasp-num">10</span> SSRF</div>
+                    </div>
+                    <p style="color: #00ff87; margin-top: 1rem; text-align: center;">👉 Mastering these covers major
+                        real-world attacks!</p>
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <a href="owasp-top10.html" style="color: #00e5ff; text-decoration: underline;">📖 Learn OWASP
+                            Top 10 in Detail →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Vulnerabilities -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">💥 Key Web Vulnerabilities Explained</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <!-- XSS -->
+                    <div class="vuln-card open" onclick="event.stopPropagation(); toggleVuln(this)">
+                        <div class="vuln-header">
+                            <span class="vuln-title">🔴 Cross-Site Scripting (XSS)</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="vuln-content">
+                            <div class="vuln-body">
+                                <div class="info-box">
+                                    <h4>What is it?</h4>
+                                    <p>Attacker injects malicious JavaScript into a trusted website.</p>
+                                </div>
+                                <div class="info-box">
+                                    <h4>Types:</h4>
+                                    <div class="type-tags">
+                                        <span class="type-tag">Stored XSS</span>
+                                        <span class="type-tag">Reflected XSS</span>
+                                        <span class="type-tag">DOM-based XSS</span>
+                                    </div>
+                                </div>
+                                <div class="impact-box">
+                                    <h4>💥 Impact:</h4>
+                                    <ul>
+                                        <li>Session hijacking</li>
+                                        <li>Account takeover</li>
+                                        <li>Malware distribution</li>
+                                    </ul>
+                                </div>
+                                <div class="tip-box">
+                                    <h4>🎯 Bug Bounty Tip:</h4>
+                                    <p>Test all input fields & URL parameters with payloads like
+                                        &lt;script&gt;alert(1)&lt;/script&gt;</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SQL Injection -->
+                    <div class="vuln-card" onclick="event.stopPropagation(); toggleVuln(this)">
+                        <div class="vuln-header">
+                            <span class="vuln-title">🔴 SQL Injection (SQLi)</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="vuln-content">
+                            <div class="vuln-body">
+                                <div class="info-box">
+                                    <h4>What is it?</h4>
+                                    <p>Malicious SQL queries manipulate the database through user input.</p>
+                                </div>
+                                <div class="info-box">
+                                    <h4>Types:</h4>
+                                    <div class="type-tags">
+                                        <span class="type-tag">Error-based</span>
+                                        <span class="type-tag">Union-based</span>
+                                        <span class="type-tag">Blind SQLi</span>
+                                        <span class="type-tag">Time-based</span>
+                                    </div>
+                                </div>
+                                <div class="impact-box">
+                                    <h4>💥 Impact:</h4>
+                                    <ul>
+                                        <li>Database leak</li>
+                                        <li>Full application compromise</li>
+                                        <li>Data manipulation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- IDOR -->
+                    <div class="vuln-card" onclick="event.stopPropagation(); toggleVuln(this)">
+                        <div class="vuln-header">
+                            <span class="vuln-title">🔴 Insecure Direct Object Reference (IDOR)</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="vuln-content">
+                            <div class="vuln-body">
+                                <div class="info-box">
+                                    <h4>What is it?</h4>
+                                    <p>Accessing unauthorized data by changing IDs in URLs or requests.</p>
+                                </div>
+                                <div class="impact-box">
+                                    <h4>💥 Impact:</h4>
+                                    <ul>
+                                        <li>Data exposure</li>
+                                        <li>Privacy violation</li>
+                                        <li>Unauthorized actions</li>
+                                    </ul>
+                                </div>
+                                <div class="tip-box">
+                                    <h4>🎯 Bug Bounty Tip:</h4>
+                                    <p>Try changing user_id, order_id, file_id values in URLs and API requests.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CSRF -->
+                    <div class="vuln-card" onclick="event.stopPropagation(); toggleVuln(this)">
+                        <div class="vuln-header">
+                            <span class="vuln-title">🔴 Cross-Site Request Forgery (CSRF)</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="vuln-content">
+                            <div class="vuln-body">
+                                <div class="info-box">
+                                    <h4>What is it?</h4>
+                                    <p>User unknowingly performs actions on a site where they're authenticated.</p>
+                                </div>
+                                <div class="impact-box">
+                                    <h4>💥 Impact:</h4>
+                                    <ul>
+                                        <li>Unauthorized transactions</li>
+                                        <li>Account changes</li>
+                                        <li>Password reset</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- File Upload -->
+                    <div class="vuln-card" onclick="event.stopPropagation(); toggleVuln(this)">
+                        <div class="vuln-header">
+                            <span class="vuln-title">🔴 File Upload Vulnerabilities</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="vuln-content">
+                            <div class="vuln-body">
+                                <div class="info-box">
+                                    <h4>What is it?</h4>
+                                    <p>Improper validation of uploaded files allows malicious uploads.</p>
+                                </div>
+                                <div class="impact-box">
+                                    <h4>💥 Impact:</h4>
+                                    <ul>
+                                        <li>Remote code execution</li>
+                                        <li>Web shell access</li>
+                                        <li>Server compromise</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Auth Issues -->
+                    <div class="vuln-card" onclick="event.stopPropagation(); toggleVuln(this)">
+                        <div class="vuln-header">
+                            <span class="vuln-title">🔴 Authentication & Session Issues</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="vuln-content">
+                            <div class="vuln-body">
+                                <div class="info-box">
+                                    <h4>Examples:</h4>
+                                    <div class="type-tags">
+                                        <span class="type-tag">Weak Passwords</span>
+                                        <span class="type-tag">No MFA</span>
+                                        <span class="type-tag">Session Fixation</span>
+                                        <span class="type-tag">Insecure Cookies</span>
+                                    </div>
+                                </div>
+                                <div class="impact-box">
+                                    <h4>💥 Impact:</h4>
+                                    <ul>
+                                        <li>Account takeover</li>
+                                        <li>Session hijacking</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testing Methodology -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🧪 Web Application Testing Methodology</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="method-steps">
+                        <div class="method-step">
+                            <div class="step-num">1</div>
+                            <span>Understand application logic & functionality</span>
+                        </div>
+                        <div class="method-step">
+                            <div class="step-num">2</div>
+                            <span>Map all endpoints & parameters</span>
+                        </div>
+                        <div class="method-step">
+                            <div class="step-num">3</div>
+                            <span>Test authentication & access control</span>
+                        </div>
+                        <div class="method-step">
+                            <div class="step-num">4</div>
+                            <span>Validate all user inputs</span>
+                        </div>
+                        <div class="method-step">
+                            <div class="step-num">5</div>
+                            <span>Check file handling & uploads</span>
+                        </div>
+                        <div class="method-step">
+                            <div class="step-num">6</div>
+                            <span>Analyze server responses & errors</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🧰 Common Web Security Tools</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="tools-grid">
+                        <div class="tool-item">🔧 Burp Suite</div>
+                        <div class="tool-item">🔧 OWASP ZAP</div>
+                        <div class="tool-item">🔧 Nmap</div>
+                        <div class="tool-item">🔧 FFUF</div>
+                        <div class="tool-item">🔧 SQLmap*</div>
+                    </div>
+                    <p style="color: #ff6b6b; margin-top: 1rem; font-size: 0.85rem; text-align: center;">* Use SQLmap
+                        only on authorized targets!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legal -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">⚖️ Legal & Ethical Guidelines</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="legal-box">
+                        <h4>⚖️ Always Follow These Rules:</h4>
+                        <ul>
+                            <li>✔ Test only authorized applications</li>
+                            <li>✔ Stay within defined scope</li>
+                            <li>✔ No data destruction or theft</li>
+                            <li>✔ Practice responsible disclosure</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bug Bounty -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🐞 Web Security in Bug Bounty</h3>
+        <div class="bb-grid">
+            <div class="bb-item">✔ Highest Acceptance Rate</div>
+            <div class="bb-item">✔ High Severity Bugs</div>
+            <div class="bb-item">✔ Beginner Friendly</div>
+            <div class="bb-item">✔ Real-World Impact</div>
+        </div>
+
+        <!-- Learning Path -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🚀 Learning Path (Recommended)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="path-steps">
+                        <div class="path-step">
+                            <div class="path-num">1</div>
+                            <span>Learn web fundamentals (HTML, HTTP, JavaScript)</span>
+                        </div>
+                        <div class="path-step">
+                            <div class="path-num">2</div>
+                            <span>Study OWASP Top 10 in depth</span>
+                        </div>
+                        <div class="path-step">
+                            <div class="path-num">3</div>
+                            <span>Develop manual testing mindset</span>
+                        </div>
+                        <div class="path-step">
+                            <div class="path-num">4</div>
+                            <span>Practice on labs (PortSwigger, DVWA, TryHackMe)</span>
+                        </div>
+                        <div class="path-step">
+                            <div class="path-num">5</div>
+                            <span>Join bug bounty programs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Note -->
+        <div class="final-note">
+            <p>📌 <span class="highlight">Strong Web App Security Skills</span> =</p>
+            <p style="font-size: 1.5rem; margin-top: 0.5rem;"><span class="highlight">Higher Bug Bounty Success
+                    Rate</span></p>
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Secure the Web! 🌐</p>
+    </footer>
+
+    <script>
+        function toggleSection(section) {
+            if (event.target.tagName === 'A') return;
+            section.classList.toggle('open');
+        }
+
+        function toggleVuln(card) {
+            card.classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OWASP Top 10 Vulnerabilities - EthicalHackHub</title>
+    <meta name="description"
+        content="Learn OWASP Top 10 web application security risks - Broken Access Control, Injection, SSRF, and more with examples and bug bounty tips.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .owasp-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #2e1a1a 60%, #1a1a2e 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            position: relative;
+        }
+
+        .owasp-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5L55 30L30 55L5 30z' fill='%23ff6b6b' fill-opacity='0.02'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .owasp-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #ff6b6b, #feca57, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .owasp-hero .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .owasp-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(254, 202, 87, 0.1));
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .intro-box p {
+            color: #ccc;
+            line-height: 1.8;
+            margin: 0 0 1rem;
+        }
+
+        .intro-box p:last-child {
+            margin: 0;
+        }
+
+        .stats-highlight {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .why-item {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #00ff87;
+            font-weight: 500;
+        }
+
+        .vuln-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .vuln-header {
+            background: rgba(255, 107, 107, 0.1);
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .vuln-header:hover {
+            background: rgba(255, 107, 107, 0.15);
+        }
+
+        .vuln-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .vuln-num {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: #000;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .vuln-name {
+            color: #ff6b6b;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .severity-badge {
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .severity-badge.critical {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+        }
+
+        .severity-badge.high {
+            background: rgba(255, 165, 2, 0.2);
+            color: #ffa502;
+        }
+
+        .severity-badge.medium {
+            background: rgba(254, 202, 87, 0.2);
+            color: #feca57;
+        }
+
+        .toggle-icon {
+            color: #666;
+            transition: transform 0.3s;
+        }
+
+        .vuln-card.open .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .vuln-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .vuln-card.open .vuln-content {
+            max-height: 2000px;
+        }
+
+        .vuln-body {
+            padding: 1.5rem;
+        }
+
+        .info-section {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-section h4 {
+            color: #00e5ff;
+            margin: 0 0 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .info-section p {
+            color: #888;
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .info-section ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .info-section li {
+            margin-bottom: 0.25rem;
+        }
+
+        .example-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .example-tag {
+            background: rgba(168, 85, 247, 0.2);
+            color: #a855f7;
+            padding: 0.375rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .impact-box {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .impact-box h4 {
+            color: #ff4757;
+            margin: 0 0 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .impact-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+
+        .tip-box {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .tip-box h4 {
+            color: #00ff87;
+            margin: 0 0 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .tip-box p {
+            color: #aaa;
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+
+        .summary-table th,
+        .summary-table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #333;
+        }
+
+        .summary-table th {
+            background: rgba(255, 107, 107, 0.1);
+            color: #ff6b6b;
+        }
+
+        .summary-table td {
+            color: #aaa;
+        }
+
+        .summary-table tr:hover {
+            background: rgba(255, 107, 107, 0.05);
+        }
+
+        .bb-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .bb-item {
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #00e5ff;
+        }
+
+        .practice-box {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .practice-box h3 {
+            color: #feca57;
+            margin: 0 0 1rem;
+        }
+
+        .practice-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .practice-item {
+            background: rgba(254, 202, 87, 0.2);
+            color: #feca57;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .legal-box {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .legal-box h4 {
+            color: #00ff87;
+            margin: 0 0 0.75rem;
+        }
+
+        .legal-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+        }
+
+        .path-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .path-step {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .path-num {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .path-step span {
+            color: #aaa;
+        }
+
+        .final-note {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(254, 202, 87, 0.1));
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .final-note p {
+            color: #fff;
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        .final-note .highlight {
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .owasp-hero h1 {
+                font-size: 2rem;
+            }
+
+            .vuln-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="owasp-top10.html" class="active">OWASP</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="owasp-hero">
+        <h1>🔟 OWASP Top 10 Vulnerabilities</h1>
+        <p class="subtitle">Most Critical Web Application Security Risks</p>
+    </section>
+
+    <div class="owasp-container">
+        <!-- Introduction -->
+        <div class="intro-box">
+            <p>📌 <strong>What is OWASP Top 10?</strong></p>
+            <p>OWASP Top 10 is a globally recognized list that identifies the most critical web application security
+                risks. It serves as a foundation framework for developers, testers, and bug bounty hunters.</p>
+            <div class="stats-highlight">⚠️ Almost 80% of real-world bugs fall under OWASP Top 10!</div>
+        </div>
+
+        <!-- Why Important -->
+        <h3 style="color: #fff; margin-bottom: 1rem;">🧠 Why OWASP Top 10 is Important?</h3>
+        <div class="why-grid">
+            <div class="why-item">✔ Industry Standard</div>
+            <div class="why-item">✔ Bug Bounty Must-Know</div>
+            <div class="why-item">✔ Real-World Impact</div>
+            <div class="why-item">✔ Interview Friendly</div>
+        </div>
+
+        <!-- Vulnerability Cards -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🔐 OWASP Top 10 (Latest Version)</h3>
+
+        <!-- 1. Broken Access Control -->
+        <div class="vuln-card open" onclick="toggleVuln(this)">
+            <div class="vuln-header">
+                <div class="vuln-title">
+                    <div class="vuln-num">1</div>
+                    <span class="vuln-name">Broken Access Control</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span class="severity-badge critical">Critical</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <div class="vuln-content">
+                <div class="vuln-body">
+                    <div class="info-section">
+                        <h4>🔍 What is it?</h4>
+                        <p>When users can access resources or perform actions they shouldn't be authorized to do.</p>
+                    </div>
+                    <div class="info-section">
+                        <h4>📋 Examples</h4>
+                        <div class="example-list">
+                            <span class="example-tag">IDOR</span>
+                            <span class="example-tag">Admin Panel Access</span>
+                            <span class="example-tag">URL Parameter Manipulation</span>
+                            <span class="example-tag">Privilege Escalation</span>
+                        </div>
+                    </div>
+                    <div class="impact-box">
+                        <h4>💥 Impact</h4>
+                        <ul>
+                            <li>Account takeover</li>
+                            <li>Data exposure</li>
+                            <li>Unauthorized actions</li>
+                        </ul>
+                    </div>
+                    <div class="tip-box">
+                        <h4>🎯 Bug Bounty Tip</h4>
+                        <p>Check role-based access controls & object IDs. Try accessing /admin, /api/users/OTHER_ID,
+                            etc.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Cryptographic Failures -->
+        <div class="vuln-card" onclick="toggleVuln(this)">
+            <div class="vuln-header">
+                <div class="vuln-title">
+                    <div class="vuln-num">2</div>
+                    <span class="vuln-name">Cryptographic Failures</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span class="severity-badge high">High</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <div class="vuln-content">
+                <div class="vuln-body">
+                    <div class="info-section">
+                        <h4>🔍 What is it?</h4>
+                        <p>Weak or broken encryption that fails to protect sensitive data.</p>
+                    </div>
+                    <div class="info-section">
+                        <h4>📋 Examples</h4>
+                        <div class="example-list">
+                            <span class="example-tag">MD5 / SHA-1</span>
+                            <span class="example-tag">Hardcoded Keys</span>
+                            <span class="example-tag">HTTP instead of HTTPS</span>
+                            <span class="example-tag">Weak TLS</span>
+                        </div>
+                    </div>
+                    <div class="impact-box">
+                        <h4>💥 Impact</h4>
+                        <ul>
+                            <li>Data leakage</li>
+                            <li>Password compromise</li>
+                            <li>Man-in-the-middle attacks</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Injection -->
+        <div class="vuln-card" onclick="toggleVuln(this)">
+            <div class="vuln-header">
+                <div class="vuln-title">
+                    <div class="vuln-num">3</div>
+                    <span class="vuln-name">Injection</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span class="severity-badge critical">Critical</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <div class="vuln-content">
+                <div class="vuln-body">
+                    <div class="info-section">
+                        <h4>🔍 What is it?</h4>
+                        <p>Untrusted input directly sent to an interpreter without proper sanitization.</p>
+                    </div>
+                    <div class="info-section">
+                        <h4>📋 Examples</h4>
+                        <div class="example-list">
+                            <span class="example-tag">SQL Injection</span>
+                            <span class="example-tag">Command Injection</span>
+                            <span class="example-tag">LDAP Injection</span>
+                            <span class="example-tag">XSS</span>
+                        </div>
+                    </div>
+                    <div class="impact-box">
+                        <h4>💥 Impact</h4>
+                        <ul>
+                            <li>Database dump</li>
+                            <li>Server compromise</li>
+                            <li>Complete system takeover</li>
+                        </ul>
+                    </div>
+                    <div class="tip-box">
+                        <h4>🎯 Bug Bounty Tip</h4>
+                        <p>Test all input fields with special characters: ' " ; | ` $() etc.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Insecure Design -->
+        <div class="vuln-card" onclick="toggleVuln(this)">
+            <div class="vuln-header">
+                <div class="vuln-title">
+                    <div class="vuln-num">4</div>
+                    <span class="vuln-name">Insecure Design</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span class="severity-badge high">High</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <div class="vuln-content">
+                <div class="vuln-body">
+                    <div class="info-section">
+                        <h4>🔍 What is it?</h4>
+                        <p>Application logic itself is inherently insecure from the design phase.</p>
+                    </div>
+                    <div class="info-section">
+                        <h4>📋 Examples</h4>
+                        <div class="example-list">
+                            <span class="example-tag">No Rate Limiting</span>
+                            <span class="example-tag">No Abuse Prevention</span>
+                            <span class="example-tag">Missing Validations</span>
+                            <span class="example-tag">Business Logic Flaws</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Security Misconfiguration -->
+        <div class="vuln-card" onclick="toggleVuln(this)">
+            <div class="vuln-header">
+                <div class="vuln-title">
+                    <div class="vuln-num">5</div>
+                    <span class="vuln-name">Security Misconfiguration</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span class="severity-badge medium">Medium</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <div class="vuln-content">
+                <div class="vuln-body">
+                    <div class="info-section">
+                        <h4>🔍 What is it?</h4>
+                        <p>Wrong or default configurations left in production.</p>
+                    </div>
+                    <div class="info-section">
+                        <h4>📋 Examples</h4>
+                        <div class="example-list">
+                            <span class="example-tag">Debug Mode ON</span>
+                            <span class="example-tag">Open Directories</span>
+                            <span class="example-tag">Default Credentials</span>
+                            <span class="example-tag">Verbose Errors</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Vulnerable Components -->
+        <div class="vuln-card" onclick="toggleVuln(this)">
+            <div class="vuln-header">
+                <div class="vuln-title">
+                    <div class="vuln-num">6</div>
+                    <span class="vuln-name">Vulnerable & Outdated Components</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span class="severity-badge high">High</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <div class="vuln-content">
+                <div class="vuln-body">
+                    <div class="info-section">
+                        <h4>🔍 What is it?</h4>
+                        <p>Using old libraries, frameworks, or dependencies with known vulnerabilities.</p>
+                    </div>
+                    <div class="info-section">
+                        <h4>📋 Examples</h4>
+                        <div class="example-list">
+                            <span class="example-tag">Old WordPress Plugins</span>
+                            <span class="example-tag">Vulnerable JS Libraries</span>
+                            <span class="example-tag">Unpatched Software</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Auth Failures -->
+        <div class="vuln-card" onclick="toggleVuln(this)">
+            <div class="vuln-header">
+                <div class="vuln-title">
+                    <div class="vuln-num">7</div>
+                    <span class="vuln-name">Identification & Authentication Failures</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span class="severity-badge high">High</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <div class="vuln-content">
+                <div class="vuln-body">
+                    <div class="info-section">
+                        <h4>🔍 What is it?</h4>
+                        <p>Weak login mechanisms and session handling issues.</p>
+                    </div>
+                    <div class="info-section">
+                        <h4>📋 Examples</h4>
+                        <div class="example-list">
+                            <span class="example-tag">No MFA</span>
+                            <span class="example-tag">Weak Passwords Allowed</span>
+                            <span class="example-tag">Session Fixation</span>
+                            <span class="example-tag">Credential Stuffing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Integrity Failures -->
+        <div class="vuln-card" onclick="toggleVuln(this)">
+            <div class="vuln-header">
+                <div class="vuln-title">
+                    <div class="vuln-num">8</div>
+                    <span class="vuln-name">Software & Data Integrity Failures</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span class="severity-badge medium">Medium</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <div class="vuln-content">
+                <div class="vuln-body">
+                    <div class="info-section">
+                        <h4>🔍 What is it?</h4>
+                        <p>Compromised trusted updates or data without integrity checks.</p>
+                    </div>
+                    <div class="info-section">
+                        <h4>📋 Examples</h4>
+                        <div class="example-list">
+                            <span class="example-tag">Insecure CI/CD</span>
+                            <span class="example-tag">Unsigned Updates</span>
+                            <span class="example-tag">Dependency Tampering</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. Logging Failures -->
+        <div class="vuln-card" onclick="toggleVuln(this)">
+            <div class="vuln-header">
+                <div class="vuln-title">
+                    <div class="vuln-num">9</div>
+                    <span class="vuln-name">Security Logging & Monitoring Failures</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span class="severity-badge medium">Medium</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <div class="vuln-content">
+                <div class="vuln-body">
+                    <div class="info-section">
+                        <h4>🔍 What is it?</h4>
+                        <p>Inability to detect attacks due to missing or inadequate logging.</p>
+                    </div>
+                    <div class="info-section">
+                        <h4>📋 Examples</h4>
+                        <div class="example-list">
+                            <span class="example-tag">No Alerting</span>
+                            <span class="example-tag">No Audit Logs</span>
+                            <span class="example-tag">Silent Failures</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. SSRF -->
+        <div class="vuln-card" onclick="toggleVuln(this)">
+            <div class="vuln-header">
+                <div class="vuln-title">
+                    <div class="vuln-num">10</div>
+                    <span class="vuln-name">Server-Side Request Forgery (SSRF)</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span class="severity-badge high">High</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+            </div>
+            <div class="vuln-content">
+                <div class="vuln-body">
+                    <div class="info-section">
+                        <h4>🔍 What is it?</h4>
+                        <p>Making the server send requests to attacker-controlled destinations.</p>
+                    </div>
+                    <div class="info-section">
+                        <h4>📋 Examples</h4>
+                        <div class="example-list">
+                            <span class="example-tag">Internal Service Access</span>
+                            <span class="example-tag">Cloud Metadata Leak</span>
+                            <span class="example-tag">Port Scanning</span>
+                        </div>
+                    </div>
+                    <div class="tip-box">
+                        <h4>🎯 Bug Bounty Tip</h4>
+                        <p>Look for URL parameters, image fetchers, webhooks. Try http://169.254.169.254 for cloud
+                            metadata.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Table -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">📊 OWASP Top 10 – Quick Reference</h3>
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Vulnerability</th>
+                    <th>Severity</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Broken Access Control</td>
+                    <td><span class="severity-badge critical">Critical</span></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Cryptographic Failures</td>
+                    <td><span class="severity-badge high">High</span></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Injection</td>
+                    <td><span class="severity-badge critical">Critical</span></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Insecure Design</td>
+                    <td><span class="severity-badge high">High</span></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Security Misconfiguration</td>
+                    <td><span class="severity-badge medium">Medium</span></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Vulnerable Components</td>
+                    <td><span class="severity-badge high">High</span></td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Auth Failures</td>
+                    <td><span class="severity-badge high">High</span></td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Integrity Failures</td>
+                    <td><span class="severity-badge medium">Medium</span></td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>Logging Failures</td>
+                    <td><span class="severity-badge medium">Medium</span></td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>SSRF</td>
+                    <td><span class="severity-badge high">High</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Bug Bounty Section -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🐞 OWASP Top 10 in Bug Bounty</h3>
+        <div class="bb-benefits">
+            <div class="bb-item">✔ Most Reported Bugs</div>
+            <div class="bb-item">✔ High Payout Potential</div>
+            <div class="bb-item">✔ Easier for Beginners</div>
+            <div class="bb-item">✔ Accepted by Platforms</div>
+        </div>
+
+        <!-- Practice -->
+        <div class="practice-box">
+            <h3>🧪 Practice Recommendation</h3>
+            <p style="color: #888; margin-bottom: 1rem;">Start with these high-impact vulnerabilities:</p>
+            <div class="practice-list">
+                <span class="practice-item">Broken Access Control</span>
+                <span class="practice-item">XSS</span>
+                <span class="practice-item">IDOR</span>
+                <span class="practice-item">SQL Injection</span>
+            </div>
+            <p style="color: #ff6b6b; margin-top: 1rem; font-weight: 500;">⚠️ Practice on legal labs only!</p>
+        </div>
+
+        <!-- Legal -->
+        <div class="legal-box">
+            <h4>⚖️ Legal Reminder</h4>
+            <ul>
+                <li>✔ Test only in defined scope</li>
+                <li>✔ Written permission required</li>
+                <li>✔ Responsible disclosure always</li>
+            </ul>
+        </div>
+
+        <!-- Learning Path -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🚀 Learning Path</h3>
+        <div class="path-steps">
+            <div class="path-step">
+                <div class="path-num">1</div>
+                <span>Understand each vulnerability in depth</span>
+            </div>
+            <div class="path-step">
+                <div class="path-num">2</div>
+                <span>Practice in labs (DVWA, PortSwigger, TryHackMe)</span>
+            </div>
+            <div class="path-step">
+                <div class="path-num">3</div>
+                <span>Test real programs (within scope)</span>
+            </div>
+            <div class="path-step">
+                <div class="path-num">4</div>
+                <span>Write professional vulnerability reports</span>
+            </div>
+        </div>
+
+        <!-- Final Note -->
+        <div class="final-note">
+            <p>📌 <span class="highlight">Master OWASP Top 10</span> = Strong Bug Bounty Foundation</p>
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Hunt Responsibly! 🔟</p>
+    </footer>
+
+    <script>
+        function toggleVuln(card) {
+            if (event.target.tagName === 'A') return;
+            card.classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>

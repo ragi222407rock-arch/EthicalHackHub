@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cloud Security Interview Questions & Answers - Fresher to Advanced">
+    <title>Cloud Security Interview Questions - EthicalHackHub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .questions-hero {
+            padding: 10rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.1) 0%, rgba(30, 136, 229, 0.05) 100%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(33, 150, 243, 0.1);
+            border: 1px solid rgba(33, 150, 243, 0.3);
+            border-radius: 2rem;
+            color: #2196f3;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #2196f3, #1e88e5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            color: var(--color-text-secondary);
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 4rem 0 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2196f3;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .qa-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .qa-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #2196f3;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .qa-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(33, 150, 243, 0.15);
+        }
+
+        .question {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .question-number {
+            color: #2196f3;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .answer-label {
+            color: #2196f3;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .answer {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .answer ul {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .answer li {
+            margin: 0.5rem 0;
+        }
+
+        .answer strong {
+            color: var(--color-text-primary);
+        }
+
+        .comparison-grid {
+            background: rgba(33, 150, 243, 0.05);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .comparison-item {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comparison-item:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-label {
+            color: #2196f3;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .comparison-value {
+            color: var(--color-text-secondary);
+        }
+
+        .cloud-models {
+            background: rgba(33, 150, 243, 0.1);
+            border-left: 3px solid #2196f3;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .cloud-models ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .cloud-models li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .providers-box {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 3px solid #4caf50;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .providers-box ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .providers-box li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .security-measures {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 3px solid #ffc107;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .security-measures ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .security-measures li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .threats-box {
+            background: rgba(244, 67, 54, 0.1);
+            border-left: 3px solid #f44336;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .threats-box ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .threats-box li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .scenario-card {
+            background: linear-gradient(135deg, rgba(156, 39, 176, 0.1), rgba(103, 58, 183, 0.05));
+            border: 2px solid rgba(156, 39, 176, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .scenario-question {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #9c27b0;
+            margin-bottom: 1.5rem;
+        }
+
+        .incident-steps {
+            background: rgba(255, 152, 0, 0.1);
+            border-left: 3px solid #ff9800;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .incident-steps ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .incident-steps li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1), rgba(0, 229, 255, 0.05));
+            border: 2px solid rgba(0, 255, 135, 0.3);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .tips-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent-green);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            padding: 0.75rem 0;
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .tips-list li::before {
+            content: '✔';
+            color: var(--color-accent-green);
+            font-weight: 700;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(33, 150, 243, 0.2);
+            border-radius: 0.5rem;
+            color: #2196f3;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .level-badge.intermediate {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+        }
+
+        .level-badge.advanced {
+            background: rgba(156, 39, 176, 0.2);
+            color: #9c27b0;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .question {
+                font-size: 1.2rem;
+            }
+
+            .comparison-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../learn.html" class="nav-link">Learn</a>
+                <a href="../roadmaps.html" class="nav-link">Roadmaps</a>
+                <a href="../dashboard.html" class="nav-link active">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='../login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="questions-hero">
+        <div class="container">
+            <div class="hero-badge">☁️ AWS / AZURE / GCP / DEVSECOPS</div>
+            <h1 class="hero-title">Cloud Security Interview Questions</h1>
+            <p class="hero-subtitle">
+                Fresher → intermediate → advanced → real-world scenario based. Exactly what interviewers ask for Cloud
+                Security Engineer, SOC Cloud, DevSecOps, and Pentest-Cloud roles.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <!-- Basic Level -->
+            <div class="section-header">
+                <span class="level-badge">BASIC LEVEL (FOUNDATION)</span>
+                <h2 class="section-title">🔰 Cloud Computing Fundamentals</h2>
+                <p class="section-desc">Essential cloud security concepts</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 1 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣</span>
+                        <span>What is Cloud Computing?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Delivery of computing services (servers, storage, databases, networking) over the internet.
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣</span>
+                        <span>Types of Cloud Deployment Models?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="cloud-models">
+                            <ul>
+                                <li>Public Cloud</li>
+                                <li>Private Cloud</li>
+                                <li>Hybrid Cloud</li>
+                                <li>Multi-Cloud</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣</span>
+                        <span>Cloud Service Models?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="cloud-models">
+                            <ul>
+                                <li>IaaS (Infrastructure as a Service)</li>
+                                <li>PaaS (Platform as a Service)</li>
+                                <li>SaaS (Software as a Service)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">4️⃣</span>
+                        <span>What is Cloud Security?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Practices to protect cloud environments, data, and applications.
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">5️⃣</span>
+                        <span>What is Shared Responsibility Model?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Security responsibilities are shared between cloud provider and customer.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cloud Provider Basics -->
+            <div class="section-header">
+                <span class="level-badge">CLOUD PROVIDER BASICS</span>
+                <h2 class="section-title">🟡 Cloud Provider Basics</h2>
+                <p class="section-desc">Understanding major cloud platforms</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 6 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">6️⃣</span>
+                        <span>Main Cloud Providers?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="providers-box">
+                            <ul>
+                                <li>AWS</li>
+                                <li>Azure</li>
+                                <li>Google Cloud (GCP)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">7️⃣</span>
+                        <span>Who is Responsible for What in AWS?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <div class="comparison-label">AWS:</div>
+                                <div class="comparison-value">Physical infrastructure</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Customer:</div>
+                                <div class="comparison-value">OS, applications, data, IAM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">8️⃣</span>
+                        <span>What is IAM?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Identity and Access Management controls who can access cloud resources.
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">9️⃣</span>
+                        <span>What is Least Privilege?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Giving minimum permissions required to perform tasks.
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">🔟</span>
+                        <span>What is MFA?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Multi-Factor Authentication adds extra security.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Network Security -->
+            <div class="section-header">
+                <span class="level-badge intermediate">NETWORK SECURITY</span>
+                <h2 class="section-title">🟢 Network Security in Cloud</h2>
+                <p class="section-desc">Protecting cloud networks</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 11 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣1️⃣</span>
+                        <span>What is VPC?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Virtual Private Cloud — isolated cloud network.
+                    </div>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣2️⃣</span>
+                        <span>What are Security Groups?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Stateful firewall rules for instances.
+                    </div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣3️⃣</span>
+                        <span>NACL vs Security Group?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <div class="comparison-label">NACL:</div>
+                                <div class="comparison-value">Stateless</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Security Group:</div>
+                                <div class="comparison-value">Stateful</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣4️⃣</span>
+                        <span>What is Public vs Private Subnet?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-grid">
+                            <div class="comparison-item">
+                                <div class="comparison-label">Public:</div>
+                                <div class="comparison-value">Internet-accessible</div>
+                            </div>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Private:</div>
+                                <div class="comparison-value">Internal-only</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Security -->
+            <div class="section-header">
+                <h2 class="section-title">🔵 Data Security</h2>
+                <p class="section-desc">Protecting data in the cloud</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 15 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣5️⃣</span>
+                        <span>How is Data Protected in Cloud?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="security-measures">
+                            <ul>
+                                <li>Encryption at rest</li>
+                                <li>Encryption in transit</li>
+                                <li>Key management</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 16 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣6️⃣</span>
+                        <span>What is KMS?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Key Management Service for encryption keys.
+                    </div>
+                </div>
+
+                <!-- Question 17 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣7️⃣</span>
+                        <span>What is Bucket Misconfiguration?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Publicly accessible storage due to improper permissions.
+                    </div>
+                </div>
+
+                <!-- Question 18 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣8️⃣</span>
+                        <span>How to Secure Cloud Storage?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="security-measures">
+                            <ul>
+                                <li>Private buckets</li>
+                                <li>IAM policies</li>
+                                <li>Logging enabled</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application & Container Security -->
+            <div class="section-header">
+                <h2 class="section-title">🟣 Application & Container Security</h2>
+                <p class="section-desc">Securing cloud applications and containers</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 19 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣9️⃣</span>
+                        <span>What is WAF?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Web Application Firewall protecting apps from attacks.
+                    </div>
+                </div>
+
+                <!-- Question 20 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣0️⃣</span>
+                        <span>What is Serverless Security?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Securing functions like AWS Lambda.
+                    </div>
+                </div>
+
+                <!-- Question 21 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣1️⃣</span>
+                        <span>What are Containers?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Lightweight application environments.
+                    </div>
+                </div>
+
+                <!-- Question 22 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣2️⃣</span>
+                        <span>What is Kubernetes Security?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Securing pods, nodes, RBAC, and secrets.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Threats & Attacks -->
+            <div class="section-header">
+                <span class="level-badge advanced">THREATS & ATTACKS</span>
+                <h2 class="section-title">🔴 Threats & Attacks (Interview Favorite)</h2>
+                <p class="section-desc">Common cloud security threats</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 23 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣3️⃣</span>
+                        <span>What are Common Cloud Attacks?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="threats-box">
+                            <ul>
+                                <li>Credential compromise</li>
+                                <li>Misconfigured storage</li>
+                                <li>IAM abuse</li>
+                                <li>Cryptojacking</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 24 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣4️⃣</span>
+                        <span>What is Cryptojacking?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Using cloud resources for unauthorized crypto mining.
+                    </div>
+                </div>
+
+                <!-- Question 25 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣5️⃣</span>
+                        <span>What is SSRF in Cloud?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Exploiting metadata services to steal credentials.
+                    </div>
+                </div>
+
+                <!-- Question 26 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣6️⃣</span>
+                        <span>What is Cloud Metadata Service?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Service providing instance credentials internally.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logging, Monitoring & Incident Response -->
+            <div class="section-header">
+                <h2 class="section-title">🟠 Logging, Monitoring & Incident Response</h2>
+                <p class="section-desc">Detecting and responding to cloud incidents</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 27 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣7️⃣</span>
+                        <span>What is CloudTrail?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        AWS service for logging API calls.
+                    </div>
+                </div>
+
+                <!-- Question 28 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣8️⃣</span>
+                        <span>What is GuardDuty?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Threat detection service in AWS.
+                    </div>
+                </div>
+
+                <!-- Question 29 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣9️⃣</span>
+                        <span>What is SIEM Integration?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Sending cloud logs to SIEM for monitoring.
+                    </div>
+                </div>
+
+                <!-- Question 30 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣0️⃣</span>
+                        <span>How do you Respond to Cloud Incident?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="incident-steps">
+                            <ul>
+                                <li>Identify</li>
+                                <li>Contain</li>
+                                <li>Eradicate</li>
+                                <li>Recover</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced / Scenario-Based -->
+            <div class="section-header">
+                <h2 class="section-title">🔥 Advanced / Scenario-Based</h2>
+                <p class="section-desc">Real-world cloud security scenarios</p>
+            </div>
+
+            <div class="qa-container">
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: S3 bucket is public. What do you do?</div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Remove public access</li>
+                            <li>Audit permissions</li>
+                            <li>Enable logging</li>
+                            <li>Rotate keys</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: AWS access key leaked on GitHub?</div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Disable key</li>
+                            <li>Rotate credentials</li>
+                            <li>Review CloudTrail logs</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: EC2 instance compromised?</div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Isolate instance</li>
+                            <li>Snapshot disk</li>
+                            <li>Investigate logs</li>
+                            <li>Redeploy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compliance & Governance -->
+            <div class="section-header">
+                <h2 class="section-title">📜 Compliance & Governance</h2>
+                <p class="section-desc">Cloud compliance and governance</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 31 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣1️⃣</span>
+                        <span>What is Cloud Compliance?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Meeting standards like ISO 27001, SOC 2, GDPR.
+                    </div>
+                </div>
+
+                <!-- Question 32 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣2️⃣</span>
+                        <span>What is CSPM?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Cloud Security Posture Management.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interview Tips -->
+            <div class="tips-section">
+                <h2 class="tips-title">🧠 INTERVIEW TIPS</h2>
+                <ul class="tips-list">
+                    <li>Always mention Shared Responsibility Model</li>
+                    <li>Focus on misconfigurations</li>
+                    <li>Explain real incidents</li>
+                    <li>Mention automation & monitoring</li>
+                </ul>
+            </div>
+
+            <!-- Back Button -->
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="index.html" class="btn btn-primary">← Back to Interview Questions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Your career path starts here</p>
+            </div>
+            <div class="footer-section">
+                <h4>Interview Prep</h4>
+                <a href="index.html">All Categories</a>
+                <a href="cloud-security.html">Cloud Security</a>
+                <a href="web-security.html">Web Security</a>
+                <a href="networking.html">Networking</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="../disclaimer.html">Disclaimer</a>
+                <a href="../terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

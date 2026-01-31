@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bug Bounty Hunting Interview Questions & Answers - Beginner to Advanced">
+    <title>Bug Bounty Hunting Interview Questions - EthicalHackHub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .questions-hero {
+            padding: 10rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.1) 0%, rgba(245, 124, 0, 0.05) 100%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(255, 152, 0, 0.1);
+            border: 1px solid rgba(255, 152, 0, 0.3);
+            border-radius: 2rem;
+            color: #ff9800;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ff9800, #f57c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            color: var(--color-text-secondary);
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .section-header {
+            text-align: center;
+            margin: 4rem 0 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ff9800;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .qa-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .qa-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #ff9800;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .qa-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(255, 152, 0, 0.15);
+        }
+
+        .question {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .question-number {
+            color: #ff9800;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .answer-label {
+            color: #ff9800;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .answer {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .answer ul {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .answer li {
+            margin: 0.5rem 0;
+        }
+
+        .answer strong {
+            color: var(--color-text-primary);
+        }
+
+        .comparison-table {
+            background: rgba(255, 152, 0, 0.1);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            background: rgba(255, 152, 0, 0.3);
+            color: #ff9800;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            border-bottom: 2px solid rgba(255, 152, 0, 0.5);
+        }
+
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--color-text-secondary);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .platforms-box {
+            background: rgba(33, 150, 243, 0.1);
+            border-left: 3px solid #2196f3;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .platforms-box ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .platforms-box li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .tools-box {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 3px solid #4caf50;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tools-box ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .tools-box li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .vulnerabilities-box {
+            background: rgba(244, 67, 54, 0.1);
+            border-left: 3px solid #f44336;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .report-components {
+            background: rgba(156, 39, 176, 0.1);
+            border-left: 3px solid #9c27b0;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .report-components ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .report-components li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .avoid-box {
+            background: rgba(244, 67, 54, 0.1);
+            border-left: 3px solid #f44336;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .avoid-box ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .avoid-box li {
+            margin: 0.5rem 0;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+        }
+
+        .scenario-card {
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.1), rgba(245, 124, 0, 0.05));
+            border: 2px solid rgba(255, 152, 0, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .scenario-question {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ff9800;
+            margin-bottom: 1.5rem;
+        }
+
+        .answer-tip {
+            background: rgba(33, 150, 243, 0.1);
+            border-left: 3px solid #2196f3;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1), rgba(0, 229, 255, 0.05));
+            border: 2px solid rgba(0, 255, 135, 0.3);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .tips-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent-green);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            padding: 0.75rem 0;
+            color: var(--color-text-secondary);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .tips-list li::before {
+            content: '✔';
+            color: var(--color-accent-green);
+            font-weight: 700;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 152, 0, 0.2);
+            border-radius: 0.5rem;
+            color: #ff9800;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .level-badge.intermediate {
+            background: rgba(33, 150, 243, 0.2);
+            color: #2196f3;
+        }
+
+        .level-badge.advanced {
+            background: rgba(156, 39, 176, 0.2);
+            color: #9c27b0;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .question {
+                font-size: 1.2rem;
+            }
+
+            .comparison-table {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../learn.html" class="nav-link">Learn</a>
+                <a href="../roadmaps.html" class="nav-link">Roadmaps</a>
+                <a href="../dashboard.html" class="nav-link active">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='../login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="questions-hero">
+        <div class="container">
+            <div class="hero-badge">🐞 BUG HUNTER / WEB PENTESTER / VAPT / APPSEC</div>
+            <h1 class="hero-title">Bug Bounty Hunting Interview Questions</h1>
+            <p class="hero-subtitle">
+                From beginner → intermediate → advanced → real-world scenarios. Exactly what interviewers ask for Bug
+                Bounty Hunter, Web Pentester, VAPT, and AppSec roles.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <!-- Basic Level -->
+            <div class="section-header">
+                <span class="level-badge">BASIC LEVEL (FOUNDATION)</span>
+                <h2 class="section-title">🔰 Bug Bounty Fundamentals</h2>
+                <p class="section-desc">Essential concepts for bug bounty hunters</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 1 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣</span>
+                        <span>What is Bug Bounty?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Bug bounty is a program where organizations reward security researchers for responsibly
+                        reporting vulnerabilities.
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣</span>
+                        <span>Bug Bounty vs Penetration Testing?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="comparison-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Bug Bounty</th>
+                                        <th>Pentesting</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Public programs</td>
+                                        <td>Private engagement</td>
+                                    </tr>
+                                    <tr>
+                                        <td>No fixed scope time</td>
+                                        <td>Time-bound</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Paid per valid bug</td>
+                                        <td>Paid per project</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">3️⃣</span>
+                        <span>What platforms provide Bug Bounty programs?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="platforms-box">
+                            <ul>
+                                <li>HackerOne</li>
+                                <li>Bugcrowd</li>
+                                <li>Intigriti</li>
+                                <li>YesWeHack</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">4️⃣</span>
+                        <span>What is Responsible Disclosure?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Reporting vulnerabilities ethically without exploiting or leaking data.
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">5️⃣</span>
+                        <span>What is Scope in Bug Bounty?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Defines allowed domains, IPs, and attack types.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recon & Enumeration -->
+            <div class="section-header">
+                <span class="level-badge">RECON & ENUMERATION</span>
+                <h2 class="section-title">🟡 Recon & Enumeration</h2>
+                <p class="section-desc">Information gathering techniques</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 6 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">6️⃣</span>
+                        <span>What is Reconnaissance?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Gathering information about target assets.
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">7️⃣</span>
+                        <span>Passive vs Active Recon?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li><strong>Passive:</strong> No interaction with target</li>
+                            <li><strong>Active:</strong> Direct interaction</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">8️⃣</span>
+                        <span>Tools for Recon?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="tools-box">
+                            <ul>
+                                <li>Amass</li>
+                                <li>Subfinder</li>
+                                <li>Assetfinder</li>
+                                <li>Shodan</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">9️⃣</span>
+                        <span>What is Subdomain Enumeration?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Finding hidden subdomains of a target.
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">🔟</span>
+                        <span>What is Directory Brute Forcing?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Finding hidden directories and files.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Web Vulnerabilities -->
+            <div class="section-header">
+                <span class="level-badge intermediate">WEB VULNERABILITIES</span>
+                <h2 class="section-title">🟢 Web Vulnerabilities (Very Important)</h2>
+                <p class="section-desc">Core web application vulnerabilities</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 11 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣1️⃣</span>
+                        <span>What is IDOR?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Accessing unauthorized objects due to missing access control.
+                    </div>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣2️⃣</span>
+                        <span>What is SQL Injection?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Injecting SQL queries via unsanitized inputs.
+                    </div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣3️⃣</span>
+                        <span>What is XSS?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Executing malicious JavaScript in victim browsers.
+                    </div>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣4️⃣</span>
+                        <span>What is CSRF?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Forcing authenticated users to perform unwanted actions.
+                    </div>
+                </div>
+
+                <!-- Question 15 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣5️⃣</span>
+                        <span>What is SSRF?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Server makes requests to internal or external services controlled by attacker.
+                    </div>
+                </div>
+
+                <!-- Question 16 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣6️⃣</span>
+                        <span>What is File Upload Vulnerability?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Uploading malicious files due to weak validation.
+                    </div>
+                </div>
+
+                <!-- Question 17 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣7️⃣</span>
+                        <span>What is Broken Authentication?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Weak session or credential management.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Bug Bounty Skills -->
+            <div class="section-header">
+                <span class="level-badge advanced">ADVANCED BUG BOUNTY SKILLS</span>
+                <h2 class="section-title">🔵 Advanced Bug Bounty Skills</h2>
+                <p class="section-desc">Complex vulnerabilities and attack techniques</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 18 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣8️⃣</span>
+                        <span>What is Race Condition?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Exploiting timing issues to bypass logic.
+                    </div>
+                </div>
+
+                <!-- Question 19 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">1️⃣9️⃣</span>
+                        <span>What is Business Logic Flaw?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Abusing application workflow rather than technical bugs.
+                    </div>
+                </div>
+
+                <!-- Question 20 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣0️⃣</span>
+                        <span>What is GraphQL Vulnerability?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Abuse of introspection, authorization, or query depth.
+                    </div>
+                </div>
+
+                <!-- Question 21 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣1️⃣</span>
+                        <span>What is API Pentesting?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Testing REST/GraphQL APIs for auth and logic flaws.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-World Scenario Questions -->
+            <div class="section-header">
+                <h2 class="section-title">🔴 Real-World Scenario Questions</h2>
+                <p class="section-desc">Common bug bounty situations</p>
+            </div>
+
+            <div class="qa-container">
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: Found a bug but no PII exposure. Still report?</div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Yes, if it violates security or business logic.
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: Duplicate vulnerability appears. What do you do?</div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Submit if different impact or exploitation path exists.
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <div class="scenario-question">Q: Bug accepted but no bounty?</div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Understand program policy and learn from it.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reporting -->
+            <div class="section-header">
+                <h2 class="section-title">🟠 Reporting (Most Important)</h2>
+                <p class="section-desc">Writing effective bug reports</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 22 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣2️⃣</span>
+                        <span>What makes a good bug bounty report?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="report-components">
+                            <ul>
+                                <li>Clear title</li>
+                                <li>Steps to reproduce</li>
+                                <li>Proof of Concept</li>
+                                <li>Impact</li>
+                                <li>Mitigation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 23 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣3️⃣</span>
+                        <span>What is PoC?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Proof showing vulnerability is real and exploitable.
+                    </div>
+                </div>
+
+                <!-- Question 24 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣4️⃣</span>
+                        <span>How do you rate severity?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Using CVSS + business impact.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ethics & Mindset -->
+            <div class="section-header">
+                <h2 class="section-title">🟣 Ethics & Mindset</h2>
+                <p class="section-desc">Professional conduct and motivation</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 25 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣5️⃣</span>
+                        <span>What should you avoid in Bug Bounty?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <div class="avoid-box">
+                            <ul>
+                                <li>DoS attacks</li>
+                                <li>Data destruction</li>
+                                <li>Out-of-scope testing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 26 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣6️⃣</span>
+                        <span>How do you stay motivated with rejections?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Learning from feedback and improving methodology.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interviewer Favorites -->
+            <div class="section-header">
+                <h2 class="section-title">🔥 Interviewer Favorites</h2>
+                <p class="section-desc">High-impact interview questions</p>
+            </div>
+
+            <div class="qa-container">
+                <!-- Question 27 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣7️⃣</span>
+                        <span>Your most critical bug?</span>
+                    </div>
+                    <div class="answer-label">Answer Tip:</div>
+                    <div class="answer-tip">
+                        Explain discovery → exploitation → impact → fix.
+                    </div>
+                </div>
+
+                <!-- Question 28 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣8️⃣</span>
+                        <span>How do you approach a new program?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        <ul>
+                            <li>Read scope</li>
+                            <li>Recon</li>
+                            <li>Attack surface mapping</li>
+                            <li>Manual testing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Question 29 -->
+                <div class="qa-item">
+                    <div class="question">
+                        <span class="question-number">2️⃣9️⃣</span>
+                        <span>Manual vs Automated testing?</span>
+                    </div>
+                    <div class="answer-label">Answer:</div>
+                    <div class="answer">
+                        Automation for discovery, manual for real bugs.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interview Tips -->
+            <div class="tips-section">
+                <h2 class="tips-title">🧠 INTERVIEW TIPS</h2>
+                <ul class="tips-list">
+                    <li>Show methodology</li>
+                    <li>Focus on impact</li>
+                    <li>Respect scope & ethics</li>
+                    <li>Be honest about failures</li>
+                </ul>
+            </div>
+
+            <!-- Back Button -->
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="index.html" class="btn btn-primary">← Back to Interview Questions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Your career path starts here</p>
+            </div>
+            <div class="footer-section">
+                <h4>Interview Prep</h4>
+                <a href="index.html">All Categories</a>
+                <a href="bug-bounty.html">Bug Bounty</a>
+                <a href="web-security.html">Web Security</a>
+                <a href="pentesting.html">Pentesting</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="../disclaimer.html">Disclaimer</a>
+                <a href="../terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

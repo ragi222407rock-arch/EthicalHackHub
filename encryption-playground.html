@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encryption & Decryption Playground - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+    <style>
+        .playground-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #16213e 70%, #0f3460 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .playground-hero h1 {
+            font-size: 2.75rem;
+            background: linear-gradient(135deg, #00e5ff, #00ff87, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.75rem;
+        }
+
+        .playground-hero p {
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .playground-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .disclaimer-banner {
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.1), rgba(255, 87, 34, 0.1));
+            border: 1px solid #ff9800;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .disclaimer-banner .icon {
+            font-size: 1.5rem;
+        }
+
+        .disclaimer-banner p {
+            color: #ffcc80;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 1.25rem;
+            color: #fff;
+        }
+
+        .panel-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Input Section */
+        .input-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .input-group label {
+            display: block;
+            color: #aaa;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .input-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #00e5ff;
+        }
+
+        /* Algorithm Tabs */
+        .algorithm-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .algo-tab {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .algo-tab:hover {
+            background: rgba(0, 229, 255, 0.1);
+            border-color: #00e5ff;
+            color: #00e5ff;
+        }
+
+        .algo-tab.active {
+            background: rgba(0, 229, 255, 0.2);
+            border-color: #00e5ff;
+            color: #00e5ff;
+        }
+
+        /* Algorithm List */
+        .algorithm-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .algo-btn {
+            padding: 0.625rem;
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-align: center;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .algo-btn:hover {
+            border-color: #00e5ff;
+            color: #00e5ff;
+        }
+
+        .algo-btn.active {
+            background: rgba(0, 229, 255, 0.15);
+            border-color: #00e5ff;
+            color: #00e5ff;
+        }
+
+        .algo-btn.insecure::after {
+            content: '⚠️';
+            position: absolute;
+            top: 2px;
+            right: 4px;
+            font-size: 0.6rem;
+        }
+
+        .algo-btn.secure::after {
+            content: '✓';
+            position: absolute;
+            top: 2px;
+            right: 6px;
+            font-size: 0.6rem;
+            color: #00ff87;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-encrypt {
+            background: linear-gradient(135deg, #00e5ff, #00ff87);
+            color: #000;
+        }
+
+        .btn-encrypt:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 229, 255, 0.3);
+        }
+
+        .btn-decrypt {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: #fff;
+        }
+
+        .btn-decrypt:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .btn-decrypt:disabled {
+            background: #333;
+            color: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-copy {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            flex: 0 0 auto;
+            padding: 0.875rem;
+        }
+
+        .btn-copy:hover {
+            background: rgba(0, 229, 255, 0.2);
+            color: #00e5ff;
+        }
+
+        /* Output Section */
+        .output-area {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            min-height: 100px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9rem;
+            color: #00ff87;
+            word-break: break-all;
+            position: relative;
+        }
+
+        .output-area.error {
+            color: #ff4757;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .output-label {
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .output-algo {
+            background: rgba(0, 229, 255, 0.2);
+            color: #00e5ff;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Info Panel */
+        .info-panel {
+            background: rgba(0, 229, 255, 0.05);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-panel h3 {
+            color: #00e5ff;
+            margin: 0 0 1rem;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .info-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.75rem;
+            border-radius: 8px;
+        }
+
+        .info-label {
+            color: #888;
+            font-size: 0.75rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-value {
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .info-value.secure {
+            color: #00ff87;
+        }
+
+        .info-value.insecure {
+            color: #ff4757;
+        }
+
+        .info-value.warning {
+            color: #ffeb3b;
+        }
+
+        .info-description {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 229, 255, 0.2);
+        }
+
+        .info-description h4 {
+            color: #fff;
+            margin: 0 0 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .info-description p {
+            color: #aaa;
+            font-size: 0.85rem;
+            margin: 0 0 0.75rem;
+            line-height: 1.5;
+        }
+
+        .info-description ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+
+        .info-description li {
+            margin-bottom: 0.375rem;
+        }
+
+        /* Warning Messages */
+        .warning-box {
+            background: rgba(255, 152, 0, 0.1);
+            border: 1px solid #ff9800;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .warning-box.error {
+            background: rgba(255, 71, 87, 0.1);
+            border-color: #ff4757;
+        }
+
+        .warning-box p {
+            color: #ffcc80;
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        .warning-box.error p {
+            color: #ff6b6b;
+        }
+
+        /* Key Input */
+        .key-section {
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .key-section h4 {
+            color: #a855f7;
+            margin: 0 0 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .key-note {
+            color: #888;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Footer */
+        .page-footer {
+            background: #0d1117;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: 3rem;
+        }
+
+        .page-footer p {
+            color: #666;
+            margin: 0;
+        }
+
+        /* Bug Bounty Section */
+        .bugbounty-relevance {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .bugbounty-relevance h3 {
+            color: #ff4757;
+            margin: 0 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .vuln-card {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .vuln-card h4 {
+            color: #ff6b6b;
+            margin: 0 0 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .vuln-card p {
+            color: #aaa;
+            margin: 0;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="bug-bounty-resources.html">Bug Bounty</a>
+                <a href="encryption-playground.html" class="active">Crypto Tools</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="playground-hero">
+        <h1>🔐 Encryption & Decryption Playground</h1>
+        <p>Learn cryptography concepts hands-on. Explore symmetric, asymmetric, hashing, and encoding algorithms.</p>
+    </section>
+
+    <div class="playground-container">
+        <div class="disclaimer-banner">
+            <span class="icon">⚠️</span>
+            <p><strong>Educational Use Only:</strong> This tool is for learning purposes. Never use weak algorithms
+                (MD5, SHA-1) for real security. No data is stored or logged.</p>
+        </div>
+
+        <div class="main-grid">
+            <!-- Left Panel - Input & Algorithms -->
+            <div class="panel">
+                <div class="panel-header">
+                    <span class="panel-icon">📝</span>
+                    <h2>Input & Algorithm Selection</h2>
+                </div>
+
+                <div class="input-group">
+                    <label for="inputText">Enter Text to Process</label>
+                    <textarea id="inputText" placeholder="Enter text (e.g., MySecretPassword123)"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>Select Category</label>
+                    <div class="algorithm-tabs">
+                        <button class="algo-tab active" data-category="symmetric">🔒 Symmetric</button>
+                        <button class="algo-tab" data-category="asymmetric">🔑 Asymmetric</button>
+                        <button class="algo-tab" data-category="hashing">🔢 Hashing</button>
+                        <button class="algo-tab" data-category="encoding">📦 Encoding</button>
+                        <button class="algo-tab" data-category="classic">📜 Classic</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Select Algorithm</label>
+                    <div class="algorithm-list" id="algorithmList">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Key Section for Symmetric -->
+                <div class="key-section" id="keySection" style="display: none;">
+                    <h4>🔑 Encryption Key</h4>
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <input type="text" id="encryptionKey" value="EthicalHackHub2024SecretKey!"
+                            placeholder="Enter encryption key">
+                    </div>
+                    <p class="key-note">⚠️ Using a fixed demo key for consistent results. In production, always use
+                        unique random keys!</p>
+                </div>
+
+                <!-- Shift for Caesar/ROT -->
+                <div class="key-section" id="shiftSection" style="display: none;">
+                    <h4>🔢 Shift Amount</h4>
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <input type="number" id="shiftAmount" value="3" min="1" max="25" placeholder="Shift (1-25)">
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-encrypt" onclick="processEncrypt()">
+                        <span>🔒</span> Encrypt / Hash
+                    </button>
+                    <button class="btn btn-decrypt" id="decryptBtn" onclick="processDecrypt()">
+                        <span>🔓</span> Decrypt
+                    </button>
+                </div>
+
+                <div class="warning-box" id="hashWarning" style="display: none;">
+                    <span>🔒</span>
+                    <p>Hashing is a <strong>one-way</strong> function. It cannot be decrypted!</p>
+                </div>
+            </div>
+
+            <!-- Right Panel - Output -->
+            <div class="panel">
+                <div class="panel-header">
+                    <span class="panel-icon">📤</span>
+                    <h2>Output</h2>
+                </div>
+
+                <div class="output-header">
+                    <span class="output-label">Result:</span>
+                    <span class="output-algo" id="outputAlgo">-</span>
+                </div>
+                <div class="output-area" id="outputArea">
+                    Output will appear here...
+                </div>
+
+                <div class="action-buttons" style="margin-top: 1rem;">
+                    <button class="btn btn-copy" onclick="copyOutput()">
+                        📋 Copy Output
+                    </button>
+                    <button class="btn btn-copy" onclick="clearAll()">
+                        🗑️ Clear
+                    </button>
+                </div>
+
+                <!-- Algorithm Info Panel -->
+                <div class="info-panel" id="infoPanel">
+                    <h3>📚 Algorithm Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Type</div>
+                            <div class="info-value" id="infoType">-</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Decryptable?</div>
+                            <div class="info-value" id="infoDecrypt">-</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Security Status</div>
+                            <div class="info-value" id="infoSecurity">-</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Key Size</div>
+                            <div class="info-value" id="infoKeySize">-</div>
+                        </div>
+                    </div>
+                    <div class="info-description" id="infoDescription">
+                        <h4>Description</h4>
+                        <p>Select an algorithm to see its details.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bug Bounty Relevance Section -->
+        <div class="bugbounty-relevance">
+            <h3>🐛 Bug Bounty Relevance - Cryptographic Failures</h3>
+            <div class="vuln-card">
+                <h4>⚠️ MD5 & SHA-1 for Password Storage</h4>
+                <p>Finding MD5 or SHA-1 hashed passwords is a common vulnerability. These are considered broken and can
+                    be cracked quickly using rainbow tables.</p>
+            </div>
+            <div class="vuln-card">
+                <h4>⚠️ ECB Mode Encryption</h4>
+                <p>ECB (Electronic Codebook) mode encrypts identical blocks the same way, leaking patterns. Always use
+                    CBC or GCM modes instead.</p>
+            </div>
+            <div class="vuln-card">
+                <h4>⚠️ Hardcoded Encryption Keys</h4>
+                <p>Finding hardcoded keys in source code or config files is a critical vulnerability. Keys should be
+                    stored in secure vaults.</p>
+            </div>
+            <div class="vuln-card">
+                <h4>⚠️ Base64 "Encryption"</h4>
+                <p>Base64 is NOT encryption! It's just encoding. Sensitive data encoded in Base64 is trivially readable.
+                    Report this as a vulnerability!</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="page-footer">
+        <p>© 2026 EthicalHackHub. For educational purposes only. No data is stored.</p>
+    </footer>
+
+    <script>
+        // Algorithm definitions
+        const algorithms = {
+            symmetric: [
+                { id: 'aes-cbc', name: 'AES-CBC', secure: true },
+                { id: 'aes-gcm', name: 'AES (CTR)', secure: true },
+                { id: 'des', name: 'DES', secure: false },
+                { id: 'tripledes', name: '3DES', secure: true },
+                { id: 'rabbit', name: 'Rabbit', secure: true },
+                { id: 'rc4', name: 'RC4', secure: false }
+            ],
+            asymmetric: [
+                { id: 'rsa-demo', name: 'RSA (Demo)', secure: true }
+            ],
+            hashing: [
+                { id: 'md5', name: 'MD5', secure: false },
+                { id: 'sha1', name: 'SHA-1', secure: false },
+                { id: 'sha256', name: 'SHA-256', secure: true },
+                { id: 'sha512', name: 'SHA-512', secure: true },
+                { id: 'sha3', name: 'SHA-3', secure: true },
+                { id: 'ripemd160', name: 'RIPEMD-160', secure: true }
+            ],
+            encoding: [
+                { id: 'base64', name: 'Base64', secure: null },
+                { id: 'hex', name: 'Hexadecimal', secure: null },
+                { id: 'url', name: 'URL Encode', secure: null },
+                { id: 'utf8', name: 'UTF-8 Bytes', secure: null }
+            ],
+            classic: [
+                { id: 'caesar', name: 'Caesar Cipher', secure: false },
+                { id: 'rot13', name: 'ROT13', secure: false },
+                { id: 'xor', name: 'XOR Cipher', secure: false },
+                { id: 'atbash', name: 'Atbash', secure: false }
+            ]
+        };
+
+        // Algorithm info database
+        const algorithmInfo = {
+            'aes-cbc': {
+                type: 'Symmetric Encryption',
+                decryptable: true,
+                security: 'Secure',
+                keySize: '128/192/256-bit',
+                description: 'Advanced Encryption Standard in Cipher Block Chaining mode. Industry standard for secure data encryption.',
+                usage: ['File encryption', 'Database encryption', 'HTTPS/TLS', 'VPNs'],
+                mistakes: ['Using ECB mode instead', 'Reusing IV values', 'Hardcoding keys']
+            },
+            'aes-gcm': {
+                type: 'Symmetric Encryption',
+                decryptable: true,
+                security: 'Secure',
+                keySize: '128/192/256-bit',
+                description: 'AES in Counter mode. Provides authenticated encryption with built-in integrity checking.',
+                usage: ['TLS 1.3', 'Disk encryption', 'Secure messaging'],
+                mistakes: ['IV reuse (catastrophic)', 'Not verifying authentication tag']
+            },
+            'des': {
+                type: 'Symmetric Encryption',
+                decryptable: true,
+                security: 'Deprecated',
+                keySize: '56-bit (weak)',
+                description: 'Data Encryption Standard. Now considered insecure due to small key size. Can be brute-forced.',
+                usage: ['Legacy systems only'],
+                mistakes: ['Using for new applications', 'Storing sensitive data']
+            },
+            'tripledes': {
+                type: 'Symmetric Encryption',
+                decryptable: true,
+                security: 'Legacy',
+                keySize: '168-bit',
+                description: 'Triple DES applies DES three times. Slow but still used in some legacy financial systems.',
+                usage: ['Legacy banking systems', 'EMV chip cards'],
+                mistakes: ['Using instead of AES for new systems']
+            },
+            'rabbit': {
+                type: 'Stream Cipher',
+                decryptable: true,
+                security: 'Secure',
+                keySize: '128-bit',
+                description: 'High-speed stream cipher. Good for high-throughput encryption.',
+                usage: ['Real-time encryption', 'Streaming data'],
+                mistakes: ['Key-IV reuse']
+            },
+            'rc4': {
+                type: 'Stream Cipher',
+                decryptable: true,
+                security: 'Broken',
+                keySize: 'Variable',
+                description: 'RC4 is broken and should never be used. Multiple vulnerabilities discovered.',
+                usage: ['None - deprecated'],
+                mistakes: ['Using RC4 at all in modern applications']
+            },
+            'rsa-demo': {
+                type: 'Asymmetric Encryption',
+                decryptable: true,
+                security: 'Secure',
+                keySize: '2048-4096-bit',
+                description: 'RSA uses public/private key pairs. This demo simulates the concept with symmetric encryption.',
+                usage: ['Key exchange', 'Digital signatures', 'TLS handshake'],
+                mistakes: ['Using key size < 2048', 'Encrypting large data directly']
+            },
+            'md5': {
+                type: 'Hash Function',
+                decryptable: false,
+                security: 'Broken',
+                keySize: '128-bit output',
+                description: 'MD5 is cryptographically broken. Collisions can be generated. Never use for security!',
+                usage: ['File checksums (non-security)', 'Legacy systems'],
+                mistakes: ['Password hashing', 'Digital signatures', 'Any security use']
+            },
+            'sha1': {
+                type: 'Hash Function',
+                decryptable: false,
+                security: 'Deprecated',
+                keySize: '160-bit output',
+                description: 'SHA-1 has known collision attacks. Deprecated for security purposes since 2017.',
+                usage: ['Git commits (non-security)', 'Legacy systems'],
+                mistakes: ['Certificate signing', 'Password storage', 'Message integrity']
+            },
+            'sha256': {
+                type: 'Hash Function',
+                decryptable: false,
+                security: 'Secure',
+                keySize: '256-bit output',
+                description: 'SHA-256 is part of the SHA-2 family. Widely used and considered secure.',
+                usage: ['Bitcoin', 'TLS certificates', 'File integrity', 'HMAC'],
+                mistakes: ['Using for passwords without salt (use bcrypt/argon2 instead)']
+            },
+            'sha512': {
+                type: 'Hash Function',
+                decryptable: false,
+                security: 'Secure',
+                keySize: '512-bit output',
+                description: 'SHA-512 provides higher security margin than SHA-256. Better for 64-bit systems.',
+                usage: ['High-security hashing', 'Key derivation'],
+                mistakes: ['Overhead for simple use cases']
+            },
+            'sha3': {
+                type: 'Hash Function',
+                decryptable: false,
+                security: 'Secure',
+                keySize: '256-bit output',
+                description: 'SHA-3 (Keccak) is the newest SHA standard. Different internal structure from SHA-2.',
+                usage: ['Post-quantum preparation', 'High-security applications'],
+                mistakes: ['None significant']
+            },
+            'ripemd160': {
+                type: 'Hash Function',
+                decryptable: false,
+                security: 'Secure',
+                keySize: '160-bit output',
+                description: 'RIPEMD-160 is used alongside SHA in some cryptocurrency applications.',
+                usage: ['Bitcoin addresses', 'PGP'],
+                mistakes: ['Using shorter variants (RIPEMD-128)']
+            },
+            'base64': {
+                type: 'Encoding',
+                decryptable: true,
+                security: 'Not Encryption!',
+                keySize: 'N/A',
+                description: 'Base64 is NOT encryption! It just encodes binary data as ASCII text. Anyone can decode it.',
+                usage: ['Email attachments', 'Data URLs', 'API payloads'],
+                mistakes: ['Thinking it provides security', 'Using for "encrypting" passwords']
+            },
+            'hex': {
+                type: 'Encoding',
+                decryptable: true,
+                security: 'Not Encryption!',
+                keySize: 'N/A',
+                description: 'Hexadecimal encoding represents bytes as hex characters. No security whatsoever.',
+                usage: ['Debugging', 'Color codes', 'Binary display'],
+                mistakes: ['Using as obfuscation']
+            },
+            'url': {
+                type: 'Encoding',
+                decryptable: true,
+                security: 'Not Encryption!',
+                keySize: 'N/A',
+                description: 'URL encoding converts special characters for safe URL transmission.',
+                usage: ['URL parameters', 'Form data', 'Query strings'],
+                mistakes: ['Double encoding', 'Thinking it hides data']
+            },
+            'utf8': {
+                type: 'Encoding',
+                decryptable: true,
+                security: 'Not Encryption!',
+                keySize: 'N/A',
+                description: 'Shows the UTF-8 byte representation of text.',
+                usage: ['Character encoding', 'Internationalization'],
+                mistakes: ['None - just encoding']
+            },
+            'caesar': {
+                type: 'Classic Cipher',
+                decryptable: true,
+                security: 'Trivially Broken',
+                keySize: '5-bit (26 shifts)',
+                description: 'Ancient substitution cipher. Shifts each letter by a fixed amount. Trivially crackable.',
+                usage: ['Education', 'Puzzles', 'ROT13 variant'],
+                mistakes: ['Using for any real security']
+            },
+            'rot13': {
+                type: 'Classic Cipher',
+                decryptable: true,
+                security: 'No Security',
+                keySize: 'Fixed (13)',
+                description: 'ROT13 is Caesar cipher with shift=13. Applying twice returns original. Used for spoiler text.',
+                usage: ['Hiding spoilers', 'Obfuscation', 'Usenet'],
+                mistakes: ['Thinking it provides any security']
+            },
+            'xor': {
+                type: 'Classic Cipher',
+                decryptable: true,
+                security: 'Weak',
+                keySize: 'Variable',
+                description: 'XOR cipher XORs each byte with a key. Weak with short/repeating keys.',
+                usage: ['Simple obfuscation', 'One-time pad (if key = message length, never reused)'],
+                mistakes: ['Reusing keys', 'Short keys', 'Believing it is secure']
+            },
+            'atbash': {
+                type: 'Classic Cipher',
+                decryptable: true,
+                security: 'No Security',
+                keySize: 'Fixed',
+                description: 'Atbash simply reverses the alphabet (A↔Z, B↔Y). Ancient Hebrew cipher.',
+                usage: ['Historical interest', 'Puzzles'],
+                mistakes: ['Any security use']
+            }
+        };
+
+        let currentCategory = 'symmetric';
+        let currentAlgorithm = 'aes-cbc';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAlgorithms('symmetric');
+            updateInfo('aes-cbc');
+            setupTabs();
+        });
+
+        function setupTabs() {
+            document.querySelectorAll('.algo-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.algo-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    currentCategory = tab.dataset.category;
+                    renderAlgorithms(currentCategory);
+                });
+            });
+        }
+
+        function renderAlgorithms(category) {
+            const list = document.getElementById('algorithmList');
+            const algos = algorithms[category];
+
+            list.innerHTML = algos.map(algo => `
+                <button class="algo-btn ${algo.secure === true ? 'secure' : (algo.secure === false ? 'insecure' : '')} ${algo.id === currentAlgorithm ? 'active' : ''}"
+                        onclick="selectAlgorithm('${algo.id}', '${category}')">
+                    ${algo.name}
+                </button>
+            `).join('');
+
+            // Show/hide key section
+            document.getElementById('keySection').style.display =
+                (category === 'symmetric' || category === 'asymmetric') ? 'block' : 'none';
+
+            // Show/hide shift section
+            document.getElementById('shiftSection').style.display =
+                (category === 'classic') ? 'block' : 'none';
+
+            // Update decrypt button
+            updateDecryptButton(category);
+
+            // Select first algorithm
+            if (algos.length > 0) {
+                selectAlgorithm(algos[0].id, category);
+            }
+        }
+
+        function selectAlgorithm(algoId, category) {
+            currentAlgorithm = algoId;
+            currentCategory = category;
+
+            // Remove active class from all buttons and add to the correct one
+            document.querySelectorAll('.algo-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.trim() === algorithms[category].find(a => a.id === algoId)?.name) {
+                    btn.classList.add('active');
+                }
+            });
+
+            updateInfo(algoId);
+            updateDecryptButton(category);
+        }
+
+        function updateDecryptButton(category) {
+            const btn = document.getElementById('decryptBtn');
+            const warning = document.getElementById('hashWarning');
+
+            if (category === 'hashing') {
+                btn.disabled = true;
+                warning.style.display = 'flex';
+            } else {
+                btn.disabled = false;
+                warning.style.display = 'none';
+            }
+        }
+
+        function updateInfo(algoId) {
+            const info = algorithmInfo[algoId];
+            if (!info) return;
+
+            document.getElementById('infoType').textContent = info.type;
+
+            const decryptEl = document.getElementById('infoDecrypt');
+            decryptEl.textContent = info.decryptable ? 'Yes' : 'No';
+            decryptEl.className = 'info-value ' + (info.decryptable ? 'secure' : 'insecure');
+
+            const securityEl = document.getElementById('infoSecurity');
+            securityEl.textContent = info.security;
+            if (info.security === 'Secure') securityEl.className = 'info-value secure';
+            else if (info.security.includes('Broken') || info.security.includes('Deprecated')) securityEl.className = 'info-value insecure';
+            else securityEl.className = 'info-value warning';
+
+            document.getElementById('infoKeySize').textContent = info.keySize;
+
+            const descEl = document.getElementById('infoDescription');
+            descEl.innerHTML = `
+                <h4>Description</h4>
+                <p>${info.description}</p>
+                <h4>Real-World Usage</h4>
+                <ul>${info.usage.map(u => `<li>${u}</li>`).join('')}</ul>
+                <h4>Common Mistakes</h4>
+                <ul>${info.mistakes.map(m => `<li>❌ ${m}</li>`).join('')}</ul>
+            `;
+
+            document.getElementById('outputAlgo').textContent = algoId.toUpperCase();
+        }
+
+        function processEncrypt() {
+            const input = document.getElementById('inputText').value;
+            if (!input) {
+                showOutput('Please enter text to process', true);
+                return;
+            }
+
+            const key = document.getElementById('encryptionKey').value;
+            const shift = parseInt(document.getElementById('shiftAmount').value) || 3;
+            let result = '';
+
+            try {
+                switch (currentAlgorithm) {
+                    // Symmetric
+                    case 'aes-cbc':
+                        result = CryptoJS.AES.encrypt(input, key).toString();
+                        break;
+                    case 'aes-gcm':
+                        result = CryptoJS.AES.encrypt(input, key, { mode: CryptoJS.mode.CTR }).toString();
+                        break;
+                    case 'des':
+                        result = CryptoJS.DES.encrypt(input, key).toString();
+                        break;
+                    case 'tripledes':
+                        result = CryptoJS.TripleDES.encrypt(input, key).toString();
+                        break;
+                    case 'rabbit':
+                        result = CryptoJS.Rabbit.encrypt(input, key).toString();
+                        break;
+                    case 'rc4':
+                        result = CryptoJS.RC4.encrypt(input, key).toString();
+                        break;
+
+                    // Asymmetric (demo)
+                    case 'rsa-demo':
+                        result = CryptoJS.AES.encrypt(input, key).toString();
+                        result = '[RSA Demo] ' + result;
+                        break;
+
+                    // Hashing
+                    case 'md5':
+                        result = CryptoJS.MD5(input).toString();
+                        break;
+                    case 'sha1':
+                        result = CryptoJS.SHA1(input).toString();
+                        break;
+                    case 'sha256':
+                        result = CryptoJS.SHA256(input).toString();
+                        break;
+                    case 'sha512':
+                        result = CryptoJS.SHA512(input).toString();
+                        break;
+                    case 'sha3':
+                        result = CryptoJS.SHA3(input).toString();
+                        break;
+                    case 'ripemd160':
+                        result = CryptoJS.RIPEMD160(input).toString();
+                        break;
+
+                    // Encoding
+                    case 'base64':
+                        result = btoa(unescape(encodeURIComponent(input)));
+                        break;
+                    case 'hex':
+                        result = Array.from(input).map(c => c.charCodeAt(0).toString(16).padStart(2, '0')).join('');
+                        break;
+                    case 'url':
+                        result = encodeURIComponent(input);
+                        break;
+                    case 'utf8':
+                        result = Array.from(new TextEncoder().encode(input)).join(' ');
+                        break;
+
+                    // Classic
+                    case 'caesar':
+                        result = caesarCipher(input, shift);
+                        break;
+                    case 'rot13':
+                        result = caesarCipher(input, 13);
+                        break;
+                    case 'xor':
+                        result = xorCipher(input, key);
+                        break;
+                    case 'atbash':
+                        result = atbashCipher(input);
+                        break;
+
+                    default:
+                        result = 'Algorithm not implemented';
+                }
+                showOutput(result, false);
+            } catch (e) {
+                showOutput('Error: ' + e.message, true);
+            }
+        }
+
+        function processDecrypt() {
+            const input = document.getElementById('inputText').value;
+            if (!input) {
+                showOutput('Please enter text to decrypt', true);
+                return;
+            }
+
+            const key = document.getElementById('encryptionKey').value;
+            const shift = parseInt(document.getElementById('shiftAmount').value) || 3;
+            let result = '';
+
+            try {
+                switch (currentAlgorithm) {
+                    // Symmetric
+                    case 'aes-cbc':
+                        result = CryptoJS.AES.decrypt(input, key).toString(CryptoJS.enc.Utf8);
+                        break;
+                    case 'aes-gcm':
+                        result = CryptoJS.AES.decrypt(input, key, { mode: CryptoJS.mode.CTR }).toString(CryptoJS.enc.Utf8);
+                        break;
+                    case 'des':
+                        result = CryptoJS.DES.decrypt(input, key).toString(CryptoJS.enc.Utf8);
+                        break;
+                    case 'tripledes':
+                        result = CryptoJS.TripleDES.decrypt(input, key).toString(CryptoJS.enc.Utf8);
+                        break;
+                    case 'rabbit':
+                        result = CryptoJS.Rabbit.decrypt(input, key).toString(CryptoJS.enc.Utf8);
+                        break;
+                    case 'rc4':
+                        result = CryptoJS.RC4.decrypt(input, key).toString(CryptoJS.enc.Utf8);
+                        break;
+
+                    // Asymmetric (demo)
+                    case 'rsa-demo':
+                        const cleanInput = input.replace('[RSA Demo] ', '');
+                        result = CryptoJS.AES.decrypt(cleanInput, key).toString(CryptoJS.enc.Utf8);
+                        break;
+
+                    // Encoding
+                    case 'base64':
+                        result = decodeURIComponent(escape(atob(input)));
+                        break;
+                    case 'hex':
+                        result = input.match(/.{2}/g).map(h => String.fromCharCode(parseInt(h, 16))).join('');
+                        break;
+                    case 'url':
+                        result = decodeURIComponent(input);
+                        break;
+                    case 'utf8':
+                        result = new TextDecoder().decode(new Uint8Array(input.split(' ').map(Number)));
+                        break;
+
+                    // Classic
+                    case 'caesar':
+                        result = caesarCipher(input, -shift);
+                        break;
+                    case 'rot13':
+                        result = caesarCipher(input, 13); // ROT13 is self-inverse
+                        break;
+                    case 'xor':
+                        result = xorCipher(input, key); // XOR is self-inverse
+                        break;
+                    case 'atbash':
+                        result = atbashCipher(input); // Atbash is self-inverse
+                        break;
+
+                    default:
+                        result = 'Decryption not supported for this algorithm';
+                }
+
+                if (!result) {
+                    showOutput('Decryption failed. Check your input and key.', true);
+                } else {
+                    showOutput(result, false);
+                }
+            } catch (e) {
+                showOutput('Decryption Error: ' + e.message, true);
+            }
+        }
+
+        // Classic cipher implementations
+        function caesarCipher(text, shift) {
+            return text.split('').map(char => {
+                if (char.match(/[a-z]/i)) {
+                    const code = char.charCodeAt(0);
+                    const base = code >= 65 && code <= 90 ? 65 : 97;
+                    return String.fromCharCode(((code - base + shift + 26) % 26) + base);
+                }
+                return char;
+            }).join('');
+        }
+
+        function xorCipher(text, key) {
+            return text.split('').map((char, i) => {
+                return String.fromCharCode(char.charCodeAt(0) ^ key.charCodeAt(i % key.length));
+            }).join('');
+        }
+
+        function atbashCipher(text) {
+            return text.split('').map(char => {
+                if (char.match(/[a-z]/)) {
+                    return String.fromCharCode(122 - char.charCodeAt(0) + 97);
+                } else if (char.match(/[A-Z]/)) {
+                    return String.fromCharCode(90 - char.charCodeAt(0) + 65);
+                }
+                return char;
+            }).join('');
+        }
+
+        function showOutput(text, isError) {
+            const output = document.getElementById('outputArea');
+            output.textContent = text;
+            output.className = 'output-area' + (isError ? ' error' : '');
+        }
+
+        function copyOutput() {
+            const output = document.getElementById('outputArea').textContent;
+            navigator.clipboard.writeText(output);
+
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = '✅ Copied!';
+            setTimeout(() => btn.textContent = originalText, 2000);
+        }
+
+        function clearAll() {
+            document.getElementById('inputText').value = '';
+            document.getElementById('outputArea').textContent = 'Output will appear here...';
+            document.getElementById('outputArea').className = 'output-area';
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trusted Bug Bounty Sources - Official Platforms and Learning Resources">
+    <title>Bug Bounty Sources - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .sources-page {
+            padding: 8rem 0 4rem;
+            min-height: 100vh;
+        }
+
+        .sources-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .sources-intro {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            text-align: center;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .filters-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .filter-chips {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-chip {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-chip:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .filter-chip.active {
+            background: var(--color-accent-cyan);
+            color: var(--color-bg-primary);
+            border-color: var(--color-accent-cyan);
+        }
+
+        .category-section {
+            margin-bottom: 4rem;
+        }
+
+        .category-header {
+            margin-bottom: 2rem;
+        }
+
+        .category-title {
+            color: var(--color-accent-cyan);
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-desc {
+            color: var(--color-text-muted);
+        }
+
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .source-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .source-card:hover {
+            border-color: var(--color-accent-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.2);
+        }
+
+        .source-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .source-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 255, 135, 0.2));
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .source-name {
+            color: var(--color-text-primary);
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .source-badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .source-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-platform {
+            background: rgba(0, 229, 255, 0.2);
+            color: var(--color-accent-cyan);
+        }
+
+        .badge-blog {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        .badge-docs {
+            background: rgba(138, 43, 226, 0.2);
+            color: #ba68c8;
+        }
+
+        .badge-community {
+            background: rgba(0, 255, 135, 0.2);
+            color: var(--color-accent-green);
+        }
+
+        .badge-official {
+            background: rgba(0, 255, 135, 0.3);
+            color: var(--color-accent-green);
+            border: 1px solid var(--color-accent-green);
+        }
+
+        .badge-recommended {
+            background: rgba(255, 68, 68, 0.2);
+            color: #ff4444;
+        }
+
+        .source-desc {
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .source-link {
+            display: inline-block;
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--color-accent-cyan);
+            color: var(--color-bg-primary);
+            text-align: center;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .source-link:hover {
+            background: #00b8d4;
+            transform: translateY(-2px);
+        }
+
+        .disclaimer-box {
+            background: rgba(255, 193, 7, 0.1);
+            border: 2px solid #ffc107;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .disclaimer-box p {
+            margin: 0;
+            color: var(--color-text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="bug-bounty-hub.html" class="nav-link active">Bug Bounty</a>
+                <a href="learn.html" class="nav-link">Learn</a>
+                <a href="labs.html" class="nav-link">Labs</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="sources-page">
+        <div class="container">
+            <!-- Header -->
+            <div class="sources-header">
+                <h1 class="gradient-text">🌐 Trusted Bug Bounty Sources</h1>
+                <p class="sources-intro">Official platforms, security blogs, research write-ups, and community resources
+                    to stay updated with the latest bug bounty trends and methodologies.</p>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="disclaimer-box">
+                <h3 style="color: #ffc107; margin-bottom: 0.5rem;">⚠️ Educational Purpose Only</h3>
+                <p><strong>All sources are provided for educational purposes.</strong> Only practice bug bounty on
+                    authorized platforms. We do not promote illegal hacking or unauthorized access.</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-section">
+                <div class="filter-chips">
+                    <button class="filter-chip active" data-type="all">All Sources</button>
+                    <button class="filter-chip" data-type="platform">Platforms</button>
+                    <button class="filter-chip" data-type="blog">Blogs</button>
+                    <button class="filter-chip" data-type="docs">Documentation</button>
+                    <button class="filter-chip" data-type="community">Community</button>
+                </div>
+            </div>
+
+            <!-- Official Bug Bounty Platforms -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h2 class="category-title">🎯 Official Bug Bounty Platforms</h2>
+                    <p class="category-desc">Authorized platforms for ethical bug hunting</p>
+                </div>
+                <div class="sources-grid">
+                    <!-- HackerOne -->
+                    <div class="source-card" data-type="platform">
+                        <div class="source-header">
+                            <div class="source-icon">🔐</div>
+                            <h3 class="source-name">HackerOne</h3>
+                        </div>
+                        <div class="source-badges">
+                            <span class="source-badge badge-platform">Platform</span>
+                            <span class="source-badge badge-official">Official</span>
+                            <span class="source-badge badge-recommended">Recommended</span>
+                        </div>
+                        <p class="source-desc">Leading bug bounty platform connecting security researchers with
+                            organizations. Great for beginners with comprehensive disclosure programs and educational
+                            resources.</p>
+                        <a href="https://www.hackerone.com" target="_blank" class="source-link">Visit HackerOne →</a>
+                    </div>
+
+                    <!-- Bugcrowd -->
+                    <div class="source-card" data-type="platform">
+                        <div class="source-header">
+                            <div class="source-icon">👥</div>
+                            <h3 class="source-name">Bugcrowd</h3>
+                        </div>
+                        <div class="source-badges">
+                            <span class="source-badge badge-platform">Platform</span>
+                            <span class="source-badge badge-official">Official</span>
+                        </div>
+                        <p class="source-desc">Crowdsourced cybersecurity platform with diverse programs. Excellent
+                            learning resources and active community for aspiring bug hunters.</p>
+                        <a href="https://www.bugcrowd.com" target="_blank" class="source-link">Visit Bugcrowd →</a>
+                    </div>
+
+                    <!-- Intigriti -->
+                    <div class="source-card" data-type="platform">
+                        <div class="source-header">
+                            <div class="source-icon">🇪🇺</div>
+                            <h3 class="source-name">Intigriti</h3>
+                        </div>
+                        <div class="source-badges">
+                            <span class="source-badge badge-platform">Platform</span>
+                            <span class="source-badge badge-official">Official</span>
+                        </div>
+                        <p class="source-desc">European bug bounty platform with strict quality standards. Known for
+                            excellent researcher support and transparent programs.</p>
+                        <a href="https://www.intigriti.com" target="_blank" class="source-link">Visit Intigriti →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Blogs & Write-ups -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h2 class="category-title">📝 Security Blogs & Research</h2>
+                    <p class="category-desc">Learn from real-world bug bounty write-ups and research</p>
+                </div>
+                <div class="sources-grid">
+                    <!-- PortSwigger Research -->
+                    <div class="source-card" data-type="blog">
+                        <div class="source-header">
+                            <div class="source-icon">🔬</div>
+                            <h3 class="source-name">PortSwigger Research</h3>
+                        </div>
+                        <div class="source-badges">
+                            <span class="source-badge badge-blog">Blog</span>
+                            <span class="source-badge badge-official">Official</span>
+                        </div>
+                        <p class="source-desc">Advanced web security research from the creators of Burp Suite. In-depth
+                            articles on cutting-edge vulnerabilities and exploitation techniques.</p>
+                        <a href="https://portswigger.net/research" target="_blank" class="source-link">Visit Research
+                            →</a>
+                    </div>
+
+                    <!-- Bug Bounty Write-ups -->
+                    <div class="source-card" data-type="blog">
+                        <div class="source-header">
+                            <div class="source-icon">📋</div>
+                            <h3 class="source-name">Medium Bug Bounty</h3>
+                        </div>
+                        <div class="source-badges">
+                            <span class="source-badge badge-blog">Blog</span>
+                            <span class="source-badge badge-community">Community</span>
+                        </div>
+                        <p class="source-desc">Collection of real bug bounty write-ups from security researchers
+                            worldwide. Perfect for learning practical exploitation techniques.</p>
+                        <a href="https://medium.com/tag/bug-bounty" target="_blank" class="source-link">Read Write-ups
+                            →</a>
+                    </div>
+
+                    <!-- Pentester Land -->
+                    <div class="source-card" data-type="blog">
+                        <div class="source-header">
+                            <div class="source-icon">🗺️</div>
+                            <h3 class="source-name">Pentester Land</h3>
+                        </div>
+                        <div class="source-badges">
+                            <span class="source-badge badge-blog">Blog</span>
+                            <span class="source-badge badge-recommended">Recommended</span>
+                        </div>
+                        <p class="source-desc">Weekly bug bounty write-up newsletter. Curated collection of best
+                            disclosed vulnerabilities and learning resources.</p>
+                        <a href="https://pentester.land" target="_blank" class="source-link">Visit Pentester Land →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documentation & Standards -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h2 class="category-title">📚 Documentation & Standards</h2>
+                    <p class="category-desc">Official documentation and security standards</p>
+                </div>
+                <div class="sources-grid">
+                    <!-- OWASP -->
+                    <div class="source-card" data-type="docs">
+                        <div class="source-header">
+                            <div class="source-icon">🛡️</div>
+                            <h3 class="source-name">OWASP</h3>
+                        </div>
+                        <div class="source-badges">
+                            <span class="source-badge badge-docs">Documentation</span>
+                            <span class="source-badge badge-official">Official</span>
+                        </div>
+                        <p class="source-desc">Open Web Application Security Project. Essential reading for
+                            understanding web vulnerabilities, testing methodologies, and security best practices.</p>
+                        <a href="https://owasp.org" target="_blank" class="source-link">Visit OWASP →</a>
+                    </div>
+
+                    <!-- HackerOne Hacktivity -->
+                    <div class="source-card" data-type="docs">
+                        <div class="source-header">
+                            <div class="source-icon">📊</div>
+                            <h3 class="source-name">Hacktivity</h3>
+                        </div>
+                        <div class="source-badges">
+                            <span class="source-badge badge-docs">Documentation</span>
+                            <span class="source-badge badge-platform">Platform</span>
+                        </div>
+                        <p class="source-desc">Public disclosure feed from HackerOne showing real vulnerability reports.
+                            Learn from actual submissions and researcher approaches.</p>
+                        <a href="https://hackerone.com/hacktivity" target="_blank" class="source-link">View Hacktivity
+                            →</a>
+                    </div>
+
+                    <!-- CWE -->
+                    <div class="source-card" data-type="docs">
+                        <div class="source-header">
+                            <div class="source-icon">📖</div>
+                            <h3 class="source-name">CWE Database</h3>
+                        </div>
+                        <div class="source-badges">
+                            <span class="source-badge badge-docs">Documentation</span>
+                            <span class="source-badge badge-official">Official</span>
+                        </div>
+                        <p class="source-desc">Common Weakness Enumeration - comprehensive dictionary of software
+                            security weaknesses. Essential reference for understanding vulnerability classifications.
+                        </p>
+                        <a href="https://cwe.mitre.org" target="_blank" class="source-link">Visit CWE →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Community & Learning -->
+            <div class="category-section">
+                <div class="category-header">
+                    <h2 class="category-title">👥 Community & Learning</h2>
+                    <p class="category-desc">Join communities and access free learning resources</p>
+                </div>
+                <div class="sources-grid">
+                    <!-- Bugcrowd University -->
+                    <div class="source-card" data-type="community">
+                        <div class="source-header">
+                            <div class="source-icon">🎓</div>
+                            <h3 class="source-name">Bugcrowd University</h3>
+                        </div>
+                        <div class="source-badges">
+                            <span class="source-badge badge-community">Community</span>
+                            <span class="source-badge badge-official">Official</span>
+                        </div>
+                        <p class="source-desc">Free bug bounty training from Bugcrowd. Structured courses covering web
+                            security fundamentals to advanced exploitation.</p>
+                        <a href="https://www.bugcrowd.com/hackers/bugcrowd-university/" target="_blank"
+                            class="source-link">Start Learning →</a>
+                    </div>
+
+                    <!-- HackerOne Discord -->
+                    <div class="source-card" data-type="community">
+                        <div class="source-header">
+                            <div class="source-icon">💬</div>
+                            <h3 class="source-name">Bug Bounty Discord</h3>
+                        </div>
+                        <div class="source-badges">
+                            <span class="source-badge badge-community">Community</span>
+                            <span class="source-badge badge-recommended">Recommended</span>
+                        </div>
+                        <p class="source-desc">Active Discord communities for bug bounty hunters. Ask questions, share
+                            knowledge, and network with experienced researchers.</p>
+                        <a href="https://discord.gg/bugbounty" target="_blank" class="source-link">Join Community →</a>
+                    </div>
+
+                    <!-- Reddit Bug Bounty -->
+                    <div class="source-card" data-type="community">
+                        <div class="source-header">
+                            <div class="source-icon">📱</div>
+                            <h3 class="source-name">r/bugbounty</h3>
+                        </div>
+                        <div class="source-badges">
+                            <span class="source-badge badge-community">Community</span>
+                        </div>
+                        <p class="source-desc">Reddit community for bug bounty discussions. Share experiences, ask
+                            questions, and stay updated with community insights.</p>
+                        <a href="https://reddit.com/r/bugbounty" target="_blank" class="source-link">Visit Subreddit
+                            →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Trusted learning resources</p>
+            </div>
+            <div class="footer-section">
+                <h4>Bug Bounty</h4>
+                <a href="bug-bounty-hub.html">Hub</a>
+                <a href="bug-bounty-books.html">Books</a>
+                <a href="bug-bounty-sources.html">Sources</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Filter functionality
+        const filterChips = document.querySelectorAll('.filter-chip');
+        const sourceCards = document.querySelectorAll('.source-card');
+
+        filterChips.forEach(chip => {
+            chip.addEventListener('click', function () {
+                // Update active state
+                filterChips.forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+
+                const filterType = this.getAttribute('data-type');
+
+                // Filter cards
+                sourceCards.forEach(card => {
+                    const cardType = card.getAttribute('data-type');
+                    if (filterType === 'all' || cardType === filterType) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

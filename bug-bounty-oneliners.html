@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One-Liners Collection - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .oneliners-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .oneliners-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .oneliners-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .category-section {
+            margin-bottom: 3rem;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #a855f7;
+        }
+
+        .category-header h2 {
+            margin: 0;
+            color: #fff;
+            font-size: 1.5rem;
+        }
+
+        .oneliner-card {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .oneliner-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            background: rgba(168, 85, 247, 0.1);
+            border-bottom: 1px solid #333;
+        }
+
+        .oneliner-title {
+            font-weight: 600;
+            color: #a855f7;
+        }
+
+        .oneliner-tags {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            font-size: 0.65rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .tag-bash {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+        }
+
+        .tag-go {
+            background: rgba(0, 172, 215, 0.2);
+            color: #00acd7;
+        }
+
+        .tag-python {
+            background: rgba(255, 213, 79, 0.2);
+            color: #ffd54f;
+        }
+
+        .oneliner-code {
+            padding: 1.25rem;
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 0.85rem;
+            color: #e0e0e0;
+            background: #0d1117;
+            position: relative;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            line-height: 1.6;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #888;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(168, 85, 247, 0.3);
+            color: #a855f7;
+        }
+
+        .oneliner-note {
+            padding: 0.75rem 1.25rem;
+            background: rgba(0, 229, 255, 0.05);
+            border-top: 1px solid #333;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .oneliner-note code {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.125rem 0.375rem;
+            border-radius: 4px;
+            color: #00e5ff;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: #1a1a2e;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #a855f7;
+        }
+
+        .filter-btn {
+            padding: 1rem 1.5rem;
+            background: #1a1a2e;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #aaa;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: rgba(168, 85, 247, 0.2);
+            border-color: #a855f7;
+            color: #a855f7;
+        }
+
+        @media (max-width: 768px) {
+            .oneliners-hero h1 {
+                font-size: 2rem;
+            }
+
+            .oneliner-code {
+                font-size: 0.75rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="bug-bounty-tools.html">Tools</a>
+                <a href="bug-bounty-payloads.html">Payloads</a>
+                <a href="bug-bounty-oneliners.html" class="active">One-Liners</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="oneliners-hero">
+        <h1>⚡ Bug Bounty One-Liners</h1>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto;">Copy-paste ready commands for reconnaissance,
+            scanning, and exploitation.</p>
+    </section>
+
+    <div class="oneliners-container">
+        <div class="search-filter">
+            <div class="search-box">
+                <input type="text" id="searchOneliners" placeholder="Search one-liners..." onkeyup="filterOneliners()">
+            </div>
+            <button class="filter-btn active" onclick="filterCategory('all', this)">All</button>
+            <button class="filter-btn" onclick="filterCategory('recon', this)">Recon</button>
+            <button class="filter-btn" onclick="filterCategory('subdomain', this)">Subdomains</button>
+            <button class="filter-btn" onclick="filterCategory('scan', this)">Scanning</button>
+            <button class="filter-btn" onclick="filterCategory('js', this)">JS Analysis</button>
+        </div>
+
+        <!-- Subdomain Enumeration -->
+        <section class="category-section" data-category="subdomain">
+            <div class="category-header">
+                <span style="font-size: 1.5rem;">🌐</span>
+                <h2>Subdomain Enumeration</h2>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Subfinder + httpx Live Subdomains</span>
+                    <div class="oneliner-tags"><span class="tag tag-go">Go Tools</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>subfinder
+                    -d target.com -silent | httpx -silent -o live_subdomains.txt</div>
+                <div class="oneliner-note">💡 Discovers subdomains and filters only live ones. Output saved to
+                    <code>live_subdomains.txt</code></div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Multi-Source Subdomain Collection</span>
+                    <div class="oneliner-tags"><span class="tag tag-bash">Bash</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>(subfinder
+                    -d target.com -silent; amass enum -passive -d target.com; assetfinder --subs-only target.com) | sort
+                    -u > all_subs.txt</div>
+                <div class="oneliner-note">💡 Combines multiple tools for maximum subdomain coverage</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Find Subdomains with CNAME Records</span>
+                    <div class="oneliner-tags"><span class="tag tag-bash">Bash</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    subs.txt | dnsx -cname -silent | tee cname_records.txt</div>
+                <div class="oneliner-note">💡 Useful for finding subdomain takeover opportunities</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Certificate Transparency Subdomains</span>
+                    <div class="oneliner-tags"><span class="tag tag-bash">Bash</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>curl -s
+                    "https://crt.sh/?q=%25.target.com&output=json" | jq -r '.[].name_value' | sed 's/\*\.//g' | sort -u
+                </div>
+                <div class="oneliner-note">💡 Uses crt.sh to find subdomains from SSL certificates</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Subdomain Bruteforce with Wordlist</span>
+                    <div class="oneliner-tags"><span class="tag tag-go">Go Tools</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>puredns
+                    bruteforce /path/to/wordlist.txt target.com -r resolvers.txt -w bruteforced_subs.txt</div>
+                <div class="oneliner-note">💡 Active bruteforcing with DNS resolution validation</div>
+            </div>
+        </section>
+
+        <!-- Recon -->
+        <section class="category-section" data-category="recon">
+            <div class="category-header">
+                <span style="font-size: 1.5rem;">🔍</span>
+                <h2>Reconnaissance</h2>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Fetch All URLs from Wayback Machine</span>
+                    <div class="oneliner-tags"><span class="tag tag-bash">Bash</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>echo
+                    "target.com" | waybackurls | sort -u > wayback_urls.txt</div>
+                <div class="oneliner-note">💡 Extracts historical URLs from the Wayback Machine</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Find Parameters from Wayback</span>
+                    <div class="oneliner-tags"><span class="tag tag-bash">Bash</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    wayback_urls.txt | grep "?" | unfurl -u keys | sort -u > parameters.txt</div>
+                <div class="oneliner-note">💡 Extracts unique parameter names for fuzzing</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Get All URLs with Parameters</span>
+                    <div class="oneliner-tags"><span class="tag tag-go">Go Tools</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>echo
+                    "target.com" | gau --threads 5 | grep "=" | uro > urls_with_params.txt</div>
+                <div class="oneliner-note">💡 Finds URLs with parameters and removes duplicates</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Find Admin/Login Pages</span>
+                    <div class="oneliner-tags"><span class="tag tag-bash">Bash</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    urls.txt | grep -iE "(admin|login|signin|dashboard|portal|register)" | sort -u</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Find API Endpoints</span>
+                    <div class="oneliner-tags"><span class="tag tag-bash">Bash</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    urls.txt | grep -iE "(api|v1|v2|graphql|rest|json|xml)" | sort -u</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Technology Detection</span>
+                    <div class="oneliner-tags"><span class="tag tag-go">Go Tools</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    live_subs.txt | httpx -silent -tech-detect -json | jq '{url: .url, techs: .tech}'</div>
+            </div>
+        </section>
+
+        <!-- Scanning -->
+        <section class="category-section" data-category="scan">
+            <div class="category-header">
+                <span style="font-size: 1.5rem;">🎯</span>
+                <h2>Vulnerability Scanning</h2>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Nuclei Scan with All Templates</span>
+                    <div class="oneliner-tags"><span class="tag tag-go">Go Tools</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>nuclei -l
+                    live_subs.txt -t ~/nuclei-templates/ -severity critical,high -o nuclei_results.txt</div>
+                <div class="oneliner-note">💡 Scans for critical and high severity vulnerabilities</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Directory Bruteforce with ffuf</span>
+                    <div class="oneliner-tags"><span class="tag tag-go">Go Tools</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>ffuf -u
+                    https://target.com/FUZZ -w /path/to/wordlist.txt -mc 200,301,302,403 -o ffuf_results.json</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Mass Subdomain Takeover Check</span>
+                    <div class="oneliner-tags"><span class="tag tag-go">Go Tools</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    subs.txt | dnsx -cname -silent | grep -v "target.com" | nuclei -t ~/nuclei-templates/takeovers/
+                </div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">XSS Parameter Testing</span>
+                    <div class="oneliner-tags"><span class="tag tag-go">Go Tools</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    urls_with_params.txt | kxss | tee reflected_params.txt</div>
+                <div class="oneliner-note">💡 Finds parameters that reflect user input (potential XSS)</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Dalfox XSS Scanning</span>
+                    <div class="oneliner-tags"><span class="tag tag-go">Go Tools</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    urls_with_params.txt | dalfox pipe --silence --skip-bav -o xss_found.txt</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Find Open Redirects</span>
+                    <div class="oneliner-tags"><span class="tag tag-bash">Bash</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    urls_with_params.txt | grep -iE "(url=|redirect=|next=|dest=|return=|go=|out=|rurl=)" | tee
+                    potential_redirect.txt</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">SSRF Parameter Detection</span>
+                    <div class="oneliner-tags"><span class="tag tag-bash">Bash</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    urls_with_params.txt | grep -iE "(url=|uri=|path=|src=|dest=|file=|page=|document=|callback=)" | tee
+                    ssrf_params.txt</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">CORS Misconfiguration Check</span>
+                    <div class="oneliner-tags"><span class="tag tag-bash">Bash</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    live_subs.txt | while read url; do curl -sIH "Origin: https://evil.com" "$url" | grep -i
+                    "access-control" && echo "$url"; done</div>
+            </div>
+        </section>
+
+        <!-- JavaScript Analysis -->
+        <section class="category-section" data-category="js">
+            <div class="category-header">
+                <span style="font-size: 1.5rem;">📜</span>
+                <h2>JavaScript Analysis</h2>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Extract All JavaScript Files</span>
+                    <div class="oneliner-tags"><span class="tag tag-go">Go Tools</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    live_subs.txt | getJS --complete | sort -u > all_js_files.txt</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Find Endpoints in JS Files</span>
+                    <div class="oneliner-tags"><span class="tag tag-python">Python</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    all_js_files.txt | while read url; do python3 linkfinder.py -i "$url" -o cli; done | sort -u >
+                    js_endpoints.txt</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Find Secrets in JS Files</span>
+                    <div class="oneliner-tags"><span class="tag tag-python">Python</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    all_js_files.txt | while read url; do python3 secretfinder.py -i "$url" -o cli; done | tee
+                    js_secrets.txt</div>
+                <div class="oneliner-note">💡 Finds API keys, tokens, and other secrets in JavaScript</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Grep for Sensitive Data in JS</span>
+                    <div class="oneliner-tags"><span class="tag tag-bash">Bash</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    all_js_files.txt | xargs -I{} curl -s {} | grep -iE
+                    "(api[_-]?key|secret|password|token|auth|aws|firebase)" | sort -u</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Download & Analyze JS Files</span>
+                    <div class="oneliner-tags"><span class="tag tag-bash">Bash</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>mkdir
+                    js_files && cat all_js_files.txt | xargs -I{} sh -c 'curl -s "{}" -o "js_files/$(echo {} | md5sum |
+                    cut -d" " -f1).js"'</div>
+            </div>
+        </section>
+
+        <!-- Port Scanning -->
+        <section class="category-section" data-category="recon">
+            <div class="category-header">
+                <span style="font-size: 1.5rem;">🔌</span>
+                <h2>Port Scanning</h2>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Fast Port Scan with Naabu</span>
+                    <div class="oneliner-tags"><span class="tag tag-go">Go Tools</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    subs.txt | naabu -silent -top-ports 1000 | tee open_ports.txt</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Masscan Quick Scan</span>
+                    <div class="oneliner-tags"><span class="tag tag-bash">Bash</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>masscan -iL
+                    ips.txt -p1-65535 --rate=10000 -oG masscan_results.txt</div>
+                <div class="oneliner-note">⚠️ Use responsibly - high rate scanning may trigger alerts</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Find HTTP Services on All Ports</span>
+                    <div class="oneliner-tags"><span class="tag tag-go">Go Tools</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    open_ports.txt | httpx -silent -title -status-code -tech-detect -json -o http_services.json</div>
+            </div>
+        </section>
+
+        <!-- Sensitive Files -->
+        <section class="category-section" data-category="scan">
+            <div class="category-header">
+                <span style="font-size: 1.5rem;">📁</span>
+                <h2>Sensitive File Discovery</h2>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Find Backup Files</span>
+                    <div class="oneliner-tags"><span class="tag tag-bash">Bash</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    live_subs.txt | while read url; do for ext in .bak .backup .old .sql .zip .tar.gz .git; do curl -sIL
+                    "$url$ext" | grep "200 OK" && echo "$url$ext"; done; done</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Find Exposed .git Directories</span>
+                    <div class="oneliner-tags"><span class="tag tag-go">Go Tools</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    live_subs.txt | httpx -path "/.git/config" -silent -mc 200 -o exposed_git.txt</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Check for env Files</span>
+                    <div class="oneliner-tags"><span class="tag tag-go">Go Tools</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>cat
+                    live_subs.txt | httpx -path "/.env" -silent -mc 200 -o exposed_env.txt</div>
+            </div>
+
+            <div class="oneliner-card">
+                <div class="oneliner-header">
+                    <span class="oneliner-title">Find Configuration Files</span>
+                    <div class="oneliner-tags"><span class="tag tag-bash">Bash</span></div>
+                </div>
+                <div class="oneliner-code"><button class="copy-btn" onclick="copyCode(this)">📋 Copy</button>for path in
+                    "/.env" "/.env.backup" "/config.php" "/wp-config.php" "/web.config" "/.htaccess" "/robots.txt"
+                    "/sitemap.xml"; do cat live_subs.txt | httpx -path "$path" -mc 200 -silent; done | tee
+                    config_files.txt</div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Use responsibly and legally.</p>
+    </footer>
+
+    <script>
+        function copyCode(btn) {
+            const code = btn.parentElement.textContent.replace('📋 Copy', '').trim();
+            navigator.clipboard.writeText(code);
+            btn.textContent = '✅ Copied!';
+            setTimeout(() => btn.textContent = '📋 Copy', 2000);
+        }
+
+        function filterOneliners() {
+            const search = document.getElementById('searchOneliners').value.toLowerCase();
+            document.querySelectorAll('.oneliner-card').forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(search) ? 'block' : 'none';
+            });
+        }
+
+        function filterCategory(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.category-section').forEach(section => {
+                if (category === 'all' || section.dataset.category === category) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Recommended Bug Bounty Books - Educational Resources for Ethical Hackers">
+    <title>Bug Bounty Books - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .books-page {
+            padding: 8rem 0 4rem;
+            min-height: 100vh;
+        }
+
+        .books-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .books-intro {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            text-align: center;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .disclaimer-box {
+            background: rgba(255, 193, 7, 0.1);
+            border: 2px solid #ffc107;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .disclaimer-box p {
+            margin: 0;
+            color: var(--color-text-secondary);
+        }
+
+        .filters-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            color: var(--color-text-primary);
+            font-size: 1rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-accent-cyan);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--color-accent-cyan);
+        }
+
+        .filter-btn.active {
+            background: var(--color-accent-cyan);
+            color: var(--color-bg-primary);
+            border-color: var(--color-accent-cyan);
+        }
+
+        .category-section {
+            margin-bottom: 4rem;
+        }
+
+        .category-header {
+            margin-bottom: 2rem;
+        }
+
+        .category-header h2 {
+            color: var(--color-accent-cyan);
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-description {
+            color: var(--color-text-muted);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .book-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-card:hover {
+            border-color: var(--color-accent-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.2);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), rgba(0, 255, 135, 0.1));
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .book-badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .book-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-beginner {
+            background: rgba(0, 229, 255, 0.2);
+            color: var(--color-accent-cyan);
+        }
+
+        .badge-intermediate {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        .badge-advanced {
+            background: rgba(255, 68, 68, 0.2);
+            color: #ff4444;
+        }
+
+        .badge-must-read {
+            background: rgba(0, 255, 135, 0.2);
+            color: var(--color-accent-green);
+        }
+
+        .badge-recommended {
+            background: rgba(138, 43, 226, 0.2);
+            color: #ba68c8;
+        }
+
+        .book-title {
+            color: var(--color-text-primary);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-author {
+            color: var(--color-accent-cyan);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .book-description {
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .book-topics {
+            margin-bottom: 1rem;
+        }
+
+        .book-topics h4 {
+            color: var(--color-text-primary);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .topics-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .topic-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+
+        .book-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-book {
+            flex: 1;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-buy {
+            background: var(--color-accent-cyan);
+            color: var(--color-bg-primary);
+        }
+
+        .btn-buy:hover {
+            background: #00b8d4;
+        }
+
+        .btn-free {
+            background: var(--color-accent-green);
+            color: var(--color-bg-primary);
+        }
+
+        .btn-free:hover {
+            background: #00d68f;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--color-text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="learn.html" class="nav-link">Learn</a>
+                <a href="labs.html" class="nav-link">Labs</a>
+                <a href="bug-bounty-pro.html" class="nav-link active">Bug Bounty</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="books-page">
+        <div class="container">
+            <!-- Header -->
+            <div class="books-header">
+                <h1 class="gradient-text">📚 Bug Bounty Books - Recommended Reading</h1>
+                <p class="books-intro">Books help build strong fundamentals before practical bug bounty hunting. This
+                    curated list includes the best resources for understanding web security, vulnerability research, and
+                    professional bug hunting methodology.</p>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="disclaimer-box">
+                <h3 style="color: #ffc107; margin-bottom: 0.5rem;">⚠️ Educational Purpose Only</h3>
+                <p><strong>This book list is for educational purposes only.</strong> We do not host or promote pirated
+                    or copyrighted material. All links direct to official purchase pages or author-approved free
+                    resources.</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-section">
+                <div class="filter-controls">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" class="search-input"
+                            placeholder="🔍 Search books by title, author, or topic...">
+                    </div>
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-level="all">All Levels</button>
+                        <button class="filter-btn" data-level="beginner">Beginner</button>
+                        <button class="filter-btn" data-level="intermediate">Intermediate</button>
+                        <button class="filter-btn" data-level="advanced">Advanced</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beginner Bug Bounty Books -->
+            <div class="category-section" data-category="beginner">
+                <div class="category-header">
+                    <h2>🟢 Beginner Bug Bounty Books</h2>
+                    <p class="category-description">Perfect for those starting their bug bounty journey</p>
+                </div>
+                <div class="books-grid">
+                    <!-- Book 1 -->
+                    <div class="book-card" data-level="beginner"
+                        data-search="web application hackers handbook bug bounty pentesting">
+                        <div class="book-cover">📖 Book Cover Image</div>
+                        <div class="book-badges">
+                            <span class="book-badge badge-beginner">Beginner</span>
+                            <span class="book-badge badge-must-read">Must Read</span>
+                            <span class="book-badge badge-recommended">Recommended for Bug Bounty</span>
+                        </div>
+                        <h3 class="book-title">The Web Application Hacker's Handbook</h3>
+                        <p class="book-author">by Dafydd Stuttard & Marcus Pinto</p>
+                        <p class="book-description">The definitive guide to web application security. Covers fundamental
+                            concepts, common vulnerabilities, and practical testing methodologies essential for bug
+                            bounty hunters.</p>
+                        <div class="book-topics">
+                            <h4>Key Topics:</h4>
+                            <div class="topics-list">
+                                <span class="topic-tag">OWASP Top 10</span>
+                                <span class="topic-tag">SQL Injection</span>
+                                <span class="topic-tag">XSS</span>
+                                <span class="topic-tag">CSRF</span>
+                                <span class="topic-tag">Authentication Bypass</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="https://www.amazon.com" target="_blank" class="btn-book btn-buy">📦 Buy Official
+                                Copy</a>
+                        </div>
+                    </div>
+
+                    <!-- Book 2 -->
+                    <div class="book-card" data-level="beginner"
+                        data-search="bug bounty bootcamp ofjaaah pentesting hacking">
+                        <div class="book-cover">📖 Book Cover Image</div>
+                        <div class="book-badges">
+                            <span class="book-badge badge-beginner">Beginner</span>
+                            <span class="book-badge badge-recommended">Recommended for Bug Bounty</span>
+                        </div>
+                        <h3 class="book-title">Bug Bounty Bootcamp</h3>
+                        <p class="book-author">by Vickie Li</p>
+                        <p class="book-description">A comprehensive guide specifically written for bug bounty hunters.
+                            Perfect for beginners, covering vulnerability types, hunting methodology, and report
+                            writing.</p>
+                        <div class="book-topics">
+                            <h4>Key Topics:</h4>
+                            <div class="topics-list">
+                                <span class="topic-tag">Bug Bounty Basics</span>
+                                <span class="topic-tag">Recon Methodology</span>
+                                <span class="topic-tag">Report Writing</span>
+                                <span class="topic-tag">IDOR</span>
+                                <span class="topic-tag">SSRF</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="https://www.amazon.com" target="_blank" class="btn-book btn-buy">📦 Buy Official
+                                Copy</a>
+                        </div>
+                    </div>
+
+                    <!-- Book 3 -->
+                    <div class="book-card" data-level="beginner" data-search="real world bug hunting peter yaworski">
+                        <div class="book-cover">📖 Book Cover Image</div>
+                        <div class="book-badges">
+                            <span class="book-badge badge-beginner">Beginner</span>
+                            <span class="book-badge badge-must-read">Must Read</span>
+                        </div>
+                        <h3 class="book-title">Real-World Bug Hunting</h3>
+                        <p class="book-author">by Peter Yaworski</p>
+                        <p class="book-description">Learn from real bug bounty submissions. This book breaks down actual
+                            vulnerabilities found by hunters, making it perfect for understanding practical bug hunting.
+                        </p>
+                        <div class="book-topics">
+                            <h4>Key Topics:</h4>
+                            <div class="topics-list">
+                                <span class="topic-tag">Real Case Studies</span>
+                                <span class="topic-tag">XXE</span>
+                                <span class="topic-tag">Open Redirect</span>
+                                <span class="topic-tag">RCE</span>
+                                <span class="topic-tag">Practical Examples</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="https://www.amazon.com" target="_blank" class="btn-book btn-buy">📦 Buy Official
+                                Copy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Web Application Security -->
+            <div class="category-section" data-category="intermediate">
+                <div class="category-header">
+                    <h2>🟡 Web Application Security</h2>
+                    <p class="category-description">Deep dive into web vulnerabilities and exploitation</p>
+                </div>
+                <div class="books-grid">
+                    <!-- Book 4 -->
+                    <div class="book-card" data-level="intermediate"
+                        data-search="tangled web michal zalewski browser security">
+                        <div class="book-cover">📖 Book Cover Image</div>
+                        <div class="book-badges">
+                            <span class="book-badge badge-intermediate">Intermediate</span>
+                            <span class="book-badge badge-must-read">Must Read</span>
+                        </div>
+                        <h3 class="book-title">The Tangled Web</h3>
+                        <p class="book-author">by Michal Zalewski</p>
+                        <p class="book-description">A deep exploration of browser security and web protocols. Essential
+                            for understanding how modern web applications work and where vulnerabilities hide.</p>
+                        <div class="book-topics">
+                            <h4>Key Topics:</h4>
+                            <div class="topics-list">
+                                <span class="topic-tag">Browser Security</span>
+                                <span class="topic-tag">Same-Origin Policy</span>
+                                <span class="topic-tag">HTTP/HTTPS</span>
+                                <span class="topic-tag">Cookies</span>
+                                <span class="topic-tag">Content Security</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="https://www.amazon.com" target="_blank" class="btn-book btn-buy">📦 Buy Official
+                                Copy</a>
+                        </div>
+                    </div>
+
+                    <!-- Book 5 -->
+                    <div class="book-card" data-level="intermediate"
+                        data-search="owasp testing guide security pentesting">
+                        <div class="book-cover">📖 Book Cover Image</div>
+                        <div class="book-badges">
+                            <span class="book-badge badge-intermediate">Intermediate</span>
+                            <span class="book-badge badge-recommended">Recommended for Bug Bounty</span>
+                        </div>
+                        <h3 class="book-title">OWASP Testing Guide</h3>
+                        <p class="book-author">by OWASP Community</p>
+                        <p class="book-description">The official OWASP testing methodology. Comprehensive coverage of
+                            web application security testing techniques used by professionals worldwide.</p>
+                        <div class="book-topics">
+                            <h4>Key Topics:</h4>
+                            <div class="topics-list">
+                                <span class="topic-tag">Testing Methodology</span>
+                                <span class="topic-tag">OWASP Top 10</span>
+                                <span class="topic-tag">Security Testing</span>
+                                <span class="topic-tag">Best Practices</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank"
+                                class="btn-book btn-free">📖 Read Free (Official)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Bug Bounty & Exploitation -->
+            <div class="category-section" data-category="advanced">
+                <div class="category-header">
+                    <h2>🔴 Advanced Bug Bounty & Exploitation</h2>
+                    <p class="category-description">For experienced hunters seeking advanced techniques</p>
+                </div>
+                <div class="books-grid">
+                    <!-- Book 6 -->
+                    <div class="book-card" data-level="advanced"
+                        data-search="advanced penetration testing wil allsopp red team">
+                        <div class="book-cover">📖 Book Cover Image</div>
+                        <div class="book-badges">
+                            <span class="book-badge badge-advanced">Advanced</span>
+                            <span class="book-badge badge-recommended">Recommended for Bug Bounty</span>
+                        </div>
+                        <h3 class="book-title">Advanced Penetration Testing</h3>
+                        <p class="book-author">by Wil Allsopp</p>
+                        <p class="book-description">Advanced techniques for red team operations and complex penetration
+                            testing scenarios. Covers sophisticated attack methods and evasion techniques.</p>
+                        <div class="book-topics">
+                            <h4>Key Topics:</h4>
+                            <div class="topics-list">
+                                <span class="topic-tag">Red Teaming</span>
+                                <span class="topic-tag">Advanced Exploitation</span>
+                                <span class="topic-tag">Evasion Techniques</span>
+                                <span class="topic-tag">Post-Exploitation</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="https://www.amazon.com" target="_blank" class="btn-book btn-buy">📦 Buy Official
+                                Copy</a>
+                        </div>
+                    </div>
+
+                    <!-- Book 7 -->
+                    <div class="book-card" data-level="advanced"
+                        data-search="black hat python justin seitz programming hacking">
+                        <div class="book-cover">📖 Book Cover Image</div>
+                        <div class="book-badges">
+                            <span class="book-badge badge-advanced">Advanced</span>
+                        </div>
+                        <h3 class="book-title">Black Hat Python</h3>
+                        <p class="book-author">by Justin Seitz</p>
+                        <p class="book-description">Learn to write custom hacking tools using Python. Essential for bug
+                            bounty hunters who want to automate reconnaissance and exploitation.</p>
+                        <div class="book-topics">
+                            <h4>Key Topics:</h4>
+                            <div class="topics-list">
+                                <span class="topic-tag">Python Programming</span>
+                                <span class="topic-tag">Custom Tools</span>
+                                <span class="topic-tag">Automation</span>
+                                <span class="topic-tag">Exploit Development</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="https://www.amazon.com" target="_blank" class="btn-book btn-buy">📦 Buy Official
+                                Copy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mindset, Methodology & Reporting -->
+            <div class="category-section" data-category="methodology">
+                <div class="category-header">
+                    <h2>🧠 Mindset, Methodology & Reporting</h2>
+                    <p class="category-description">Build the right approach to bug hunting</p>
+                </div>
+                <div class="books-grid">
+                    <!-- Book 8 -->
+                    <div class="book-card" data-level="beginner" data-search="hacker playbook peter kim methodology">
+                        <div class="book-cover">📖 Book Cover Image</div>
+                        <div class="book-badges">
+                            <span class="book-badge badge-beginner">Beginner</span>
+                            <span class="book-badge badge-recommended">Recommended for Bug Bounty</span>
+                        </div>
+                        <h3 class="book-title">The Hacker Playbook 3</h3>
+                        <p class="book-author">by Peter Kim</p>
+                        <p class="book-description">Practical penetration testing methodology with real-world scenarios.
+                            Excellent for understanding the mindset and systematic approach to security testing.</p>
+                        <div class="book-topics">
+                            <h4>Key Topics:</h4>
+                            <div class="topics-list">
+                                <span class="topic-tag">Methodology</span>
+                                <span class="topic-tag">Practical Scenarios</span>
+                                <span class="topic-tag">Tools & Techniques</span>
+                                <span class="topic-tag">Attack Chains</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="https://www.amazon.com" target="_blank" class="btn-book btn-buy">📦 Buy Official
+                                Copy</a>
+                        </div>
+                    </div>
+
+                    <!-- Book 9 -->
+                    <div class="book-card" data-level="intermediate"
+                        data-search="tribe of hackers interviews security professionals">
+                        <div class="book-cover">📖 Book Cover Image</div>
+                        <div class="book-badges">
+                            <span class="book-badge badge-intermediate">Intermediate</span>
+                        </div>
+                        <h3 class="book-title">Tribe of Hackers</h3>
+                        <p class="book-author">by Marcus J. Carey & Jennifer Jin</p>
+                        <p class="book-description">Insights from industry professionals on cybersecurity careers,
+                            mindset, and best practices. Great for understanding the professional bug bounty landscape.
+                        </p>
+                        <div class="book-topics">
+                            <h4>Key Topics:</h4>
+                            <div class="topics-list">
+                                <span class="topic-tag">Career Advice</span>
+                                <span class="topic-tag">Professional Mindset</span>
+                                <span class="topic-tag">Industry Insights</span>
+                                <span class="topic-tag">Best Practices</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="https://www.amazon.com" target="_blank" class="btn-book btn-buy">📦 Buy Official
+                                Copy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <h3>No books found matching your search.</h3>
+                <p>Try adjusting your filters or search terms.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Educational cybersecurity resources</p>
+            </div>
+            <div class="footer-section">
+                <h4>Bug Bounty</h4>
+                <a href="bug-bounty-pro.html">Bug Bounty Pro</a>
+                <a href="bug-bounty-pro-90day.html">90-Day Roadmap</a>
+                <a href="bug-bounty-books.html">Recommended Books</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="terms.html">Terms</a>
+                <a href="privacy-policy.html">Privacy</a>
+            </div>
+            <div class="footer-section">
+                <h4>Learn</h4>
+                <a href="learn.html">Courses</a>
+                <a href="labs.html">Labs</a>
+                <a href="roadmaps.html">Roadmap</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. All rights reserved. | For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const bookCards = document.querySelectorAll('.book-card');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const noResults = document.getElementById('noResults');
+
+        let currentLevel = 'all';
+
+        // Search books
+        searchInput.addEventListener('input', function () {
+            filterBooks();
+        });
+
+        // Level filter
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentLevel = this.getAttribute('data-level');
+                filterBooks();
+            });
+        });
+
+        function filterBooks() {
+            const searchTerm = searchInput.value.toLowerCase();
+            let visibleCount = 0;
+
+            bookCards.forEach(card => {
+                const cardLevel = card.getAttribute('data-level');
+                const searchData = card.getAttribute('data-search');
+
+                const levelMatch = currentLevel === 'all' || cardLevel === currentLevel;
+                const searchMatch = searchTerm === '' || searchData.includes(searchTerm);
+
+                if (levelMatch && searchMatch) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Show/hide no results message
+            if (visibleCount === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+        }
+
+        // Smooth scroll to categories
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

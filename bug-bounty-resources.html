@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Bounty Resources - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .resources-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #16213e 70%, #0f3460 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resources-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .resources-hero h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #00e5ff 0%, #00ff87 50%, #ff4757 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .resources-hero p {
+            color: #aaa;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00e5ff;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.875rem;
+        }
+
+        .resources-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: #888;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .resource-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 229, 255, 0.15);
+        }
+
+        .resource-card.tools:hover {
+            border-color: #00e5ff;
+        }
+
+        .resource-card.checklists:hover {
+            border-color: #22c55e;
+        }
+
+        .resource-card.payloads:hover {
+            border-color: #ff4757;
+        }
+
+        .resource-card.platforms:hover {
+            border-color: #fbbf24;
+        }
+
+        .resource-card.oneliners:hover {
+            border-color: #a855f7;
+        }
+
+        .resource-card.writeups:hover {
+            border-color: #ec4899;
+        }
+
+        .resource-card.templates:hover {
+            border-color: #10b981;
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tools .card-icon {
+            background: rgba(0, 229, 255, 0.15);
+        }
+
+        .checklists .card-icon {
+            background: rgba(34, 197, 94, 0.15);
+        }
+
+        .payloads .card-icon {
+            background: rgba(255, 71, 87, 0.15);
+        }
+
+        .platforms .card-icon {
+            background: rgba(251, 191, 36, 0.15);
+        }
+
+        .oneliners .card-icon {
+            background: rgba(168, 85, 247, 0.15);
+        }
+
+        .writeups .card-icon {
+            background: rgba(236, 72, 153, 0.15);
+        }
+
+        .templates .card-icon {
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-desc {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-stats {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .card-stat {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .card-stat strong {
+            color: #00e5ff;
+        }
+
+        .card-arrow {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            color: #444;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .resource-card:hover .card-arrow {
+            color: #00e5ff;
+            transform: translateX(5px);
+        }
+
+        .quick-links {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .quick-links h3 {
+            color: #fff;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1.25rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .quick-link:hover {
+            background: rgba(0, 229, 255, 0.1);
+            color: #00e5ff;
+        }
+
+        .getting-started {
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .getting-started h2 {
+            color: #fff;
+            margin-bottom: 2rem;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 2rem;
+            width: 280px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00e5ff, #00ff87);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        .step h4 {
+            color: #fff;
+            margin-bottom: 0.75rem;
+        }
+
+        .step p {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .resources-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="roadmaps.html">Roadmaps</a>
+                <a href="bug-bounty-resources.html" class="active">Bug Bounty</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="resources-hero">
+        <h1>🎯 Bug Bounty Resources</h1>
+        <p>Everything you need to start and excel in bug bounty hunting. Tools, checklists, payloads, and more.</p>
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value">30+</div>
+                <div class="stat-label">Tools Listed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">125+</div>
+                <div class="stat-label">Checklist Items</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">100+</div>
+                <div class="stat-label">Payloads</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">10+</div>
+                <div class="stat-label">Platforms</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="resources-container">
+        <div class="section-title">
+            <h2>📚 Complete Resource Library</h2>
+            <p>Navigate through our comprehensive collection of bug bounty resources</p>
+        </div>
+
+        <div class="resources-grid">
+            <a href="bug-bounty-tools.html" class="resource-card tools">
+                <div class="card-icon">🛠️</div>
+                <div class="card-title">Tools Directory</div>
+                <p class="card-desc">Curated collection of essential bug bounty tools including reconnaissance,
+                    scanning, exploitation, and automation tools.</p>
+                <div class="card-stats">
+                    <span class="card-stat"><strong>30+</strong> Tools</span>
+                    <span class="card-stat"><strong>7</strong> Categories</span>
+                </div>
+            </a>
+
+            <a href="bug-bounty-checklists.html" class="resource-card checklists">
+                <div class="card-icon">✅</div>
+                <div class="card-title">Testing Checklists</div>
+                <p class="card-desc">Comprehensive security testing checklists for web apps, APIs, mobile apps, and
+                    cloud infrastructure with progress tracking.</p>
+                <div class="card-stats">
+                    <span class="card-stat"><strong>125+</strong> Items</span>
+                    <span class="card-stat"><strong>4</strong> Categories</span>
+                </div>
+            </a>
+
+            <a href="bug-bounty-payloads.html" class="resource-card payloads">
+                <div class="card-icon">💣</div>
+                <div class="card-title">Vulnerability Payloads</div>
+                <p class="card-desc">Ready-to-use payloads for XSS, SQL Injection, SSRF, Command Injection, XXE, LFI/RFI
+                    with WAF bypass techniques.</p>
+                <div class="card-stats">
+                    <span class="card-stat"><strong>100+</strong> Payloads</span>
+                    <span class="card-stat"><strong>6</strong> Vuln Types</span>
+                </div>
+            </a>
+
+            <a href="bug-bounty-platforms.html" class="resource-card platforms">
+                <div class="card-icon">💰</div>
+                <div class="card-title">Bug Bounty Platforms</div>
+                <p class="card-desc">Complete guide to bug bounty platforms including HackerOne, Bugcrowd, Intigriti,
+                    and direct company programs.</p>
+                <div class="card-stats">
+                    <span class="card-stat"><strong>10+</strong> Platforms</span>
+                    <span class="card-stat"><strong>Tips</strong> Included</span>
+                </div>
+            </a>
+
+            <a href="bug-bounty-oneliners.html" class="resource-card oneliners">
+                <div class="card-icon">⚡</div>
+                <div class="card-title">One-Liners Collection</div>
+                <p class="card-desc">Copy-paste ready bash commands for subdomain enumeration, reconnaissance, scanning,
+                    and JS analysis.</p>
+                <div class="card-stats">
+                    <span class="card-stat"><strong>30+</strong> Commands</span>
+                    <span class="card-stat"><strong>5</strong> Categories</span>
+                </div>
+            </a>
+
+            <a href="bug-bounty-writeups.html" class="resource-card writeups">
+                <div class="card-icon">📝</div>
+                <div class="card-title">Writeups Collection</div>
+                <p class="card-desc">Learn from real-world bug bounty writeups. Study techniques used by top researchers
+                    and understand vulnerability impact.</p>
+                <div class="card-stats">
+                    <span class="card-stat"><strong>8+</strong> Writeups</span>
+                    <span class="card-stat"><strong>Links</strong> to More</span>
+                </div>
+            </a>
+
+            <a href="bug-bounty-report-templates.html" class="resource-card templates">
+                <div class="card-icon">📄</div>
+                <div class="card-title">Report Templates</div>
+                <p class="card-desc">Professional vulnerability report templates for XSS, SQLi, IDOR, SSRF and more.
+                    Write reports that get accepted faster.</p>
+                <div class="card-stats">
+                    <span class="card-stat"><strong>5</strong> Templates</span>
+                    <span class="card-stat"><strong>CVSS</strong> Guide</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="quick-links">
+            <h3>🔗 Quick Links</h3>
+            <div class="links-grid">
+                <a href="bug-bounty-tools.html#recon" class="quick-link">🔍 Reconnaissance Tools</a>
+                <a href="bug-bounty-tools.html#scanning" class="quick-link">🎯 Web Scanners</a>
+                <a href="bug-bounty-payloads.html" class="quick-link">💉 XSS Payloads</a>
+                <a href="bug-bounty-payloads.html" class="quick-link">🗃️ SQLi Payloads</a>
+                <a href="bug-bounty-checklists.html" class="quick-link">✅ Web App Checklist</a>
+                <a href="bug-bounty-checklists.html" class="quick-link">📱 Mobile Testing</a>
+                <a href="bug-bounty-platforms.html" class="quick-link">🟢 HackerOne Guide</a>
+                <a href="bug-bounty-platforms.html" class="quick-link">🔴 Bugcrowd Guide</a>
+                <a href="bug-bounty-oneliners.html" class="quick-link">🌐 Subdomain Enum</a>
+                <a href="bug-bounty-oneliners.html" class="quick-link">📜 JS Analysis</a>
+                <a href="bug-bounty-report-templates.html" class="quick-link">📊 CVSS Calculator</a>
+                <a href="bug-bounty-writeups.html" class="quick-link">🏆 Top Writeups</a>
+            </div>
+        </div>
+
+        <div class="getting-started">
+            <h2>🚀 Getting Started</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Learn the Basics</h4>
+                    <p>Start with our checklists to understand what to look for in web applications.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Set Up Your Tools</h4>
+                    <p>Install essential tools from our curated list and configure your environment.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Practice on Labs</h4>
+                    <p>Test your skills on legal practice platforms before hunting on real programs.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Start Hunting</h4>
+                    <p>Join a bug bounty platform and start hunting using our payloads and one-liners.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Happy Hunting! 🎯</p>
+    </footer>
+</body>
+
+</html>

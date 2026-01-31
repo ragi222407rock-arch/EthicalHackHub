@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nmap Cheatsheet - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .nmap-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #1a2e1a 70%, #1a1a2e 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .nmap-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #00ff87, #00e5ff, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+
+        .nmap-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .quick-ref {
+            background: linear-gradient(145deg, #1a2e1a, #163e16);
+            border: 1px solid #00ff87;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .quick-ref h3 {
+            color: #00ff87;
+            margin: 0 0 1rem;
+        }
+
+        .quick-commands {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .quick-cmd {
+            background: #0d1117;
+            border-radius: 8px;
+            padding: 0.875rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quick-cmd code {
+            color: #00ff87;
+            font-size: 0.9rem;
+        }
+
+        .copy-btn {
+            background: rgba(0, 255, 135, 0.2);
+            border: none;
+            border-radius: 4px;
+            color: #00ff87;
+            padding: 0.375rem 0.75rem;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+
+        .section {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: rgba(0, 229, 255, 0.1);
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header:hover {
+            background: rgba(0, 229, 255, 0.15);
+        }
+
+        .section-title {
+            color: #00e5ff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toggle-icon {
+            color: #666;
+            transition: transform 0.3s;
+        }
+
+        .section.open .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .section.open .section-content {
+            max-height: 2000px;
+        }
+
+        .section-body {
+            padding: 1.5rem;
+        }
+
+        .cmd-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cmd-table th,
+        .cmd-table td {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .cmd-table th {
+            color: #00e5ff;
+            background: rgba(0, 0, 0, 0.2);
+            font-weight: 600;
+        }
+
+        .cmd-table td:first-child {
+            color: #00ff87;
+            font-family: monospace;
+            white-space: nowrap;
+        }
+
+        .cmd-table td:last-child {
+            color: #aaa;
+        }
+
+        .cmd-table tr:hover {
+            background: rgba(0, 229, 255, 0.05);
+        }
+
+        .example-box {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.75rem 0;
+        }
+
+        .example-box h4 {
+            color: #feca57;
+            margin: 0 0 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .example-box code {
+            display: block;
+            color: #00ff87;
+            font-size: 0.85rem;
+        }
+
+        .example-box .output {
+            color: #888;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #333;
+        }
+
+        .tip-box {
+            background: rgba(254, 202, 87, 0.1);
+            border: 1px solid rgba(254, 202, 87, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .tip-box h4 {
+            color: #feca57;
+            margin: 0 0 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .tip-box p {
+            color: #aaa;
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        .output-formats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .output-format {
+            background: #0d1117;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .output-format h5 {
+            color: #00e5ff;
+            margin: 0 0 0.5rem;
+        }
+
+        .output-format code {
+            color: #00ff87;
+            font-size: 0.85rem;
+        }
+
+        .output-format p {
+            color: #888;
+            margin: 0.5rem 0 0;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .nmap-hero h1 {
+                font-size: 2rem;
+            }
+
+            .cmd-table td:first-child {
+                white-space: normal;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="nmap-cheatsheet.html" class="active">Nmap</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="nmap-hero">
+        <h1>🔍 Nmap Cheatsheet</h1>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto;">Complete reference for the Network Mapper - the
+            essential port scanning tool.</p>
+    </section>
+
+    <div class="nmap-container">
+        <!-- Quick Reference -->
+        <div class="quick-ref">
+            <h3>⚡ Quick Reference - Most Used Commands</h3>
+            <div class="quick-commands">
+                <div class="quick-cmd">
+                    <code>nmap -sV -sC target</code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 Copy</button>
+                </div>
+                <div class="quick-cmd">
+                    <code>nmap -p- -T4 target</code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 Copy</button>
+                </div>
+                <div class="quick-cmd">
+                    <code>nmap -A -T4 target</code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 Copy</button>
+                </div>
+                <div class="quick-cmd">
+                    <code>nmap -sU -top-ports 100 target</code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 Copy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Basic Scanning -->
+        <div class="section open" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">📡 Basic Scanning Techniques</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <table class="cmd-table">
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>nmap target</td>
+                            <td>Basic scan of top 1000 ports</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -sS target</td>
+                            <td>TCP SYN scan (stealth scan, requires root)</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -sT target</td>
+                            <td>TCP connect scan (full connection)</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -sU target</td>
+                            <td>UDP scan</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -sA target</td>
+                            <td>TCP ACK scan (detect firewall rules)</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -sN target</td>
+                            <td>TCP NULL scan</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -sF target</td>
+                            <td>TCP FIN scan</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -sX target</td>
+                            <td>Xmas scan (FIN, PSH, URG flags)</td>
+                        </tr>
+                    </table>
+
+                    <div class="tip-box">
+                        <h4>💡 Pro Tip</h4>
+                        <p>SYN scan (-sS) is faster and stealthier than connect scan (-sT) but requires root privileges.
+                            Use -sT if you don't have root access.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Port Specification -->
+        <div class="section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🔢 Port Specification</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <table class="cmd-table">
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>nmap -p 80 target</td>
+                            <td>Scan single port</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -p 80,443 target</td>
+                            <td>Scan multiple specific ports</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -p 1-100 target</td>
+                            <td>Scan port range</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -p- target</td>
+                            <td>Scan ALL 65535 ports</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -p U:53,T:80 target</td>
+                            <td>Scan UDP 53, TCP 80</td>
+                        </tr>
+                        <tr>
+                            <td>nmap --top-ports 100 target</td>
+                            <td>Scan top 100 most common ports</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -F target</td>
+                            <td>Fast scan (top 100 ports)</td>
+                        </tr>
+                    </table>
+
+                    <div class="example-box">
+                        <h4>📌 Full Port Scan Example</h4>
+                        <code>nmap -p- -T4 --min-rate=1000 10.10.10.1</code>
+                        <div class="output">Scans all 65535 ports with timing template 4 and minimum 1000 packets/sec
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service & Version Detection -->
+        <div class="section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🔎 Service & Version Detection</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <table class="cmd-table">
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>nmap -sV target</td>
+                            <td>Detect service versions</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -sV --version-intensity 5 target</td>
+                            <td>Aggressive version detection (0-9)</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -O target</td>
+                            <td>OS detection</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -A target</td>
+                            <td>Aggressive: OS + Version + Scripts + Traceroute</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -sC target</td>
+                            <td>Run default NSE scripts</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -sV -sC target</td>
+                            <td>Version + Default scripts (recommended)</td>
+                        </tr>
+                    </table>
+
+                    <div class="example-box">
+                        <h4>📌 CTF/Pentest Standard Scan</h4>
+                        <code>nmap -sC -sV -oA scan_results 10.10.10.1</code>
+                        <div class="output">Default scripts + Version detection + Save all output formats</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NSE Scripts -->
+        <div class="section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">📜 NSE Scripts (Nmap Scripting Engine)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <table class="cmd-table">
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>nmap -sC target</td>
+                            <td>Run default safe scripts</td>
+                        </tr>
+                        <tr>
+                            <td>nmap --script=vuln target</td>
+                            <td>Run vulnerability scripts</td>
+                        </tr>
+                        <tr>
+                            <td>nmap --script=http-enum target</td>
+                            <td>HTTP enumeration</td>
+                        </tr>
+                        <tr>
+                            <td>nmap --script=smb-vuln* target</td>
+                            <td>Check SMB vulnerabilities</td>
+                        </tr>
+                        <tr>
+                            <td>nmap --script=ssl-heartbleed target</td>
+                            <td>Check Heartbleed vulnerability</td>
+                        </tr>
+                        <tr>
+                            <td>nmap --script=dns-brute target</td>
+                            <td>DNS subdomain brute force</td>
+                        </tr>
+                        <tr>
+                            <td>nmap --script-updatedb</td>
+                            <td>Update script database</td>
+                        </tr>
+                    </table>
+
+                    <div class="example-box">
+                        <h4>📌 Vulnerability Scan</h4>
+                        <code>nmap -sV --script=vuln -p 80,443,445 10.10.10.1</code>
+                        <div class="output">Check for known vulnerabilities on web and SMB ports</div>
+                    </div>
+
+                    <div class="tip-box">
+                        <h4>📂 Script Categories</h4>
+                        <p>auth, broadcast, brute, default, discovery, dos, exploit, external, fuzzer, intrusive,
+                            malware, safe, version, vuln</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timing & Performance -->
+        <div class="section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">⏱️ Timing & Performance</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <table class="cmd-table">
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>nmap -T0 target</td>
+                            <td>Paranoid (IDS evasion, very slow)</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -T1 target</td>
+                            <td>Sneaky (IDS evasion)</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -T2 target</td>
+                            <td>Polite (reduce bandwidth)</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -T3 target</td>
+                            <td>Normal (default)</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -T4 target</td>
+                            <td>Aggressive (faster, recommended)</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -T5 target</td>
+                            <td>Insane (fastest, may miss ports)</td>
+                        </tr>
+                        <tr>
+                            <td>nmap --min-rate 1000 target</td>
+                            <td>Minimum 1000 packets per second</td>
+                        </tr>
+                        <tr>
+                            <td>nmap --max-retries 1 target</td>
+                            <td>Only 1 retry per port</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Output Formats -->
+        <div class="section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">💾 Output Formats</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="output-formats">
+                        <div class="output-format">
+                            <h5>-oN filename</h5>
+                            <code>nmap -oN scan.txt target</code>
+                            <p>Normal output (human readable)</p>
+                        </div>
+                        <div class="output-format">
+                            <h5>-oX filename</h5>
+                            <code>nmap -oX scan.xml target</code>
+                            <p>XML output (for tools)</p>
+                        </div>
+                        <div class="output-format">
+                            <h5>-oG filename</h5>
+                            <code>nmap -oG scan.gnmap target</code>
+                            <p>Grepable output</p>
+                        </div>
+                        <div class="output-format">
+                            <h5>-oA basename</h5>
+                            <code>nmap -oA scan target</code>
+                            <p>All formats (.nmap, .xml, .gnmap)</p>
+                        </div>
+                    </div>
+
+                    <div class="tip-box">
+                        <h4>💡 Best Practice</h4>
+                        <p>Always use <code>-oA</code> to save results in all formats. This is essential for
+                            documentation and reporting.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Target Specification -->
+        <div class="section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🎯 Target Specification</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <table class="cmd-table">
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>nmap 192.168.1.1</td>
+                            <td>Single IP</td>
+                        </tr>
+                        <tr>
+                            <td>nmap 192.168.1.1-254</td>
+                            <td>IP range</td>
+                        </tr>
+                        <tr>
+                            <td>nmap 192.168.1.0/24</td>
+                            <td>CIDR notation (256 hosts)</td>
+                        </tr>
+                        <tr>
+                            <td>nmap example.com</td>
+                            <td>Hostname</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -iL targets.txt</td>
+                            <td>Scan from file</td>
+                        </tr>
+                        <tr>
+                            <td>nmap --exclude 192.168.1.1</td>
+                            <td>Exclude specific host</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -sn 192.168.1.0/24</td>
+                            <td>Ping sweep (host discovery only)</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Evasion & Spoofing -->
+        <div class="section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🥷 Evasion & Spoofing</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <table class="cmd-table">
+                        <tr>
+                            <th>Command</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>nmap -f target</td>
+                            <td>Fragment packets (evade firewalls)</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -D RND:10 target</td>
+                            <td>Use 10 random decoys</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -S spoofed_ip target</td>
+                            <td>Spoof source IP</td>
+                        </tr>
+                        <tr>
+                            <td>nmap --source-port 53 target</td>
+                            <td>Use specific source port</td>
+                        </tr>
+                        <tr>
+                            <td>nmap --data-length 25 target</td>
+                            <td>Append random data to packets</td>
+                        </tr>
+                        <tr>
+                            <td>nmap -Pn target</td>
+                            <td>Skip host discovery (treat as online)</td>
+                        </tr>
+                    </table>
+
+                    <div class="tip-box">
+                        <h4>⚠️ Important</h4>
+                        <p>Spoofing and evasion techniques should only be used with proper authorization. Unauthorized
+                            scanning is illegal!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Scan Responsibly! 🔍</p>
+    </footer>
+
+    <script>
+        function toggleSection(section) {
+            if (event.target.classList.contains('copy-btn')) return;
+            section.classList.toggle('open');
+        }
+
+        function copyCmd(btn) {
+            const code = btn.previousElementSibling.textContent;
+            navigator.clipboard.writeText(code);
+            btn.textContent = '✅ Copied!';
+            setTimeout(() => { btn.textContent = '📋 Copy'; }, 2000);
+        }
+    </script>
+</body>
+
+</html>

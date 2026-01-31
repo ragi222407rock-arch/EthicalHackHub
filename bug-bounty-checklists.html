@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Bounty Checklists - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .checklist-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .checklist-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .checklist-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .checklist-section {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .checklist-header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .checklist-header:hover {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .checklist-icon {
+            font-size: 2rem;
+        }
+
+        .checklist-header h2 {
+            flex: 1;
+            margin: 0;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .toggle-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .checklist-section.open .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .checklist-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .checklist-section.open .checklist-content {
+            max-height: 5000px;
+        }
+
+        .checklist-items {
+            padding: 1.5rem 2rem 2rem;
+        }
+
+        .checklist-category {
+            margin-bottom: 1.5rem;
+        }
+
+        .category-title {
+            color: #00e5ff;
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.625rem 0;
+            color: #ccc;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .check-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            accent-color: #00ff87;
+            cursor: pointer;
+        }
+
+        .check-item.checked label {
+            text-decoration: line-through;
+            color: #666;
+        }
+
+        .check-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .severity-badge {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .severity-critical {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff4444;
+        }
+
+        .severity-high {
+            background: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+        }
+
+        .severity-medium {
+            background: rgba(255, 235, 59, 0.2);
+            color: #ffeb3b;
+        }
+
+        .severity-low {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+        }
+
+        .progress-bar {
+            background: #333;
+            height: 8px;
+            border-radius: 4px;
+            margin: 1rem 2rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff87, #00e5ff);
+            border-radius: 4px;
+            transition: width 0.3s;
+            width: 0%;
+        }
+
+        .progress-text {
+            text-align: right;
+            padding: 0 2rem;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #00e5ff, #00ff87);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            margin: 0.5rem;
+            transition: transform 0.2s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .checklist-hero h1 {
+                font-size: 2rem;
+            }
+
+            .checklist-header {
+                padding: 1rem 1.25rem;
+            }
+
+            .checklist-items {
+                padding: 1rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="courses.html">Courses</a>
+                <a href="bug-bounty-tools.html">Tools</a>
+                <a href="bug-bounty-checklists.html" class="active">Checklists</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="checklist-hero">
+        <h1>📋 Bug Bounty Checklists</h1>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto 2rem;">Complete testing checklists used by professional
+            bug hunters. Track your progress and never miss a vulnerability class.</p>
+        <div>
+            <button class="download-btn" onclick="downloadChecklists()">📥 Download All (PDF)</button>
+            <button class="download-btn" onclick="resetAll()">🔄 Reset Progress</button>
+        </div>
+    </section>
+
+    <div class="checklist-container">
+
+        <!-- Web Application Checklist -->
+        <div class="checklist-section open" data-checklist="webapp">
+            <div class="checklist-header" onclick="toggleSection(this)">
+                <span class="checklist-icon">🌐</span>
+                <h2>Web Application Testing Checklist</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-text">0 / 50 completed</div>
+            <div class="checklist-content">
+                <div class="checklist-items">
+                    <div class="checklist-category">
+                        <h3 class="category-title">🔐 Authentication</h3>
+                        <div class="check-item"><input type="checkbox" id="wa1"><label for="wa1">Test for default
+                                credentials</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa2"><label for="wa2">Check password policy
+                                strength</label></div>
+                        <div class="check-item"><input type="checkbox" id="wa3"><label for="wa3">Test for brute force
+                                protection</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa4"><label for="wa4">Check for username
+                                enumeration</label><span class="severity-badge severity-low">LOW</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa5"><label for="wa5">Test password reset
+                                functionality</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa6"><label for="wa6">Check for account
+                                lockout bypass</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa7"><label for="wa7">Test 2FA/MFA
+                                implementation</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa8"><label for="wa8">Check for OAuth/SAML
+                                vulnerabilities</label><span class="severity-badge severity-critical">CRITICAL</span>
+                        </div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">🎫 Session Management</h3>
+                        <div class="check-item"><input type="checkbox" id="wa9"><label for="wa9">Test session token
+                                randomness</label></div>
+                        <div class="check-item"><input type="checkbox" id="wa10"><label for="wa10">Check for session
+                                fixation</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa11"><label for="wa11">Test session timeout
+                                implementation</label></div>
+                        <div class="check-item"><input type="checkbox" id="wa12"><label for="wa12">Check cookie security
+                                flags (HttpOnly, Secure, SameSite)</label><span
+                                class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa13"><label for="wa13">Test for concurrent
+                                session handling</label></div>
+                        <div class="check-item"><input type="checkbox" id="wa14"><label for="wa14">Verify logout
+                                functionality invalidates session</label></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">🔓 Authorization</h3>
+                        <div class="check-item"><input type="checkbox" id="wa15"><label for="wa15">Test for IDOR
+                                (Insecure Direct Object Reference)</label><span
+                                class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa16"><label for="wa16">Check horizontal
+                                privilege escalation</label><span
+                                class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa17"><label for="wa17">Check vertical
+                                privilege escalation</label><span
+                                class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa18"><label for="wa18">Test role-based
+                                access controls</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa19"><label for="wa19">Check for missing
+                                function level access control</label><span
+                                class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa20"><label for="wa20">Test API endpoints
+                                authorization</label><span class="severity-badge severity-critical">CRITICAL</span>
+                        </div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">💉 Injection Vulnerabilities</h3>
+                        <div class="check-item"><input type="checkbox" id="wa21"><label for="wa21">Test for SQL
+                                Injection (classic, blind, time-based)</label><span
+                                class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa22"><label for="wa22">Test for NoSQL
+                                Injection</label><span class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa23"><label for="wa23">Test for XSS
+                                (Reflected, Stored, DOM)</label><span class="severity-badge severity-high">HIGH</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="wa24"><label for="wa24">Test for Command
+                                Injection</label><span class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa25"><label for="wa25">Test for LDAP
+                                Injection</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa26"><label for="wa26">Test for XML/XXE
+                                Injection</label><span class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa27"><label for="wa27">Test for Template
+                                Injection (SSTI)</label><span class="severity-badge severity-critical">CRITICAL</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="wa28"><label for="wa28">Test for CRLF
+                                Injection</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">📁 File Handling</h3>
+                        <div class="check-item"><input type="checkbox" id="wa29"><label for="wa29">Test for unrestricted
+                                file upload</label><span class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa30"><label for="wa30">Check file type
+                                validation bypass</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa31"><label for="wa31">Test for LFI (Local
+                                File Inclusion)</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa32"><label for="wa32">Test for RFI (Remote
+                                File Inclusion)</label><span class="severity-badge severity-critical">CRITICAL</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="wa33"><label for="wa33">Test for path
+                                traversal</label><span class="severity-badge severity-high">HIGH</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">🔗 Business Logic</h3>
+                        <div class="check-item"><input type="checkbox" id="wa34"><label for="wa34">Test for race
+                                conditions</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa35"><label for="wa35">Check for price
+                                manipulation</label><span class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa36"><label for="wa36">Test coupon/discount
+                                abuse</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa37"><label for="wa37">Check for workflow
+                                bypass</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa38"><label for="wa38">Test registration
+                                abuse</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">🌍 Server-Side Vulnerabilities</h3>
+                        <div class="check-item"><input type="checkbox" id="wa39"><label for="wa39">Test for SSRF
+                                (Server-Side Request Forgery)</label><span
+                                class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa40"><label for="wa40">Check for open
+                                redirects</label><span class="severity-badge severity-low">LOW</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa41"><label for="wa41">Test for subdomain
+                                takeover</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa42"><label for="wa42">Check for CORS
+                                misconfiguration</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa43"><label for="wa43">Test for
+                                CSRF</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">📋 Information Disclosure</h3>
+                        <div class="check-item"><input type="checkbox" id="wa44"><label for="wa44">Check for sensitive
+                                data in responses</label><span class="severity-badge severity-medium">MEDIUM</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="wa45"><label for="wa45">Test for directory
+                                listing</label><span class="severity-badge severity-low">LOW</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa46"><label for="wa46">Check for exposed
+                                source code</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa47"><label for="wa47">Test for stack
+                                traces/error messages</label><span class="severity-badge severity-low">LOW</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa48"><label for="wa48">Check for exposed
+                                .git/.svn</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa49"><label for="wa49">Test for backup files
+                                exposure</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="wa50"><label for="wa50">Check security
+                                headers</label><span class="severity-badge severity-low">LOW</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API Security Checklist -->
+        <div class="checklist-section" data-checklist="api">
+            <div class="checklist-header" onclick="toggleSection(this)">
+                <span class="checklist-icon">🔌</span>
+                <h2>API Security Testing Checklist</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-text">0 / 30 completed</div>
+            <div class="checklist-content">
+                <div class="checklist-items">
+                    <div class="checklist-category">
+                        <h3 class="category-title">🔐 Authentication & Authorization</h3>
+                        <div class="check-item"><input type="checkbox" id="api1"><label for="api1">Test for broken
+                                authentication</label><span class="severity-badge severity-critical">CRITICAL</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="api2"><label for="api2">Check JWT
+                                implementation flaws</label><span
+                                class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="api3"><label for="api3">Test API key
+                                security</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="api4"><label for="api4">Check for BOLA
+                                (Broken Object Level Authorization)</label><span
+                                class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="api5"><label for="api5">Test BFLA (Broken
+                                Function Level Authorization)</label><span
+                                class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="api6"><label for="api6">Check for mass
+                                assignment vulnerabilities</label><span class="severity-badge severity-high">HIGH</span>
+                        </div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">📊 Data Exposure</h3>
+                        <div class="check-item"><input type="checkbox" id="api7"><label for="api7">Test for excessive
+                                data exposure</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="api8"><label for="api8">Check API response
+                                for sensitive data</label><span class="severity-badge severity-medium">MEDIUM</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="api9"><label for="api9">Test for PII
+                                exposure</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="api10"><label for="api10">Check error
+                                messages for info leakage</label><span class="severity-badge severity-low">LOW</span>
+                        </div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">⚡ Rate Limiting & Resources</h3>
+                        <div class="check-item"><input type="checkbox" id="api11"><label for="api11">Test for missing
+                                rate limiting</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="api12"><label for="api12">Check for lack of
+                                resource limits</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="api13"><label for="api13">Test for denial of
+                                service vulnerabilities</label><span class="severity-badge severity-high">HIGH</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="api14"><label for="api14">Check pagination
+                                implementation</label><span class="severity-badge severity-low">LOW</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">💉 Injection Attacks</h3>
+                        <div class="check-item"><input type="checkbox" id="api15"><label for="api15">Test all input
+                                parameters for SQLi</label><span
+                                class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="api16"><label for="api16">Test JSON/XML
+                                payloads for injection</label><span class="severity-badge severity-high">HIGH</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="api17"><label for="api17">Check for SSRF in
+                                URL parameters</label><span class="severity-badge severity-critical">CRITICAL</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="api18"><label for="api18">Test for command
+                                injection</label><span class="severity-badge severity-critical">CRITICAL</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">🔧 Misconfiguration</h3>
+                        <div class="check-item"><input type="checkbox" id="api19"><label for="api19">Check for CORS
+                                misconfiguration</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="api20"><label for="api20">Test for HTTP
+                                method tampering</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="api21"><label for="api21">Check Content-Type
+                                handling</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="api22"><label for="api22">Test for security
+                                header misconfigurations</label><span class="severity-badge severity-low">LOW</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="api23"><label for="api23">Check for exposed
+                                API documentation</label><span class="severity-badge severity-low">LOW</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">📝 GraphQL Specific</h3>
+                        <div class="check-item"><input type="checkbox" id="api24"><label for="api24">Test introspection
+                                queries</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="api25"><label for="api25">Check for query
+                                depth attacks</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="api26"><label for="api26">Test for batching
+                                attacks</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="api27"><label for="api27">Check for mutations
+                                without auth</label><span class="severity-badge severity-critical">CRITICAL</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">🔄 Business Logic</h3>
+                        <div class="check-item"><input type="checkbox" id="api28"><label for="api28">Test for race
+                                conditions</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="api29"><label for="api29">Check for improper
+                                inventory management</label><span class="severity-badge severity-medium">MEDIUM</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="api30"><label for="api30">Test for unsafe
+                                consumption of APIs</label><span class="severity-badge severity-high">HIGH</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile App Checklist -->
+        <div class="checklist-section" data-checklist="mobile">
+            <div class="checklist-header" onclick="toggleSection(this)">
+                <span class="checklist-icon">📱</span>
+                <h2>Mobile Application Testing Checklist</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-text">0 / 25 completed</div>
+            <div class="checklist-content">
+                <div class="checklist-items">
+                    <div class="checklist-category">
+                        <h3 class="category-title">📦 Static Analysis</h3>
+                        <div class="check-item"><input type="checkbox" id="mob1"><label for="mob1">Check for hardcoded
+                                secrets/API keys</label><span class="severity-badge severity-critical">CRITICAL</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="mob2"><label for="mob2">Analyze app
+                                permissions</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob3"><label for="mob3">Check for insecure
+                                data storage</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob4"><label for="mob4">Review exported
+                                components</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob5"><label for="mob5">Check for debug mode
+                                enabled</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">🔐 Authentication</h3>
+                        <div class="check-item"><input type="checkbox" id="mob6"><label for="mob6">Test biometric
+                                authentication bypass</label><span class="severity-badge severity-high">HIGH</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="mob7"><label for="mob7">Check local
+                                authentication implementation</label><span
+                                class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob8"><label for="mob8">Test session
+                                handling</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">💾 Data Storage</h3>
+                        <div class="check-item"><input type="checkbox" id="mob9"><label for="mob9">Check
+                                SharedPreferences/NSUserDefaults</label><span
+                                class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob10"><label for="mob10">Test SQLite
+                                database encryption</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob11"><label for="mob11">Check for sensitive
+                                data in logs</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob12"><label for="mob12">Test clipboard data
+                                leakage</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob13"><label for="mob13">Check backup
+                                settings</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">🌐 Network Security</h3>
+                        <div class="check-item"><input type="checkbox" id="mob14"><label for="mob14">Test SSL/TLS
+                                implementation</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob15"><label for="mob15">Check certificate
+                                pinning</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob16"><label for="mob16">Test for cleartext
+                                traffic</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob17"><label for="mob17">Analyze network
+                                traffic for sensitive data</label><span
+                                class="severity-badge severity-medium">MEDIUM</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">🔓 Reverse Engineering</h3>
+                        <div class="check-item"><input type="checkbox" id="mob18"><label for="mob18">Check for code
+                                obfuscation</label><span class="severity-badge severity-low">LOW</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob19"><label for="mob19">Test anti-tampering
+                                mechanisms</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob20"><label for="mob20">Check
+                                root/jailbreak detection</label><span
+                                class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob21"><label for="mob21">Test emulator
+                                detection</label><span class="severity-badge severity-low">LOW</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">🔗 Deep Links & IPC</h3>
+                        <div class="check-item"><input type="checkbox" id="mob22"><label for="mob22">Test deep link
+                                handling</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob23"><label for="mob23">Check for intent
+                                hijacking (Android)</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob24"><label for="mob24">Test URL scheme
+                                security (iOS)</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="mob25"><label for="mob25">Check WebView
+                                security</label><span class="severity-badge severity-high">HIGH</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cloud Security Checklist -->
+        <div class="checklist-section" data-checklist="cloud">
+            <div class="checklist-header" onclick="toggleSection(this)">
+                <span class="checklist-icon">☁️</span>
+                <h2>Cloud Security Checklist (AWS/Azure/GCP)</h2>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-text">0 / 20 completed</div>
+            <div class="checklist-content">
+                <div class="checklist-items">
+                    <div class="checklist-category">
+                        <h3 class="category-title">📦 Storage Misconfigurations</h3>
+                        <div class="check-item"><input type="checkbox" id="cl1"><label for="cl1">Check for public S3
+                                buckets</label><span class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="cl2"><label for="cl2">Test Azure Blob storage
+                                access</label><span class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="cl3"><label for="cl3">Check GCP storage
+                                bucket permissions</label><span class="severity-badge severity-critical">CRITICAL</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="cl4"><label for="cl4">Test for storage
+                                enumeration</label><span class="severity-badge severity-high">HIGH</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">🔐 IAM & Access Control</h3>
+                        <div class="check-item"><input type="checkbox" id="cl5"><label for="cl5">Check for overly
+                                permissive IAM policies</label><span class="severity-badge severity-high">HIGH</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="cl6"><label for="cl6">Test for exposed access
+                                keys</label><span class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="cl7"><label for="cl7">Check for role
+                                assumption misconfigs</label><span class="severity-badge severity-high">HIGH</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="cl8"><label for="cl8">Test service account
+                                permissions</label><span class="severity-badge severity-high">HIGH</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">🖥️ Compute Services</h3>
+                        <div class="check-item"><input type="checkbox" id="cl9"><label for="cl9">Check for SSRF to
+                                metadata service</label><span class="severity-badge severity-critical">CRITICAL</span>
+                        </div>
+                        <div class="check-item"><input type="checkbox" id="cl10"><label for="cl10">Test instance
+                                metadata exposure (169.254.169.254)</label><span
+                                class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="cl11"><label for="cl11">Check for exposed
+                                admin consoles</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="cl12"><label for="cl12">Test Lambda/Functions
+                                for vulnerabilities</label><span class="severity-badge severity-high">HIGH</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">🌐 Network Security</h3>
+                        <div class="check-item"><input type="checkbox" id="cl13"><label for="cl13">Check security group
+                                configurations</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="cl14"><label for="cl14">Test for open ports
+                                (RDP, SSH)</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="cl15"><label for="cl15">Check VPC
+                                configurations</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">🔍 Monitoring & Logging</h3>
+                        <div class="check-item"><input type="checkbox" id="cl16"><label for="cl16">Check for exposed
+                                CloudWatch logs</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                        <div class="check-item"><input type="checkbox" id="cl17"><label for="cl17">Test for sensitive
+                                data in logs</label><span class="severity-badge severity-high">HIGH</span></div>
+                        <div class="check-item"><input type="checkbox" id="cl18"><label for="cl18">Check for missing
+                                audit logging</label><span class="severity-badge severity-medium">MEDIUM</span></div>
+                    </div>
+                    <div class="checklist-category">
+                        <h3 class="category-title">📋 Secrets Management</h3>
+                        <div class="check-item"><input type="checkbox" id="cl19"><label for="cl19">Check for hardcoded
+                                credentials</label><span class="severity-badge severity-critical">CRITICAL</span></div>
+                        <div class="check-item"><input type="checkbox" id="cl20"><label for="cl20">Test secrets manager
+                                access controls</label><span class="severity-badge severity-high">HIGH</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Happy hunting! 🎯</p>
+    </footer>
+
+    <script>
+        // Load saved progress
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => {
+                const saved = localStorage.getItem(cb.id);
+                if (saved === 'true') {
+                    cb.checked = true;
+                    cb.parentElement.classList.add('checked');
+                }
+                cb.addEventListener('change', () => {
+                    localStorage.setItem(cb.id, cb.checked);
+                    cb.parentElement.classList.toggle('checked', cb.checked);
+                    updateProgress();
+                });
+            });
+            updateProgress();
+        });
+
+        function toggleSection(header) {
+            header.parentElement.classList.toggle('open');
+        }
+
+        function updateProgress() {
+            document.querySelectorAll('.checklist-section').forEach(section => {
+                const checkboxes = section.querySelectorAll('input[type="checkbox"]');
+                const checked = section.querySelectorAll('input[type="checkbox"]:checked').length;
+                const total = checkboxes.length;
+                const percent = total > 0 ? (checked / total) * 100 : 0;
+
+                section.querySelector('.progress-fill').style.width = percent + '%';
+                section.querySelector('.progress-text').textContent = `${checked} / ${total} completed`;
+            });
+        }
+
+        function resetAll() {
+            if (confirm('Reset all progress? This cannot be undone.')) {
+                document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                    cb.checked = false;
+                    cb.parentElement.classList.remove('checked');
+                    localStorage.removeItem(cb.id);
+                });
+                updateProgress();
+            }
+        }
+
+        function downloadChecklists() {
+            alert('PDF download feature coming soon! For now, use browser print (Ctrl+P) to save as PDF.');
+        }
+    </script>
+</body>
+
+</html>

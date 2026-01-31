@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cybersecurity Interview Questions - Prepare for your dream job">
+    <title>Interview Questions - EthicalHackHub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .questions-hero {
+            padding: 10rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.1) 0%, rgba(0, 255, 135, 0.05) 100%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 2rem;
+            color: var(--color-accent-cyan);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--color-text-secondary);
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-accent-cyan), var(--color-accent-green));
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 229, 255, 0.2);
+            border-color: var(--color-accent-cyan);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .category-desc {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-count {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 229, 255, 0.1);
+            border-radius: 0.5rem;
+            color: var(--color-accent-cyan);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .level-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .level-tag {
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .level-tag.beginner {
+            background: rgba(0, 255, 135, 0.2);
+            color: var(--color-accent-green);
+        }
+
+        .level-tag.intermediate {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        .level-tag.advanced {
+            background: rgba(244, 67, 54, 0.2);
+            color: #ff4444;
+        }
+
+        .coming-soon {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(139, 0, 139, 0.3);
+            border: 1px solid rgba(139, 0, 139, 0.5);
+            border-radius: 0.5rem;
+            color: #9932cc;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../learn.html" class="nav-link">Learn</a>
+                <a href="../roadmaps.html" class="nav-link">Roadmaps</a>
+                <a href="../dashboard.html" class="nav-link active">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='../login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="questions-hero">
+        <div class="container">
+            <div class="hero-badge">💼 JOB PREPARATION</div>
+            <h1 class="hero-title gradient-text">Interview Questions Hub</h1>
+            <p class="hero-subtitle">
+                Prepare for your cybersecurity interviews with curated questions covering all major domains.
+                From basics to advanced topics, ace your next interview!
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <div class="categories-grid">
+                <!-- Networking -->
+                <div class="category-card" onclick="window.location.href='networking.html'">
+                    <div class="category-icon">🌐</div>
+                    <h2 class="category-title">Networking</h2>
+                    <p class="category-desc">
+                        TCP/IP, OSI model, protocols, firewalls, VPNs, and network security fundamentals
+                    </p>
+                    <span class="question-count">50+ Questions</span>
+                    <div class="level-tags">
+                        <span class="level-tag beginner">Beginner</span>
+                        <span class="level-tag intermediate">Intermediate</span>
+                        <span class="level-tag advanced">Advanced</span>
+                    </div>
+                </div>
+
+                <!-- Operating Systems -->
+                <div class="category-card" onclick="window.location.href='operating-systems.html'">
+                    <div class="category-icon">💻</div>
+                    <h2 class="category-title">Operating Systems</h2>
+                    <p class="category-desc">
+                        Linux, Windows internals, processes, permissions, security hardening, and administration
+                    </p>
+                    <span class="question-count">60+ Questions</span>
+                    <div class="level-tags">
+                        <span class="level-tag beginner">Beginner</span>
+                        <span class="level-tag intermediate">Intermediate</span>
+                        <span class="level-tag advanced">Advanced</span>
+                    </div>
+                </div>
+
+                <!-- Web Security -->
+                <div class="category-card" onclick="window.location.href='web-security.html'">
+                    <div class="category-icon">🌍</div>
+                    <h2 class="category-title">Web Security</h2>
+                    <p class="category-desc">
+                        OWASP Top 10, XSS, SQL injection, CSRF, authentication, session management
+                    </p>
+                    <span class="question-count">75+ Questions</span>
+                    <div class="level-tags">
+                        <span class="level-tag beginner">Beginner</span>
+                        <span class="level-tag intermediate">Intermediate</span>
+                        <span class="level-tag advanced">Advanced</span>
+                    </div>
+                </div>
+
+                <!-- Penetration Testing -->
+                <div class="category-card" onclick="window.location.href='pentesting.html'">
+                    <div class="category-icon">🔴</div>
+                    <h2 class="category-title">Penetration Testing</h2>
+                    <p class="category-desc">
+                        Methodology, enumeration, exploitation, post-exploitation, reporting, and tools
+                    </p>
+                    <span class="question-count">80+ Questions</span>
+                    <div class="level-tags">
+                        <span class="level-tag intermediate">Intermediate</span>
+                        <span class="level-tag advanced">Advanced</span>
+                    </div>
+                </div>
+
+                <!-- SOC Analyst / Blue Team -->
+                <div class="category-card" onclick="window.location.href='soc-analyst.html'">
+                    <div class="category-icon">🛡️</div>
+                    <h2 class="category-title">SOC Analyst / Blue Team</h2>
+                    <p class="category-desc">
+                        SIEM, log analysis, incident response, threat hunting, EDR, and defensive security
+                    </p>
+                    <span class="question-count">70+ Questions</span>
+                    <div class="level-tags">
+                        <span class="level-tag beginner">Beginner</span>
+                        <span class="level-tag intermediate">Intermediate</span>
+                        <span class="level-tag advanced">Advanced</span>
+                    </div>
+                </div>
+
+                <!-- Red Team -->
+                <div class="category-card" onclick="window.location.href='red-team.html'">
+                    <div class="category-icon">🎯</div>
+                    <h2 class="category-title">Red Team Operations</h2>
+                    <p class="category-desc">
+                        C2 frameworks, Active Directory, evasion, OPSEC, lateral movement, persistence
+                    </p>
+                    <span class="question-count">65+ Questions</span>
+                    <div class="level-tags">
+                        <span class="level-tag advanced">Advanced</span>
+                    </div>
+                </div>
+
+                <!-- Cryptography -->
+                <div class="category-card" onclick="window.location.href='cryptography.html'">
+                    <div class="category-icon">🔐</div>
+                    <h2 class="category-title">Cryptography</h2>
+                    <p class="category-desc">
+                        Encryption, hashing, PKI, SSL/TLS, digital signatures, and cryptographic protocols
+                    </p>
+                    <span class="question-count">40+ Questions</span>
+                    <div class="level-tags">
+                        <span class="level-tag beginner">Beginner</span>
+                        <span class="level-tag intermediate">Intermediate</span>
+                    </div>
+                </div>
+
+                <!-- Malware Analysis -->
+                <div class="category-card" onclick="window.location.href='malware-analysis.html'">
+                    <div class="category-icon">🦠</div>
+                    <h2 class="category-title">Malware Analysis</h2>
+                    <p class="category-desc">
+                        Static/dynamic analysis, reverse engineering, behavior analysis, and detection
+                    </p>
+                    <span class="question-count">45+ Questions</span>
+                    <div class="level-tags">
+                        <span class="level-tag intermediate">Intermediate</span>
+                        <span class="level-tag advanced">Advanced</span>
+                    </div>
+                </div>
+
+                <!-- Cloud Security -->
+                <div class="category-card" onclick="window.location.href='cloud-security.html'">
+                    <div class="category-icon">☁️</div>
+                    <h2 class="category-title">Cloud Security</h2>
+                    <p class="category-desc">
+                        AWS, Azure, GCP security, IAM, misconfigurations, and cloud-native security
+                    </p>
+                    <span class="question-count">55+ Questions</span>
+                    <div class="level-tags">
+                        <span class="level-tag intermediate">Intermediate</span>
+                        <span class="level-tag advanced">Advanced</span>
+                    </div>
+                </div>
+
+                <!-- General Security Concepts -->
+                <div class="category-card" onclick="window.location.href='general-security.html'">
+                    <div class="category-icon">🔒</div>
+                    <h2 class="category-title">General Security Concepts</h2>
+                    <p class="category-desc">
+                        CIA triad, risk management, compliance, security frameworks, and best practices
+                    </p>
+                    <span class="question-count">50+ Questions</span>
+                    <div class="level-tags">
+                        <span class="level-tag beginner">Beginner</span>
+                        <span class="level-tag intermediate">Intermediate</span>
+                    </div>
+                </div>
+
+                <!-- Behavioral Questions -->
+                <div class="category-card" onclick="window.location.href='behavioral.html'">
+                    <div class="category-icon">💬</div>
+                    <h2 class="category-title">Behavioral Questions</h2>
+                    <p class="category-desc">
+                        Common HR questions, STAR method, teamwork, problem-solving, and career scenarios
+                    </p>
+                    <span class="question-count">30+ Questions</span>
+                    <div class="level-tags">
+                        <span class="level-tag beginner">All Levels</span>
+                    </div>
+                </div>
+
+                <!-- Bug Bounty -->
+                <div class="category-card" onclick="window.location.href='bug-bounty.html'">
+                    <div class="category-icon">🐛</div>
+                    <h2 class="category-title">Bug Bounty Hunting</h2>
+                    <p class="category-desc">
+                        Methodology, recon, vulnerability hunting, reporting, and platform-specific questions
+                    </p>
+                    <span class="question-count">40+ Questions</span>
+                    <div class="level-tags">
+                        <span class="level-tag intermediate">Intermediate</span>
+                        <span class="level-tag advanced">Advanced</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="../dashboard.html" class="btn btn-primary">← Back to Dashboard</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Your career path starts here</p>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <a href="../learn.html">Courses</a>
+                <a href="../roadmaps.html">Roadmaps</a>
+                <a href="../blogs.html">Blogs</a>
+                <a href="index.html">Interview Questions</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="../disclaimer.html">Disclaimer</a>
+                <a href="../terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

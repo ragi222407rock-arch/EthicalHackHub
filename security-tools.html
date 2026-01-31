@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Tools Mastery - EthicalHackHub</title>
+    <meta name="description"
+        content="Master security tools - Burp Suite, Nmap, recon tools. Learn when and why to use each tool for effective bug bounty hunting.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .tools-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #2e2e1a 60%, #1a1a2e 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            position: relative;
+        }
+
+        .tools-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 5L35 20L20 35L5 20z' fill='%23feca57' fill-opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .tools-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #feca57, #ff6b6b, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .tools-hero .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .tools-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, rgba(254, 202, 87, 0.1), rgba(255, 107, 107, 0.1));
+            border: 1px solid rgba(254, 202, 87, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .intro-box p {
+            color: #ccc;
+            line-height: 1.8;
+            margin: 0 0 1rem;
+        }
+
+        .intro-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+        }
+
+        .intro-box li {
+            margin-bottom: 0.25rem;
+        }
+
+        .highlight-box {
+            background: rgba(254, 202, 87, 0.2);
+            color: #feca57;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #333;
+        }
+
+        .comparison-table th {
+            background: rgba(168, 85, 247, 0.1);
+            color: #a855f7;
+        }
+
+        .comparison-table td {
+            color: #aaa;
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(168, 85, 247, 0.05);
+        }
+
+        .methodology-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .methodology-table th,
+        .methodology-table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #333;
+        }
+
+        .methodology-table th {
+            background: rgba(0, 229, 255, 0.1);
+            color: #00e5ff;
+        }
+
+        .methodology-table td {
+            color: #aaa;
+        }
+
+        .tool-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .tool-header {
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .tool-header.burp {
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .tool-header.burp:hover {
+            background: rgba(255, 107, 107, 0.15);
+        }
+
+        .tool-header.nmap {
+            background: rgba(0, 229, 255, 0.1);
+        }
+
+        .tool-header.nmap:hover {
+            background: rgba(0, 229, 255, 0.15);
+        }
+
+        .tool-header.recon {
+            background: rgba(0, 255, 135, 0.1);
+        }
+
+        .tool-header.recon:hover {
+            background: rgba(0, 255, 135, 0.15);
+        }
+
+        .tool-header.support {
+            background: rgba(254, 202, 87, 0.1);
+        }
+
+        .tool-header.support:hover {
+            background: rgba(254, 202, 87, 0.15);
+        }
+
+        .tool-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .tool-title.burp {
+            color: #ff6b6b;
+        }
+
+        .tool-title.nmap {
+            color: #00e5ff;
+        }
+
+        .tool-title.recon {
+            color: #00ff87;
+        }
+
+        .tool-title.support {
+            color: #feca57;
+        }
+
+        .toggle-icon {
+            color: #666;
+            transition: transform 0.3s;
+        }
+
+        .tool-card.open .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .tool-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .tool-card.open .tool-content {
+            max-height: 3000px;
+        }
+
+        .tool-body {
+            padding: 1.5rem;
+        }
+
+        .info-section {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-section h4 {
+            margin: 0 0 0.75rem;
+        }
+
+        .info-section p {
+            color: #888;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .info-section ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #888;
+        }
+
+        .info-section li {
+            margin-bottom: 0.25rem;
+        }
+
+        .when-box {
+            border-left: 3px solid #feca57;
+        }
+
+        .when-box h4 {
+            color: #feca57;
+        }
+
+        .why-box {
+            border-left: 3px solid #a855f7;
+        }
+
+        .why-box h4 {
+            color: #a855f7;
+        }
+
+        .features-box {
+            border-left: 3px solid #00e5ff;
+        }
+
+        .features-box h4 {
+            color: #00e5ff;
+        }
+
+        .use-box {
+            border-left: 3px solid #00ff87;
+        }
+
+        .use-box h4 {
+            color: #00ff87;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .tool-item {
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .tool-item h5 {
+            color: #00e5ff;
+            margin: 0 0 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .tool-item p {
+            color: #888;
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        .order-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .order-step {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .order-num {
+            background: linear-gradient(135deg, #feca57, #ff6b6b);
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .order-step span {
+            color: #aaa;
+        }
+
+        .legal-box {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .legal-box h4 {
+            color: #ff4757;
+            margin: 0 0 0.75rem;
+        }
+
+        .legal-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+        }
+
+        .mistakes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .mistake-item {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #ff4757;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .tip-card {
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #a855f7;
+        }
+
+        .learning-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .learning-step {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .learning-num {
+            background: linear-gradient(135deg, #00ff87, #00e5ff);
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .learning-step span {
+            color: #aaa;
+        }
+
+        .final-note {
+            background: linear-gradient(135deg, rgba(254, 202, 87, 0.1), rgba(255, 107, 107, 0.1));
+            border: 1px solid rgba(254, 202, 87, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .final-note p {
+            color: #fff;
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        .final-note .highlight {
+            color: #feca57;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .tools-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="security-tools.html" class="active">Tools</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="tools-hero">
+        <h1>🛠️ Security Tools Mastery</h1>
+        <p class="subtitle">Burp Suite, Nmap, Recon Tools – When & Why to Use Them</p>
+    </section>
+
+    <div class="tools-container">
+        <!-- Introduction -->
+        <div class="intro-box">
+            <p>🎯 <strong>What is Security Tools Mastery?</strong></p>
+            <p>Security tools mastery doesn't mean blindly using tools. It means understanding:</p>
+            <ul>
+                <li>When to use them</li>
+                <li>Why to use them</li>
+                <li>Which tool is best for each situation</li>
+            </ul>
+            <div class="highlight-box">💡 Tools help you see faster, but thinking finds real bugs!</div>
+        </div>
+
+        <!-- Tools vs Mindset -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🧠 Tools vs Mindset</h3>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Tools</th>
+                    <th>Mindset</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Automation</td>
+                    <td>Logic</td>
+                </tr>
+                <tr>
+                    <td>Speed</td>
+                    <td>Observation</td>
+                </tr>
+                <tr>
+                    <td>Scanning</td>
+                    <td>Validation</td>
+                </tr>
+                <tr>
+                    <td>Data</td>
+                    <td>Impact</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Where Tools Fit -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🧭 Where Tools Fit in Bug Bounty Methodology</h3>
+        <table class="methodology-table">
+            <thead>
+                <tr>
+                    <th>Phase</th>
+                    <th>Tools Used</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Reconnaissance</td>
+                    <td>Subfinder, Amass, Assetfinder</td>
+                </tr>
+                <tr>
+                    <td>Attack Surface Mapping</td>
+                    <td>FFUF, Dirsearch, Gobuster</td>
+                </tr>
+                <tr>
+                    <td>Vulnerability Testing</td>
+                    <td>Burp Suite, Manual Testing</td>
+                </tr>
+                <tr>
+                    <td>Network Analysis</td>
+                    <td>Nmap, Masscan</td>
+                </tr>
+                <tr>
+                    <td>Validation</td>
+                    <td>Manual Testing, Logic</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Core Tools -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🧰 Core Security Tools Explained</h3>
+
+        <!-- Burp Suite -->
+        <div class="tool-card open" onclick="toggleTool(this)">
+            <div class="tool-header burp">
+                <span class="tool-title burp">🟣 Burp Suite (MOST IMPORTANT TOOL)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="tool-content">
+                <div class="tool-body">
+                    <div class="info-section">
+                        <h4 style="color: #ff6b6b;">🔍 What is Burp Suite?</h4>
+                        <p>Burp Suite is a web proxy tool that captures, modifies, and analyzes requests between your
+                            browser and the server. It's the #1 tool for web application security testing.</p>
+                    </div>
+                    <div class="info-section when-box">
+                        <h4>🔑 When to Use:</h4>
+                        <ul>
+                            <li>Login testing & authentication bypass</li>
+                            <li>IDOR vulnerability testing</li>
+                            <li>XSS & injection attacks</li>
+                            <li>CSRF testing</li>
+                            <li>Business logic bug discovery</li>
+                        </ul>
+                    </div>
+                    <div class="info-section why-box">
+                        <h4>🎯 Why Use:</h4>
+                        <ul>
+                            <li>Full control over HTTP requests</li>
+                            <li>Manual testing power</li>
+                            <li>Real-world bug discovery</li>
+                            <li>Industry standard tool</li>
+                        </ul>
+                    </div>
+                    <div class="info-section features-box">
+                        <h4>🔧 Key Features:</h4>
+                        <ul>
+                            <li><strong>Proxy:</strong> Intercept & modify requests</li>
+                            <li><strong>Repeater:</strong> Resend & modify requests</li>
+                            <li><strong>Intruder:</strong> Automated attacks (use carefully)</li>
+                            <li><strong>Comparer:</strong> Compare responses</li>
+                            <li><strong>Decoder:</strong> Encode/decode data</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nmap -->
+        <div class="tool-card" onclick="toggleTool(this)">
+            <div class="tool-header nmap">
+                <span class="tool-title nmap">🔵 Nmap (Network Mapper)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="tool-content">
+                <div class="tool-body">
+                    <div class="info-section">
+                        <h4 style="color: #00e5ff;">🔍 What is Nmap?</h4>
+                        <p>Nmap is a network scanning tool that identifies open ports, running services, and their
+                            versions on target systems.</p>
+                    </div>
+                    <div class="info-section when-box">
+                        <h4>🔑 When to Use:</h4>
+                        <ul>
+                            <li>Network reconnaissance</li>
+                            <li>Service discovery</li>
+                            <li>Attack surface identification</li>
+                            <li>Port enumeration</li>
+                        </ul>
+                    </div>
+                    <div class="info-section why-box">
+                        <h4>🎯 Why Use:</h4>
+                        <ul>
+                            <li>Fast and accurate</li>
+                            <li>Industry standard</li>
+                            <li>Comprehensive scanning options</li>
+                            <li>Scriptable (NSE)</li>
+                        </ul>
+                    </div>
+                    <div class="info-section use-box">
+                        <h4>📌 Bug Bounty Use:</h4>
+                        <ul>
+                            <li>Finding open admin ports</li>
+                            <li>Identifying misconfigured services</li>
+                            <li>Version detection for CVE research</li>
+                        </ul>
+                    </div>
+                    <div
+                        style="background: rgba(255, 71, 87, 0.1); border: 1px solid rgba(255, 71, 87, 0.3); border-radius: 8px; padding: 0.75rem; margin-top: 1rem;">
+                        <p style="color: #ff4757; margin: 0; font-weight: 500;">⚠️ Use Nmap carefully in bug bounty -
+                            aggressive scans can trigger alerts!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recon Tools -->
+        <div class="tool-card" onclick="toggleTool(this)">
+            <div class="tool-header recon">
+                <span class="tool-title recon">🟢 Recon Tools (Information Gathering)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="tool-content">
+                <div class="tool-body">
+                    <h4 style="color: #00ff87; margin: 0 0 1rem;">🔍 Subdomain Enumeration</h4>
+                    <div class="tool-grid">
+                        <div class="tool-item">
+                            <h5>Subfinder</h5>
+                            <p>Fast passive subdomain discovery</p>
+                        </div>
+                        <div class="tool-item">
+                            <h5>Amass</h5>
+                            <p>Comprehensive OSINT tool</p>
+                        </div>
+                        <div class="tool-item">
+                            <h5>Assetfinder</h5>
+                            <p>Quick subdomain finder</p>
+                        </div>
+                    </div>
+                    <p style="color: #888; margin: 1rem 0; text-align: center;">Use for: Finding hidden assets &
+                        expanding attack surface</p>
+
+                    <h4 style="color: #00ff87; margin: 1.5rem 0 1rem;">🔍 Directory & Endpoint Discovery</h4>
+                    <div class="tool-grid">
+                        <div class="tool-item">
+                            <h5>FFUF</h5>
+                            <p>Fast web fuzzer</p>
+                        </div>
+                        <div class="tool-item">
+                            <h5>Dirsearch</h5>
+                            <p>Directory brute-forcer</p>
+                        </div>
+                        <div class="tool-item">
+                            <h5>Gobuster</h5>
+                            <p>Directory/DNS busting</p>
+                        </div>
+                    </div>
+                    <p style="color: #888; margin: 1rem 0; text-align: center;">Use for: Hidden paths, APIs, admin
+                        panels</p>
+
+                    <h4 style="color: #00ff87; margin: 1.5rem 0 1rem;">🔍 OSINT & Tech Stack</h4>
+                    <div class="tool-grid">
+                        <div class="tool-item">
+                            <h5>WhatWeb</h5>
+                            <p>Web technology identifier</p>
+                        </div>
+                        <div class="tool-item">
+                            <h5>BuiltWith</h5>
+                            <p>Technology profiler</p>
+                        </div>
+                        <div class="tool-item">
+                            <h5>Wappalyzer</h5>
+                            <p>Browser extension</p>
+                        </div>
+                    </div>
+                    <p style="color: #888; margin: 1rem 0; text-align: center;">Use for: Technology fingerprinting & CVE
+                        research</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supporting Tools -->
+        <div class="tool-card" onclick="toggleTool(this)">
+            <div class="tool-header support">
+                <span class="tool-title support">🟡 Supporting Tools</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="tool-content">
+                <div class="tool-body">
+                    <div class="tool-grid">
+                        <div class="tool-item">
+                            <h5>🌐 OWASP ZAP</h5>
+                            <p>Automated scanning, beginner-friendly alternative to Burp</p>
+                        </div>
+                        <div class="tool-item">
+                            <h5>🔎 Nikto</h5>
+                            <p>Server misconfiguration scanner</p>
+                        </div>
+                        <div class="tool-item">
+                            <h5>📦 Curl</h5>
+                            <p>Command-line HTTP tool</p>
+                        </div>
+                        <div class="tool-item">
+                            <h5>📦 HTTPie</h5>
+                            <p>User-friendly HTTP client</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Correct Order -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🧪 Tools Usage – Correct Order</h3>
+        <div class="order-steps">
+            <div class="order-step">
+                <div class="order-num">1</div>
+                <span>Passive reconnaissance first (no direct interaction)</span>
+            </div>
+            <div class="order-step">
+                <div class="order-num">2</div>
+                <span>Light active reconnaissance (authorized only)</span>
+            </div>
+            <div class="order-step">
+                <div class="order-num">3</div>
+                <span>Manual testing with Burp Suite</span>
+            </div>
+            <div class="order-step">
+                <div class="order-num">4</div>
+                <span>Validation & impact analysis</span>
+            </div>
+            <div class="order-step">
+                <div class="order-num">5</div>
+                <span>Professional reporting</span>
+            </div>
+        </div>
+        <p style="color: #ff4757; margin-top: 1rem; text-align: center; font-weight: 600;">❌ Never start with aggressive
+            scans!</p>
+
+        <!-- Legal & Ethical -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">⚖️ Legal & Ethical Tool Usage</h3>
+        <div class="legal-box">
+            <h4>⚖️ Always Follow:</h4>
+            <ul>
+                <li>✔ Use tools only on in-scope assets</li>
+                <li>✔ Respect rate limits</li>
+                <li>✔ Avoid DoS attacks</li>
+                <li>✔ Follow program rules</li>
+                <li>✔ No aggressive scanning without permission</li>
+            </ul>
+        </div>
+
+        <!-- Common Mistakes -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🐞 Common Mistakes Beginners Make</h3>
+        <div class="mistakes-grid">
+            <div class="mistake-item">❌ Over-automation</div>
+            <div class="mistake-item">❌ No Manual Testing</div>
+            <div class="mistake-item">❌ Ignoring Impact</div>
+            <div class="mistake-item">❌ Out-of-scope Scanning</div>
+        </div>
+
+        <!-- Pro Tips -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🏆 Pro Tips</h3>
+        <div class="tips-grid">
+            <div class="tip-card">Master Burp Repeater deeply</div>
+            <div class="tip-card">Use Nmap carefully in bug bounty</div>
+            <div class="tip-card">Recon smart, not loud</div>
+            <div class="tip-card">Read tool output properly</div>
+        </div>
+
+        <!-- Learning Path -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🚀 Learning Path for Tools Mastery</h3>
+        <div class="learning-steps">
+            <div class="learning-step">
+                <div class="learning-num">1</div>
+                <span>Learn each tool's purpose & capabilities</span>
+            </div>
+            <div class="learning-step">
+                <div class="learning-num">2</div>
+                <span>Practice in legal labs (DVWA, PortSwigger)</span>
+            </div>
+            <div class="learning-step">
+                <div class="learning-num">3</div>
+                <span>Combine tools for better results</span>
+            </div>
+            <div class="learning-step">
+                <div class="learning-num">4</div>
+                <span>Focus on logic bugs, not just tool output</span>
+            </div>
+        </div>
+
+        <!-- Final Note -->
+        <div class="final-note">
+            <p>📌 <span class="highlight">Best hackers don't use more tools —</span></p>
+            <p style="font-size: 1.5rem; margin-top: 0.5rem;"><span class="highlight">They use tools better!</span></p>
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Master Your Tools! 🛠️</p>
+    </footer>
+
+    <script>
+        function toggleTool(card) {
+            if (event.target.tagName === 'A') return;
+            card.classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>

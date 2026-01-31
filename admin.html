@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Control Panel - EthicalHackHub">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Panel - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="dashboard-body admin-body">
+    <!-- Security Alert Bar -->
+    <div class="admin-security-banner">
+        <div class="container">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z" stroke="currentColor"
+                    stroke-width="2" />
+            </svg>
+            <p><strong>🔐 SECURE ADMIN AREA</strong> | All actions are logged | 2FA Required | Unauthorized access is
+                illegal</p>
+            <span class="admin-ip">IP: 192.168.1.1</span>
+        </div>
+    </div>
+
+    <!-- Top Header -->
+    <header class="dashboard-header admin-header">
+        <div class="dashboard-header-content">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">Admin Panel</span>
+            </div>
+
+            <h1 class="dashboard-title">⚙️ Control Center</h1>
+
+            <div class="dashboard-header-actions">
+                <div class="admin-role-badge">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Super Admin
+                </div>
+                <button class="notification-btn">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span class="notification-badge">5</span>
+                </button>
+                <div class="user-menu">
+                    <button class="user-menu-btn" id="user-menu-btn">
+                        <div class="user-avatar admin-avatar">A</div>
+                        <span class="user-name">Admin</span>
+                        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                    </button>
+                    <div class="user-dropdown" id="user-dropdown">
+                        <a href="#security" class="dropdown-item">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"
+                                    stroke="currentColor" stroke-width="2" />
+                            </svg>
+                            Security Settings
+                        </a>
+                        <a href="#logs" class="dropdown-item">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor"
+                                    stroke-width="2" />
+                            </svg>
+                            Activity Logs
+                        </a>
+                        <a href="index.html" class="dropdown-item logout">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"
+                                    stroke="currentColor" stroke-width="2" />
+                            </svg>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar admin-sidebar">
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="sidebar-link active">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                        <rect x="14" y="3" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                        <rect x="14" y="14" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                        <rect x="3" y="14" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="#users" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M13 7a4 4 0 11-8 0 4 4 0 018 0zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Users
+                </a>
+                <a href="#courses" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Courses
+                </a>
+                <a href="#labs" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M9 2v4m6-4v4M4 11h16M4 8a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Labs
+                </a>
+                <a href="#bugbounty" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Bug Bounty
+                </a>
+                <a href="#blogs" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor"
+                            stroke-width="2" />
+                        <polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Blogs
+                </a>
+                <a href="#reports" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Reports
+                </a>
+                <a href="#payments" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <rect x="1" y="4" width="22" height="16" rx="2" stroke="currentColor" stroke-width="2" />
+                        <path d="M1 10h22" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Payments
+                </a>
+                <a href="#certificates" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 15l-3 3v-13a2 2 0 012-2h2a2 2 0 012 2v13l-3-3z" stroke="currentColor"
+                            stroke-width="2" />
+                        <path d="M6 3h12M6 21h12" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Certificates
+                </a>
+                <a href="#analytics" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M3 3v18h18" stroke="currentColor" stroke-width="2" />
+                        <path d="M18 17V9M13 17V5M8 17v-3" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Analytics
+                </a>
+                <a href="#settings" class="sidebar-link">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="admin-info-box">
+                    <p class="admin-session">Session expires in: <strong>45 min</strong></p>
+                    <p class="admin-last-login">Last login: 10 min ago</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main admin-main">
+            <!-- Dashboard Overview -->
+            <section id="dashboard" class="dashboard-section">
+                <h2 class="section-heading">📊 Admin Overview</h2>
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <div class="stat-header">
+                            <h4>Total Users</h4>
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor"
+                                    stroke-width="2" />
+                                <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <p class="stat-value">2,847</p>
+                        <p class="stat-change positive">+12% this month</p>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <div class="stat-header">
+                            <h4>Total Courses</h4>
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z" stroke="currentColor"
+                                    stroke-width="2" />
+                            </svg>
+                        </div>
+                        <p class="stat-value">45</p>
+                        <p class="stat-change positive">+3 new</p>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <div class="stat-header">
+                            <h4>Active Labs</h4>
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M9 2v4m6-4v4M4 11h16" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <p class="stat-value">28</p>
+                        <p class="stat-change">2 pending</p>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <div class="stat-header">
+                            <h4>Bug Bounty Learners</h4>
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"
+                                    stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <p class="stat-value">1,234</p>
+                        <p class="stat-change positive">+8%</p>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <div class="stat-header">
+                            <h4>Monthly Revenue</h4>
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke="currentColor"
+                                    stroke-width="2" />
+                            </svg>
+                        </div>
+                        <p class="stat-value">$12,567</p>
+                        <p class="stat-change positive">+15%</p>
+                    </div>
+
+                    <div class="admin-stat-card alert">
+                        <div class="stat-header">
+                            <h4>Reports / Violations</h4>
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M12 9v2m0 4h.01" stroke="currentColor" stroke-width="2" />
+                                <path
+                                    d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
+                                    stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <p class="stat-value">7</p>
+                        <p class="stat-change negative">Needs attention</p>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3>⚡ Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary">+ Add User</button>
+                        <button class="btn btn-primary">+ New Course</button>
+                        <button class="btn btn-primary">+ Create Lab</button>
+                        <button class="btn btn-secondary">📢 Send Announcement</button>
+                        <button class="btn btn-secondary">📊 Generate Report</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Management -->
+            <section id="users" class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-heading">👥 User Management</h2>
+                    <div class="section-actions">
+                        <input type="search" placeholder="Search users..." class="admin-search">
+                        <button class="btn btn-primary btn-small">+ Add User</button>
+                    </div>
+                </div>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#2847</td>
+                                <td>Rahul Singh</td>
+                                <td>rahul@example.com</td>
+                                <td><span class="role-badge user">User</span></td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>Jan 15, 2026</td>
+                                <td class="actions-cell">
+                                    <button class="action-btn view">👁️</button>
+                                    <button class="action-btn edit">✏️</button>
+                                    <button class="action-btn ban">🚫</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#2846</td>
+                                <td>Priya Sharma</td>
+                                <td>priya@example.com</td>
+                                <td><span class="role-badge instructor">Instructor</span></td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>Jan 14, 2026</td>
+                                <td class="actions-cell">
+                                    <button class="action-btn view">👁️</button>
+                                    <button class="action-btn edit">✏️</button>
+                                    <button class="action-btn ban">🚫</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#2845</td>
+                                <td>Amit Kumar</td>
+                                <td>amit@example.com</td>
+                                <td><span class="role-badge moderator">Moderator</span></td>
+                                <td><span class="status-badge inactive">Inactive</span></td>
+                                <td>Jan 10, 2026</td>
+                                <td class="actions-cell">
+                                    <button class="action-btn view">👁️</button>
+                                    <button class="action-btn edit">✏️</button>
+                                    <button class="action-btn activate">✅</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="user-role-legend">
+                    <h4>Role Assignments:</h4>
+                    <div class="legend-items">
+                        <span class="role-badge user">User</span>
+                        <span class="role-badge instructor">Instructor</span>
+                        <span class="role-badge moderator">Moderator</span>
+                        <span class="role-badge admin">Admin</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Course Management -->
+            <section id="courses" class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-heading">📚 Course Management</h2>
+                    <button class="btn btn-primary btn-small">+ Add New Course</button>
+                </div>
+
+                <div class="course-management-grid">
+                    <div class="manage-course-card">
+                        <div class="course-manage-header">
+                            <h4>Ethical Hacking Basics</h4>
+                            <span class="level-badge beginner">Beginner</span>
+                        </div>
+                        <p class="course-instructor">Instructor: John Doe</p>
+                        <div class="course-stats">
+                            <span>👥 1,234 enrolled</span>
+                            <span>📹 12 videos</span>
+                            <span>📝 8 notes</span>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn btn-secondary btn-small">✏️ Edit</button>
+                            <button class="btn btn-secondary btn-small">🔴 Deactivate</button>
+                        </div>
+                    </div>
+
+                    <div class="manage-course-card">
+                        <div class="course-manage-header">
+                            <h4>Web Application Hacking</h4>
+                            <span class="level-badge intermediate">Intermediate</span>
+                        </div>
+                        <p class="course-instructor">Instructor: Jane Smith</p>
+                        <div class="course-stats">
+                            <span>👥 856 enrolled</span>
+                            <span>📹 25 videos</span>
+                            <span>📝 15 notes</span>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn btn-secondary btn-small">✏️ Edit</button>
+                            <button class="btn btn-secondary btn-small">🔴 Deactivate</button>
+                        </div>
+                    </div>
+
+                    <div class="manage-course-card">
+                        <div class="course-manage-header">
+                            <h4>Red Team Operations</h4>
+                            <span class="level-badge advanced">Advanced</span>
+                        </div>
+                        <p class="course-instructor">Instructor: Mike Johnson</p>
+                        <div class="course-stats">
+                            <span>👥 342 enrolled</span>
+                            <span>📹 30 videos</span>
+                            <span>📝 20 notes</span>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn btn-secondary btn-small">✏️ Edit</button>
+                            <button class="btn btn-secondary btn-small">✅ Active</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lab Management -->
+            <section id="labs" class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-heading">🧪 Lab Management</h2>
+                    <button class="btn btn-primary btn-small">+ Create New Lab</button>
+                </div>
+
+                <div class="lab-management-table">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Lab Name</th>
+                                <th>Difficulty</th>
+                                <th>Usage</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>SQL Injection Practice</td>
+                                <td><span class="lab-difficulty easy">Easy</span></td>
+                                <td>1,456 users</td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>
+                                    <button class="btn btn-small">Edit</button>
+                                    <button class="btn btn-small">Reset</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>XSS Challenge</td>
+                                <td><span class="lab-difficulty medium">Medium</span></td>
+                                <td>892 users</td>
+                                <td><span class="status-badge active">Active</span></td>
+                                <td>
+                                    <button class="btn btn-small">Edit</button>
+                                    <button class="btn btn-small">Reset</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Active Directory Attack</td>
+                                <td><span class="lab-difficulty hard">Hard</span></td>
+                                <td>234 users</td>
+                                <td><span class="status-badge inactive">Maintenance</span></td>
+                                <td>
+                                    <button class="btn btn-small">Edit</button>
+                                    <button class="btn btn-small btn-primary">Enable</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="legal-reminder-box">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"
+                            stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <p>⚠️ All labs must have legal disclaimer. Unauthorized testing outside labs is illegal.</p>
+                </div>
+            </section>
+
+            <!-- Bug Bounty Control -->
+            <section id="bugbounty" class="dashboard-section">
+                <h2 class="section-heading">🐞 Bug Bounty Section Control</h2>
+                <div class="bb-control-grid">
+                    <div class="control-card">
+                        <h4>📋 Vulnerability Content</h4>
+                        <p>Manage vulnerability categories and examples</p>
+                        <button class="btn btn-secondary">Manage Content</button>
+                    </div>
+
+                    <div class="control-card">
+                        <h4>📝 Write-ups Moderation</h4>
+                        <p>3 pending approval</p>
+                        <button class="btn btn-primary">Review Now</button>
+                    </div>
+
+                    <div class="control-card">
+                        <h4>🎯 Practice Targets</h4>
+                        <p>Control practice targets and labs</p>
+                        <button class="btn btn-secondary">Manage Targets</button>
+                    </div>
+
+                    <div class="control-card alert">
+                        <h4>🚫 Content Moderation</h4>
+                        <p>Flag and remove unsafe/illegal content</p>
+                        <button class="btn btn-secondary">Review Reports</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports & Abuse -->
+            <section id="reports" class="dashboard-section">
+                <h2 class="section-heading">⚠️ Reports & Abuse Management</h2>
+                <div class="reports-container">
+                    <div class="report-item urgent">
+                        <div class="report-header">
+                            <h4>🚨 Illegal Activity Reported</h4>
+                            <span class="report-time">5 min ago</span>
+                        </div>
+                        <p class="report-details">User #1234 sharing unauthorized hacking targets</p>
+                        <div class="report-actions">
+                            <button class="btn btn-small btn-primary">Investigate</button>
+                            <button class="btn btn-small">Ban User</button>
+                            <button class="btn btn-small">Dismiss</button>
+                        </div>
+                    </div>
+
+                    <div class="report-item">
+                        <div class="report-header">
+                            <h4>📝 Plagiarism Report</h4>
+                            <span class="report-time">2 hours ago</span>
+                        </div>
+                        <p class="report-details">Course content copied from external source</p>
+                        <div class="report-actions">
+                            <button class="btn btn-small btn-primary">Review</button>
+                            <button class="btn btn-small">Resolve</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payments -->
+            <section id="payments" class="dashboard-section">
+                <h2 class="section-heading">💰 Payment & Subscriptions</h2>
+                <div class="payment-overview">
+                    <div class="payment-stat">
+                        <h4>Monthly Revenue</h4>
+                        <p class="payment-value">$12,567</p>
+                    </div>
+                    <div class="payment-stat">
+                        <h4>Active Subscriptions</h4>
+                        <p class="payment-value">847</p>
+                    </div>
+                    <div class="payment-stat">
+                        <h4>Pending Refunds</h4>
+                        <p class="payment-value">3</p>
+                    </div>
+                </div>
+
+                <div class="subscription-plans">
+                    <h4>Subscription Plans</h4>
+                    <div class="plans-grid">
+                        <div class="plan-card">
+                            <h4>Free Plan</h4>
+                            <p>2,000 active users</p>
+                            <button class="btn btn-small">Edit</button>
+                        </div>
+                        <div class="plan-card">
+                            <h4>Premium - $29/mo</h4>
+                            <p>750 subscribers</p>
+                            <button class="btn btn-small">Edit</button>
+                        </div>
+                        <div class="plan-card">
+                            <h4>Enterprise - $99/mo</h4>
+                            <p>97 subscribers</p>
+                            <button class="btn btn-small">Edit</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Security Settings -->
+            <section id="settings" class="dashboard-section">
+                <h2 class="section-heading">🔐 System Security Settings</h2>
+                <div class="security-settings">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Two-Factor Authentication</h4>
+                            <p>Require 2FA for all admin accounts</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Session Timeout</h4>
+                            <p>Auto-logout after inactivity</p>
+                        </div>
+                        <select class="admin-select">
+                            <option>30 minutes</option>
+                            <option selected>60 minutes</option>
+                            <option>120 minutes</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>IP Monitoring</h4>
+                            <p>Track and alert suspicious IP addresses</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Password Policy</h4>
+                            <p>Minimum 12 characters, special chars required</p>
+                        </div>
+                        <button class="btn btn-small">Configure</button>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Admin Login Logs</h4>
+                            <p>View all admin login attempts</p>
+                        </div>
+                        <button class="btn btn-small">View Logs</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics -->
+            <section id="analytics" class="dashboard-section">
+                <h2 class="section-heading">📊 Analytics & Reports</h2>
+                <div class="analytics-grid">
+                    <div class="analytics-chart">
+                        <h4>User Growth (Last 6 Months)</h4>
+                        <div class="chart-placeholder">
+                            <div class="chart-bar" style="height: 40%">Aug</div>
+                            <div class="chart-bar" style="height: 55%">Sep</div>
+                            <div class="chart-bar" style="height: 70%">Oct</div>
+                            <div class="chart-bar" style="height: 65%">Nov</div>
+                            <div class="chart-bar" style="height: 80%">Dec</div>
+                            <div class="chart-bar" style="height: 95%">Jan</div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-list">
+                        <h4>Top Performing Courses</h4>
+                        <div class="analytics-item">
+                            <span>1. Ethical Hacking Basics</span>
+                            <strong>1,234 students</strong>
+                        </div>
+                        <div class="analytics-item">
+                            <span>2. Web App Hacking</span>
+                            <strong>856 students</strong>
+                        </div>
+                        <div class="analytics-item">
+                            <span>3. Network Security</span>
+                            <strong>723 students</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Legal & Compliance -->
+            <section class="dashboard-section">
+                <h2 class="section-heading">⚖️ Legal & Compliance</h2>
+                <div class="legal-documents">
+                    <div class="legal-doc-item">
+                        <h4>📄 Disclaimer</h4>
+                        <p>Last updated: Jan 1, 2026</p>
+                        <button class="btn btn-small">Edit Document</button>
+                    </div>
+                    <div class="legal-doc-item">
+                        <h4>📄 Terms & Conditions</h4>
+                        <p>Last updated: Jan 1, 2026</p>
+                        <button class="btn btn-small">Edit Document</button>
+                    </div>
+                    <div class="legal-doc-item">
+                        <h4>📄 Privacy Policy</h4>
+                        <p>Last updated: Jan 1, 2026</p>
+                        <button class="btn btn-small">Edit Document</button>
+                    </div>
+                    <div class="legal-doc-item">
+                        <h4>📄 Ethical Usage Policy</h4>
+                        <p>Last updated: Jan 1, 2026</p>
+                        <button class="btn btn-small">Edit Document</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Announcements -->
+            <section class="dashboard-section">
+                <h2 class="section-heading">📢 Notifications & Announcements</h2>
+                <div class="announcement-composer">
+                    <h4>Create Site-Wide Announcement</h4>
+                    <select class="admin-select">
+                        <option>General Announcement</option>
+                        <option>Maintenance Alert</option>
+                        <option>Security Update</option>
+                        <option>Course Launch</option>
+                    </select>
+                    <textarea class="announcement-text" placeholder="Enter announcement message..."></textarea>
+                    <button class="btn btn-primary">Send Announcement</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+    <script>
+        // Admin-specific security check
+        function checkAdminAccess() {
+            // In production, verify admin token/session
+            const isAdmin = localStorage.getItem('adminAccess');
+            if (!isAdmin) {
+                alert('⚠️ UNAUTHORIZED ACCESS\n\nAdmin panel access denied. This incident will be reported.');
+                window.location.href = 'index.html';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAdminAccess();
+            console.log('🔐 Admin Panel Loaded - All actions are logged');
+
+            // Set admin access for demo (remove in production)
+            localStorage.setItem('adminAccess', 'true');
+        });
+    </script>
+</body>
+
+</html>

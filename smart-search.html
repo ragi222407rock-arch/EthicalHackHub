@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-Powered Smart Search - EthicalHackHub">
+    <title>Smart Search - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .search-page {
+            padding: 8rem 0 4rem;
+            min-height: 100vh;
+        }
+
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .search-hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .search-box-wrapper {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .search-input-container {
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 1rem 4rem 1rem 3.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input-container:focus-within {
+            border-color: var(--color-accent-cyan);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-accent-cyan);
+            width: 24px;
+            height: 24px;
+        }
+
+        .ai-badge {
+            position: absolute;
+            right: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-green));
+            padding: 0.35rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--color-bg-primary);
+        }
+
+        .search-input {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--color-text-primary);
+            font-size: 1.125rem;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: var(--color-text-muted);
+        }
+
+        .suggestions-dropdown {
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 26, 0.98);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+
+        .suggestions-dropdown.active {
+            display: block;
+        }
+
+        .suggestion-item {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .suggestion-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .suggestion-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--color-accent-cyan);
+        }
+
+        .suggestion-text {
+            flex: 1;
+        }
+
+        .suggestion-category {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .filter-chip {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-chip:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .filter-chip.active {
+            background: var(--color-accent-cyan);
+            color: var(--color-bg-primary);
+            border-color: var(--color-accent-cyan);
+        }
+
+        .correction-banner {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .correction-banner.active {
+            display: block;
+        }
+
+        .results-section {
+            margin-top: 2rem;
+        }
+
+        .results-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .results-count {
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+        }
+
+        .category-results {
+            margin-bottom: 3rem;
+        }
+
+        .category-title {
+            color: var(--color-accent-cyan);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .results-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .result-card:hover {
+            border-color: var(--color-accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.75rem;
+        }
+
+        .result-title {
+            color: var(--color-text-primary);
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .result-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-course {
+            background: rgba(0, 229, 255, 0.2);
+            color: var(--color-accent-cyan);
+        }
+
+        .badge-lab {
+            background: rgba(0, 255, 135, 0.2);
+            color: var(--color-accent-green);
+        }
+
+        .badge-book {
+            background: rgba(138, 43, 226, 0.2);
+            color: #ba68c8;
+        }
+
+        .badge-blog {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        .result-description {
+            color: var(--color-text-secondary);
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .result-meta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+        }
+
+        .result-reason {
+            background: rgba(0, 229, 255, 0.1);
+            border-left: 3px solid var(--color-accent-cyan);
+            padding: 0.75rem;
+            margin-top: 0.75rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--color-text-muted);
+        }
+
+        .ai-disclaimer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            margin-top: 2rem;
+            padding: 1rem;
+        }
+
+        .highlight {
+            background: rgba(0, 229, 255, 0.3);
+            padding: 0.125rem 0.25rem;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="learn.html" class="nav-link">Learn</a>
+                <a href="smart-search.html" class="nav-link active">Search</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='dashboard.html'">Back to Dashboard</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="search-page">
+        <div class="container search-container">
+            <!-- Hero -->
+            <div class="search-hero">
+                <h1 class="gradient-text">🔍 AI-Powered Smart Search</h1>
+                <p style="color: var(--color-text-secondary); margin-top: 1rem;">Ask anything in natural language. Find
+                    courses, labs, books, and resources instantly.</p>
+            </div>
+
+            <!-- Search Box -->
+            <div class="search-box-wrapper">
+                <div class="search-input-container">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" />
+                        <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <input type="text" class="search-input" id="searchInput"
+                        placeholder='Try "how to find xss bugs" or "sql injection beginner labs"' autocomplete="off">
+                    <span class="ai-badge">✨ AI</span>
+                </div>
+
+                <!-- Live Suggestions Dropdown -->
+                <div class="suggestions-dropdown" id="suggestionsDropdown">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="search-filters" id="searchFilters">
+                <button class="filter-chip active" data-filter="all">All Content</button>
+                <button class="filter-chip" data-filter="courses">Courses</button>
+                <button class="filter-chip" data-filter="labs">Labs</button>
+                <button class="filter-chip" data-filter="books">Books</button>
+                <button class="filter-chip" data-filter="blogs">Blogs</button>
+                <button class="filter-chip" data-filter="beginner">Beginner</button>
+                <button class="filter-chip" data-filter="intermediate">Intermediate</button>
+                <button class="filter-chip" data-filter="advanced">Advanced</button>
+            </div>
+
+            <!-- Query Correction Banner -->
+            <div class="correction-banner" id="correctionBanner">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h2 style="color: var(--color-text-primary);">Search Results</h2>
+                    <p class="results-count" id="resultsCount"></p>
+                </div>
+
+                <!-- Results will be populated here by JavaScript -->
+                <div id="resultsContainer"></div>
+
+                <!-- No Results -->
+                <div class="no-results" id="noResults" style="display: none;">
+                    <h3>No results found</h3>
+                    <p>Try adjusting your search query or filters</p>
+                </div>
+            </div>
+
+            <!-- AI Disclaimer -->
+            <div class="ai-disclaimer">
+                ℹ️ AI-powered suggestions are based on learning behavior and content relevance. Search results are
+                personalized for your skill level and progress.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>AI-powered learning platform</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // User Profile (for personalization)
+        const userProfile = {
+            skillLevel: 'beginner',
+            enrolledCourses: ['Ethical Hacking Basics', 'Linux Fundamentals'],
+            completedLabs: ['Basic Web Exploitation'],
+            recentlyViewed: ['SQL Injection', 'XSS'],
+            preferences: {
+                difficulty: 'beginner'
+            }
+        };
+
+        // Synonym mapping for semantic search
+        const synonyms = {
+            'xss': ['cross-site scripting', 'cross site scripting', 'javascript injection'],
+            'sqli': ['sql injection', 'database injection', 'sql attack'],
+            'csrf': ['cross-site request forgery', 'session riding'],
+            'idor': ['insecure direct object reference', 'object reference'],
+            'ssrf': ['server-side request forgery', 'server side request forgery'],
+            'rce': ['remote code execution', 'command injection'],
+            'recon': ['reconnaissance', 'information gathering', 'footprinting'],
+            'bug bounty': ['vulnerability research', 'bug hunting', 'security research'],
+            'pentesting': ['penetration testing', 'security testing', 'ethical hacking']
+        };
+
+        // Sample content database
+        const contentDatabase = [
+            // Courses
+            {
+                id: 1,
+                type: 'course',
+                title: 'SQL Injection Fundamentals',
+                description: 'Learn SQL injection from scratch, including detection, exploitation, and prevention techniques.',
+                difficulty: 'beginner',
+                keywords: ['sql', 'injection', 'sqli', 'database', 'owasp'],
+                enrolled: false,
+                progress: 0
+            },
+            {
+                id: 2,
+                type: 'course',
+                title: 'Cross-Site Scripting (XSS) Mastery',
+                description: 'Master XSS attacks including reflected, stored, and DOM-based XSS with practical examples.',
+                difficulty: 'intermediate',
+                keywords: ['xss', 'cross-site scripting', 'javascript', 'web security'],
+                enrolled: true,
+                progress: 45
+            },
+            {
+                id: 3,
+                type: 'course',
+                title: 'Bug Bounty Methodology',
+                description: 'Learn professional bug hunting methodology, recon, and report writing.',
+                difficulty: 'intermediate',
+                keywords: ['bug bounty', 'recon', 'methodology', 'vulnerability'],
+                enrolled: false,
+                progress: 0
+            },
+            // Labs
+            {
+                id: 4,
+                type: 'lab',
+                title: 'SQL Injection Practice Lab - Beginner',
+                description: 'Hands-on lab to practice SQL injection on vulnerable web applications.',
+                difficulty: 'beginner',
+                keywords: ['sql', 'injection', 'sqli', 'lab', 'practice'],
+                completed: false
+            },
+            {
+                id: 5,
+                type: 'lab',
+                title: 'XSS Attack Scenarios',
+                description: 'Practice finding and exploiting XSS vulnerabilities in real-world scenarios.',
+                difficulty: 'beginner',
+                keywords: ['xss', 'cross-site scripting', 'lab', 'web'],
+                completed: false
+            },
+            {
+                id: 6,
+                type: 'lab',
+                title: 'Advanced Bug Bounty Recon Lab',
+                description: 'Advanced reconnaissance techniques for bug bounty hunters.',
+                difficulty: 'advanced',
+                keywords: ['recon', 'bug bounty', 'reconnaissance', 'advanced'],
+                completed: false
+            },
+            // Books
+            {
+                id: 7,
+                type: 'book',
+                title: 'Bug Bounty Bootcamp',
+                description: 'A comprehensive guide for bug bounty hunters by Vickie Li.',
+                difficulty: 'beginner',
+                keywords: ['bug bounty', 'book', 'beginner', 'methodology'],
+                author: 'Vickie Li'
+            },
+            {
+                id: 8,
+                type: 'book',
+                title: 'The Web Application Hacker\'s Handbook',
+                description: 'The definitive guide to web application security.',
+                difficulty: 'beginner',
+                keywords: ['web security', 'sql injection', 'xss', 'book', 'pentesting'],
+                author: 'Dafydd Stuttard'
+            },
+            // Blogs
+            {
+                id: 9,
+                type: 'blog',
+                title: 'Top 10 XSS Bug Bounty Tips for 2026',
+                description: 'Expert tips for finding XSS vulnerabilities in bug bounty programs.',
+                difficulty: 'intermediate',
+                keywords: ['xss', 'bug bounty', 'tips', 'blog']
+            },
+            {
+                id: 10,
+                type: 'blog',
+                title: 'SQL Injection: From Detection to Exploitation',
+                description: 'Complete guide to SQL injection attacks and defenses.',
+                difficulty: 'beginner',
+                keywords: ['sql', 'injection', 'sqli', 'tutorial', 'blog']
+            }
+        ];
+
+        // DOM Elements
+        const searchInput = document.getElementById('searchInput');
+        const suggestionsDropdown = document.getElementById('suggestionsDropdown');
+        const resultsSection = document.getElementById('resultsSection');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const resultsCount = document.getElementById('resultsCount');
+        const noResults = document.getElementById('noResults');
+        const correctionBanner = document.getElementById('correctionBanner');
+        const filterChips = document.querySelectorAll('.filter-chip');
+
+        let currentFilter = 'all';
+        let searchTimeout;
+
+        // Expand query with synonyms
+        function expandQuery(query) {
+            let expandedTerms = [query.toLowerCase()];
+            for (const [key, values] of Object.entries(synonyms)) {
+                if (query.toLowerCase().includes(key)) {
+                    expandedTerms.push(...values);
+                }
+            }
+            return expandedTerms;
+        }
+
+        // Calculate relevance score
+        function calculateRelevance(item, query) {
+            let score = 0;
+            const expandedTerms = expandQuery(query);
+            const queryLower = query.toLowerCase();
+
+            // Title match (highest weight)
+            if (item.title.toLowerCase().includes(queryLower)) score += 10;
+
+            // Keyword match
+            for (const term of expandedTerms) {
+                for (const keyword of item.keywords) {
+                    if (keyword.includes(term) || term.includes(keyword)) {
+                        score += 5;
+                    }
+                }
+            }
+
+            // Description match
+            if (item.description.toLowerCase().includes(queryLower)) score += 3;
+
+            // Personalization boost
+            if (item.type === 'course' && item.enrolled) score += 15;
+            if (item.type === 'lab' && !item.completed) score += 10;
+            if (item.difficulty === userProfile.skillLevel) score += 8;
+
+            // Recently viewed boost
+            for (const term of expandedTerms) {
+                if (userProfile.recentlyViewed.some(rv => rv.toLowerCase().includes(term))) {
+                    score += 5;
+                }
+            }
+
+            return score;
+        }
+
+        // Perform search
+        function performSearch(query) {
+            if (!query.trim()) {
+                resultsSection.style.display = 'none';
+                return;
+            }
+
+            // Check for spelling corrections (simple implementation)
+            const correctedQuery = checkSpelling(query);
+            if (correctedQuery !== query) {
+                showCorrection(query, correctedQuery);
+            }
+
+            // Get search results
+            let results = contentDatabase
+                .map(item => ({
+                    ...item,
+                    score: calculateRelevance(item, query)
+                }))
+                .filter(item => item.score > 0)
+                .sort((a, b) => b.score - a.score);
+
+            // Apply filters
+            if (currentFilter !== 'all') {
+                if (['beginner', 'intermediate', 'advanced'].includes(currentFilter)) {
+                    results = results.filter(r => r.difficulty === currentFilter);
+                } else {
+                    results = results.filter(r => r.type === currentFilter);
+                }
+            }
+
+            displayResults(results, query);
+        }
+
+        // Simple spelling correction
+        function checkSpelling(query) {
+            const corrections = {
+                'sqli': 'SQL Injection',
+                'xss attack': 'XSS attacks',
+                'bugbounty': 'bug bounty',
+                'reconaissance': 'reconnaissance'
+            };
+
+            const lower = query.toLowerCase();
+            for (const [wrong, right] of Object.entries(corrections)) {
+                if (lower.includes(wrong)) {
+                    return query.replace(new RegExp(wrong, 'gi'), right);
+                }
+            }
+            return query;
+        }
+
+        // Show correction banner
+        function showCorrection(original, corrected) {
+            correctionBanner.innerHTML = `
+                <span style="color: #ffc107;">💡 Did you mean:</span> 
+                <strong style="color: var(--color-text-primary);">${corrected}</strong>?
+                <button onclick="searchInput.value='${corrected}'; performSearch('${corrected}'); correctionBanner.classList.remove('active');" 
+                        style="margin-left: 1rem; padding: 0.25rem 0.75rem; background: var(--color-accent-cyan); border: none; border-radius: 0.25rem; color: var(--color-bg-primary); cursor: pointer;">
+                    Search instead
+                </button>
+            `;
+            correctionBanner.classList.add('active');
+        }
+
+        // Display results
+        function displayResults(results, query) {
+            resultsSection.style.display = 'block';
+
+            if (results.length === 0) {
+                noResults.style.display = 'block';
+                resultsContainer.innerHTML = '';
+                resultsCount.textContent = 'No results found';
+                return;
+            }
+
+            noResults.style.display = 'none';
+            resultsCount.textContent = `Found ${results.length} result${results.length > 1 ? 's' : ''}`;
+
+            // Group by type
+            const grouped = {
+                course: results.filter(r => r.type === 'course'),
+                lab: results.filter(r => r.type === 'lab'),
+                book: results.filter(r => r.type === 'book'),
+                blog: results.filter(r => r.type === 'blog')
+            };
+
+            let html = '';
+
+            for (const [type, items] of Object.entries(grouped)) {
+                if (items.length === 0) continue;
+
+                const typeLabels = {
+                    course: '📚 Courses',
+                    lab: '🧪 Labs',
+                    book: '📖 Books',
+                    blog: '📝 Blogs'
+                };
+
+                html += `
+                    <div class="category-results">
+                        <h3 class="category-title">${typeLabels[type]} (${items.length})</h3>
+                        <div class="results-grid">
+                            ${items.map(item => createResultCard(item, query)).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            resultsContainer.innerHTML = html;
+        }
+
+        // Create result card
+        function createResultCard(item, query) {
+            const badgeClass = `badge-${item.type}`;
+            const typeLabel = item.type.charAt(0).toUpperCase() + item.type.slice(1);
+
+            let reason = '';
+            if (item.enrolled) {
+                reason = '✓ Recommended because you are enrolled in this course';
+            } else if (item.type === 'lab' && !item.completed) {
+                reason = '📌 Unfinished lab - Continue your practice';
+            } else if (item.difficulty === userProfile.skillLevel) {
+                reason = `🎯 Matches your ${userProfile.skillLevel} skill level`;
+            }
+
+            return `
+                <div class="result-card">
+                    <div class="result-header">
+                        <h4 class="result-title">${highlightMatches(item.title, query)}</h4>
+                        <span class="result-badge ${badgeClass}">${typeLabel}</span>
+                    </div>
+                    <p class="result-description">${highlightMatches(item.description, query)}</p>
+                    <div class="result-meta">
+                        <span>📊 ${item.difficulty.charAt(0).toUpperCase() + item.difficulty.slice(1)}</span>
+                        ${item.progress !== undefined ? `<span>⏱️ ${item.progress}% Complete</span>` : ''}
+                        ${item.author ? `<span>✍️ ${item.author}</span>` : ''}
+                    </div>
+                    ${reason ? `<div class="result-reason">${reason}</div>` : ''}
+                </div>
+            `;
+        }
+
+        // Highlight matching terms
+        function highlightMatches(text, query) {
+            const terms = query.toLowerCase().split(' ');
+            let highlighted = text;
+
+            for (const term of terms) {
+                if (term.length > 2) {
+                    const regex = new RegExp(`(${term})`, 'gi');
+                    highlighted = highlighted.replace(regex, '<span class="highlight">$1</span>');
+                }
+            }
+
+            return highlighted;
+        }
+
+        // Live suggestions
+        function showSuggestions(query) {
+            if (!query.trim()) {
+                suggestionsDropdown.classList.remove('active');
+                return;
+            }
+
+            const suggestions = [
+                { text: 'SQL Injection beginner labs', category: 'Lab', icon: '🧪' },
+                { text: 'How to find XSS bugs', category: 'Course', icon: '📚' },
+                { text: 'Bug bounty books for beginners', category: 'Book', icon: '📖' },
+                { text: 'Advanced recon techniques', category: 'Blog', icon: '📝' },
+                { text: 'OWASP Top 10 vulnerabilities', category: 'Course', icon: '📚' }
+            ].filter(s => s.text.toLowerCase().includes(query.toLowerCase()));
+
+            if (suggestions.length > 0) {
+                suggestionsDropdown.innerHTML = suggestions.map(s => `
+                    <div class="suggestion-item" onclick="searchInput.value='${s.text}'; performSearch('${s.text}'); suggestionsDropdown.classList.remove('active');">
+                        <span class="suggestion-icon">${s.icon}</span>
+                        <span class="suggestion-text">${s.text}</span>
+                        <span class="suggestion-category">${s.category}</span>
+                    </div>
+                `).join('');
+                suggestionsDropdown.classList.add('active');
+            } else {
+                suggestionsDropdown.classList.remove('active');
+            }
+        }
+
+        // Event Listeners
+        searchInput.addEventListener('input', function () {
+            clearTimeout(searchTimeout);
+            const query = this.value;
+
+            // Show suggestions
+            showSuggestions(query);
+
+            // Debounced search
+            searchTimeout = setTimeout(() => {
+                performSearch(query);
+            }, 300);
+        });
+
+        searchInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                performSearch(this.value);
+                suggestionsDropdown.classList.remove('active');
+            }
+        });
+
+        // Filter chips
+        filterChips.forEach(chip => {
+            chip.addEventListener('click', function () {
+                filterChips.forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.getAttribute('data-filter');
+                if (searchInput.value.trim()) {
+                    performSearch(searchInput.value);
+                }
+            });
+        });
+
+        // Close suggestions when clicking outside
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.search-box-wrapper')) {
+                suggestionsDropdown.classList.remove('active');
+            }
+        });
+
+        // Focus search on load
+        searchInput.focus();
+    </script>
+</body>
+
+</html>

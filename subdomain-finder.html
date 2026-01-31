@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subdomain Finder - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .subdomain-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #0a2e1a 70%, #1a1a2e 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .subdomain-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #00ff87, #00e5ff, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+
+        .subdomain-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .finder-panel {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .finder-panel h3 {
+            color: #00ff87;
+            margin: 0 0 1.25rem;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .input-row input {
+            flex: 1;
+            padding: 1rem;
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .input-row input:focus {
+            outline: none;
+            border-color: #00ff87;
+        }
+
+        .btn-find {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #00ff87, #00e5ff);
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-find:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 255, 135, 0.3);
+        }
+
+        .btn-find:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results-panel {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .results-panel.show {
+            display: block;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .results-header h3 {
+            color: #00e5ff;
+            margin: 0;
+        }
+
+        .results-count {
+            background: rgba(0, 255, 135, 0.2);
+            color: #00ff87;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .subdomain-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .subdomain-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .subdomain-name {
+            color: #00ff87;
+            font-family: monospace;
+        }
+
+        .subdomain-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            background: rgba(0, 229, 255, 0.2);
+            border: none;
+            border-radius: 4px;
+            color: #00e5ff;
+            padding: 0.375rem 0.75rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            background: rgba(0, 229, 255, 0.3);
+        }
+
+        .export-btns {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .export-btn {
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 8px;
+            color: #a855f7;
+            padding: 0.625rem 1.25rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .export-btn:hover {
+            background: rgba(168, 85, 247, 0.3);
+        }
+
+        .tools-section {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tools-section h3 {
+            color: #feca57;
+            margin: 0 0 1rem;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .tool-card {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .tool-card h4 {
+            color: #00e5ff;
+            margin: 0 0 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tool-card h4 a {
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .tool-card p {
+            color: #888;
+            margin: 0 0 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        .tool-card code {
+            display: block;
+            background: rgba(0, 255, 135, 0.1);
+            padding: 0.75rem;
+            border-radius: 6px;
+            color: #00ff87;
+            font-size: 0.8rem;
+            overflow-x: auto;
+        }
+
+        .wordlist-section {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .wordlist-section h3 {
+            color: #ff6b6b;
+            margin: 0 0 1rem;
+        }
+
+        .wordlist-list {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .wordlist-item {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .wordlist-info h4 {
+            color: #fff;
+            margin: 0 0 0.25rem;
+        }
+
+        .wordlist-info p {
+            color: #888;
+            margin: 0;
+            font-size: 0.8rem;
+        }
+
+        .wordlist-size {
+            color: #00ff87;
+            font-size: 0.85rem;
+        }
+
+        .info-banner {
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .info-banner p {
+            color: #aaa;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .subdomain-hero h1 {
+                font-size: 2rem;
+            }
+
+            .input-row {
+                flex-direction: column;
+            }
+
+            .export-btns {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="subdomain-finder.html" class="active">Subdomain</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="subdomain-hero">
+        <h1>🌐 Subdomain Finder</h1>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto;">Discover subdomains for reconnaissance. Essential for
+            bug bounty hunting.</p>
+    </section>
+
+    <div class="subdomain-container">
+        <div class="info-banner">
+            <span style="font-size: 1.5rem;">ℹ️</span>
+            <p><strong>Educational Demo:</strong> This tool simulates subdomain discovery using common patterns. For
+                real reconnaissance, use command-line tools like Subfinder, Amass, or SecurityTrails API.</p>
+        </div>
+
+        <!-- Finder Panel -->
+        <div class="finder-panel">
+            <h3>🔍 Find Subdomains</h3>
+            <div class="input-row">
+                <input type="text" id="domainInput" placeholder="Enter domain (e.g., example.com)">
+                <button class="btn-find" id="findBtn" onclick="findSubdomains()">🔍 Find</button>
+            </div>
+            <p style="color: #666; font-size: 0.85rem;">Enter a root domain without http:// or www.</p>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="results-panel" id="resultsPanel">
+            <div class="results-header">
+                <h3>📋 Discovered Subdomains</h3>
+                <span class="results-count" id="resultsCount">0 found</span>
+            </div>
+            <div class="subdomain-list" id="subdomainList"></div>
+            <div class="export-btns">
+                <button class="export-btn" onclick="exportTxt()">📄 Export TXT</button>
+                <button class="export-btn" onclick="exportJson()">📋 Export JSON</button>
+                <button class="export-btn" onclick="copyAll()">📋 Copy All</button>
+            </div>
+        </div>
+
+        <!-- CLI Tools Section -->
+        <div class="tools-section">
+            <h3>🛠️ Command Line Subdomain Tools</h3>
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <h4>Subfinder <a href="https://github.com/projectdiscovery/subfinder" target="_blank">↗</a></h4>
+                    <p>Fast passive subdomain enumeration tool</p>
+                    <code>subfinder -d example.com -o subs.txt</code>
+                </div>
+                <div class="tool-card">
+                    <h4>Amass <a href="https://github.com/owasp-amass/amass" target="_blank">↗</a></h4>
+                    <p>In-depth DNS enumeration and asset discovery</p>
+                    <code>amass enum -d example.com -o subs.txt</code>
+                </div>
+                <div class="tool-card">
+                    <h4>Assetfinder <a href="https://github.com/tomnomnom/assetfinder" target="_blank">↗</a></h4>
+                    <p>Find domains and subdomains from various sources</p>
+                    <code>assetfinder --subs-only example.com</code>
+                </div>
+                <div class="tool-card">
+                    <h4>Sublist3r <a href="https://github.com/aboul3la/Sublist3r" target="_blank">↗</a></h4>
+                    <p>Python tool for enumerating subdomains</p>
+                    <code>python sublist3r.py -d example.com</code>
+                </div>
+                <div class="tool-card">
+                    <h4>Findomain <a href="https://github.com/findomain/findomain" target="_blank">↗</a></h4>
+                    <p>Fastest subdomain enumeration tool</p>
+                    <code>findomain -t example.com -o</code>
+                </div>
+                <div class="tool-card">
+                    <h4>DNSx <a href="https://github.com/projectdiscovery/dnsx" target="_blank">↗</a></h4>
+                    <p>Fast DNS toolkit for resolution and records</p>
+                    <code>cat subs.txt | dnsx -silent -a -resp</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- One-Liners -->
+        <div class="tools-section">
+            <h3>⚡ One-Liner Combos</h3>
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <h4>Full Recon Pipeline</h4>
+                    <code>subfinder -d example.com -silent | dnsx -silent | httpx -silent -title</code>
+                </div>
+                <div class="tool-card">
+                    <h4>Multiple Tools Combined</h4>
+                    <code>subfinder -d example.com; amass enum -d example.com; assetfinder example.com) | sort -u</code>
+                </div>
+                <div class="tool-card">
+                    <h4>Live Subdomains Only</h4>
+                    <code>cat subs.txt | httpx -silent -mc 200</code>
+                </div>
+                <div class="tool-card">
+                    <h4>With Screenshots</h4>
+                    <code>cat subs.txt | httpx -silent | gowitness file -f -</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wordlists Section -->
+        <div class="wordlist-section">
+            <h3>📚 Popular Subdomain Wordlists</h3>
+            <div class="wordlist-list">
+                <div class="wordlist-item">
+                    <div class="wordlist-info">
+                        <h4>SecLists - subdomains-top1million-5000.txt</h4>
+                        <p>Common subdomains, quick scan</p>
+                    </div>
+                    <span class="wordlist-size">5,000 entries</span>
+                </div>
+                <div class="wordlist-item">
+                    <div class="wordlist-info">
+                        <h4>SecLists - subdomains-top1million-20000.txt</h4>
+                        <p>Extended common subdomains</p>
+                    </div>
+                    <span class="wordlist-size">20,000 entries</span>
+                </div>
+                <div class="wordlist-item">
+                    <div class="wordlist-info">
+                        <h4>SecLists - subdomains-top1million-110000.txt</h4>
+                        <p>Comprehensive subdomain list</p>
+                    </div>
+                    <span class="wordlist-size">110,000 entries</span>
+                </div>
+                <div class="wordlist-item">
+                    <div class="wordlist-info">
+                        <h4>Jhaddix - all.txt</h4>
+                        <p>Massive wordlist for thorough enumeration</p>
+                    </div>
+                    <span class="wordlist-size">2M+ entries</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Enumerate Responsibly! 🌐</p>
+    </footer>
+
+    <script>
+        // Common subdomain prefixes for demo
+        const commonPrefixes = [
+            'www', 'mail', 'remote', 'blog', 'webmail', 'server', 'ns1', 'ns2',
+            'smtp', 'secure', 'vpn', 'admin', 'staging', 'dev', 'test', 'api',
+            'portal', 'app', 'mobile', 'cdn', 'ftp', 'shop', 'store', 'm',
+            'support', 'help', 'docs', 'status', 'beta', 'demo', 'login',
+            'auth', 'sso', 'dashboard', 'panel', 'cms', 'images', 'assets',
+            'static', 'media', 'files', 'download', 'upload', 'cloud',
+            'git', 'gitlab', 'jenkins', 'jira', 'wiki', 'confluence'
+        ];
+
+        let foundSubdomains = [];
+
+        function findSubdomains() {
+            const domain = document.getElementById('domainInput').value.trim();
+            const btn = document.getElementById('findBtn');
+            const panel = document.getElementById('resultsPanel');
+
+            if (!domain || !domain.includes('.')) {
+                alert('Please enter a valid domain (e.g., example.com)');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '🔄 Finding...';
+
+            // Simulate discovery (in real world, this would be API calls)
+            setTimeout(() => {
+                // Randomly select some prefixes to simulate discovery
+                const selectedCount = Math.floor(Math.random() * 15) + 10;
+                const shuffled = [...commonPrefixes].sort(() => 0.5 - Math.random());
+                foundSubdomains = shuffled.slice(0, selectedCount).map(prefix => `${prefix}.${domain}`);
+                foundSubdomains.push(domain); // Add root domain
+                foundSubdomains.sort();
+
+                displayResults();
+
+                btn.disabled = false;
+                btn.textContent = '🔍 Find';
+            }, 2000);
+        }
+
+        function displayResults() {
+            const panel = document.getElementById('resultsPanel');
+            const list = document.getElementById('subdomainList');
+            const count = document.getElementById('resultsCount');
+
+            count.textContent = `${foundSubdomains.length} found`;
+
+            list.innerHTML = foundSubdomains.map(sub => `
+                <div class="subdomain-item">
+                    <span class="subdomain-name">${sub}</span>
+                    <div class="subdomain-actions">
+                        <button class="action-btn" onclick="copyOne('${sub}')">📋 Copy</button>
+                        <a class="action-btn" href="https://${sub}" target="_blank">🔗 Visit</a>
+                    </div>
+                </div>
+            `).join('');
+
+            panel.classList.add('show');
+        }
+
+        function copyOne(subdomain) {
+            navigator.clipboard.writeText(subdomain);
+        }
+
+        function copyAll() {
+            navigator.clipboard.writeText(foundSubdomains.join('\n'));
+            alert('All subdomains copied to clipboard!');
+        }
+
+        function exportTxt() {
+            const blob = new Blob([foundSubdomains.join('\n')], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'subdomains.txt';
+            a.click();
+        }
+
+        function exportJson() {
+            const data = { domain: document.getElementById('domainInput').value, subdomains: foundSubdomains };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'subdomains.json';
+            a.click();
+        }
+
+        // Enter key to search
+        document.getElementById('domainInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') findSubdomains();
+        });
+    </script>
+</body>
+
+</html>

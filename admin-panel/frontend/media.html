@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media - Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin-styles.css">
+</head>
+
+<body class="admin-body">
+    <aside class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>🔥 EthicalHackHub</h2>
+            <span class="admin-badge">Admin</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link"><span class="nav-icon">📊</span><span>Dashboard</span></a>
+            <a href="courses.html" class="nav-link"><span class="nav-icon">📚</span><span>Courses</span></a>
+            <a href="blogs.html" class="nav-link"><span class="nav-icon">📝</span><span>Blogs</span></a>
+            <a href="labs.html" class="nav-link"><span class="nav-icon">🧪</span><span>Labs</span></a>
+            <a href="media.html" class="nav-link active"><span class="nav-icon">📁</span><span>Media</span></a>
+            <a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span><span>Settings</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+        </div>
+    </aside>
+
+    <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+
+    <main class="admin-main">
+        <header class="admin-header">
+            <h1>📁 Media Library</h1>
+            <button class="btn-primary" onclick="openUploadModal()">+ Upload Files</button>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">📁</div>
+                <div class="stat-info">
+                    <span class="stat-number" id="totalFiles">0</span>
+                    <span class="stat-label">Total Files</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">🖼️</div>
+                <div class="stat-info">
+                    <span class="stat-number" id="imageCount">0</span>
+                    <span class="stat-label">Images</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">📄</div>
+                <div class="stat-info">
+                    <span class="stat-number" id="docCount">0</span>
+                    <span class="stat-label">Documents</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-header">
+                <h2>All Files</h2>
+                <div class="filter-group">
+                    <select id="typeFilter" onchange="filterFiles()">
+                        <option value="">All Types</option>
+                        <option value="image">Images</option>
+                        <option value="application">Documents</option>
+                    </select>
+                    <input type="search" placeholder="Search files..." id="searchInput" onkeyup="filterFiles()">
+                </div>
+            </div>
+
+            <div class="media-grid" id="mediaGrid"></div>
+
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <span class="empty-icon">📁</span>
+                <h3>No files uploaded</h3>
+                <p>Upload your first file to get started</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Files</h2>
+                <button class="close-btn" onclick="closeUploadModal()">&times;</button>
+            </div>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📤</div>
+                    <h3>Drag & Drop files here</h3>
+                    <p>or click to browse</p>
+                    <input type="file" id="fileInput" name="file" multiple accept="image/*,.pdf,.doc,.docx"
+                        style="display: none;">
+                </div>
+
+                <div class="form-group">
+                    <label for="uploadType">Upload Type</label>
+                    <select id="uploadType" name="type">
+                        <option value="media">General Media</option>
+                        <option value="course">Course Thumbnail</option>
+                        <option value="blog">Blog Image</option>
+                        <option value="lab">Lab Resource</option>
+                    </select>
+                </div>
+
+                <div id="fileList" style="padding: 0 1.5rem;"></div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeUploadModal()">Cancel</button>
+                    <button type="submit" class="btn-primary" id="uploadBtn" disabled>Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- File Preview Modal -->
+    <div class="modal" id="previewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="previewTitle">File Preview</h2>
+                <button class="close-btn" onclick="closePreviewModal()">&times;</button>
+            </div>
+            <div id="previewContent" style="padding: 1.5rem; text-align: center;"></div>
+            <div class="form-group">
+                <label>File URL</label>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="text" id="fileUrl" readonly style="flex: 1;">
+                    <button class="btn-primary" onclick="copyUrl()">Copy</button>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button class="btn-danger" onclick="deleteCurrentFile()">Delete File</button>
+                <button class="btn-secondary" onclick="closePreviewModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin-common.js"></script>
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let files = [];
+        let currentFileId = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadFiles();
+            setupDragDrop();
+        });
+
+        async function loadFiles() {
+            try {
+                const response = await fetch(`${API_URL}/uploads`, {
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    files = data.data;
+                    renderFiles(files);
+                    updateStats();
+                }
+            } catch (error) {
+                showToast('Error loading files', 'error');
+            }
+        }
+
+        function renderFiles(filesToRender) {
+            const grid = document.getElementById('mediaGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (filesToRender.length === 0) {
+                grid.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            grid.innerHTML = filesToRender.map(file => `
+                <div class="media-item" onclick="openPreview(${file.id})">
+                    ${file.file_type === 'image'
+                    ? `<img src="${file.file_path}" alt="${file.original_name}" onerror="this.src='/api/placeholder/150/120'">`
+                    : `<div style="height: 120px; display: flex; align-items: center; justify-content: center; font-size: 3rem; background: var(--admin-bg);">📄</div>`
+                }
+                    <div class="media-item-info">
+                        <div class="media-item-name">${file.original_name}</div>
+                        <div class="media-item-size">${formatFileSize(file.file_size)}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('totalFiles').textContent = files.length;
+            document.getElementById('imageCount').textContent = files.filter(f => f.file_type === 'image').length;
+            document.getElementById('docCount').textContent = files.filter(f => f.file_type === 'application').length;
+        }
+
+        function filterFiles() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const type = document.getElementById('typeFilter').value;
+            let filtered = files.filter(file => {
+                const matchesSearch = file.original_name.toLowerCase().includes(search);
+                const matchesType = !type || file.file_type === type;
+                return matchesSearch && matchesType;
+            });
+            renderFiles(filtered);
+        }
+
+        function openUploadModal() {
+            document.getElementById('uploadModal').classList.add('show');
+            document.getElementById('fileList').innerHTML = '';
+            document.getElementById('uploadBtn').disabled = true;
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.remove('show');
+            document.getElementById('fileInput').value = '';
+        }
+
+        function setupDragDrop() {
+            const area = document.getElementById('uploadArea');
+            const input = document.getElementById('fileInput');
+
+            area.addEventListener('click', () => input.click());
+
+            area.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                area.classList.add('dragover');
+            });
+
+            area.addEventListener('dragleave', () => {
+                area.classList.remove('dragover');
+            });
+
+            area.addEventListener('drop', (e) => {
+                e.preventDefault();
+                area.classList.remove('dragover');
+                handleFiles(e.dataTransfer.files);
+            });
+
+            input.addEventListener('change', (e) => {
+                handleFiles(e.target.files);
+            });
+        }
+
+        function handleFiles(fileList) {
+            const list = document.getElementById('fileList');
+            list.innerHTML = Array.from(fileList).map(file => `
+                <div style="display: flex; justify-content: space-between; padding: 0.5rem; background: var(--admin-bg); border-radius: 0.25rem; margin-bottom: 0.5rem;">
+                    <span>${file.name}</span>
+                    <span style="color: var(--admin-muted);">${formatFileSize(file.size)}</span>
+                </div>
+            `).join('');
+            document.getElementById('uploadBtn').disabled = fileList.length === 0;
+        }
+
+        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('fileInput');
+            const type = document.getElementById('uploadType').value;
+
+            if (input.files.length === 0) {
+                showToast('Please select a file', 'error');
+                return;
+            }
+
+            for (const file of input.files) {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('type', type);
+
+                try {
+                    const response = await fetch(`${API_URL}/uploads`, {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${getToken()}` },
+                        body: formData
+                    });
+                    const data = await response.json();
+                    if (!data.success) {
+                        showToast(`Error uploading ${file.name}`, 'error');
+                    }
+                } catch (error) {
+                    showToast(`Error uploading ${file.name}`, 'error');
+                }
+            }
+
+            showToast('Files uploaded successfully', 'success');
+            closeUploadModal();
+            loadFiles();
+        });
+
+        function openPreview(id) {
+            currentFileId = id;
+            const file = files.find(f => f.id === id);
+            if (!file) return;
+
+            document.getElementById('previewTitle').textContent = file.original_name;
+            document.getElementById('fileUrl').value = window.location.origin + file.file_path;
+
+            const content = document.getElementById('previewContent');
+            if (file.file_type === 'image') {
+                content.innerHTML = `<img src="${file.file_path}" style="max-width: 100%; max-height: 400px; border-radius: 0.5rem;">`;
+            } else {
+                content.innerHTML = `<div style="padding: 3rem; font-size: 5rem;">📄</div><p>${file.original_name}</p>`;
+            }
+
+            document.getElementById('previewModal').classList.add('show');
+        }
+
+        function closePreviewModal() {
+            document.getElementById('previewModal').classList.remove('show');
+            currentFileId = null;
+        }
+
+        function copyUrl() {
+            const url = document.getElementById('fileUrl').value;
+            navigator.clipboard.writeText(url);
+            showToast('URL copied!', 'success');
+        }
+
+        async function deleteCurrentFile() {
+            if (!currentFileId) return;
+            if (!confirm('Delete this file?')) return;
+
+            try {
+                const response = await fetch(`${API_URL}/uploads/${currentFileId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${getToken()}` }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showToast('File deleted', 'success');
+                    closePreviewModal();
+                    loadFiles();
+                }
+            } catch (error) {
+                showToast('Error deleting file', 'error');
+            }
+        }
+    </script>
+</body>
+
+</html>

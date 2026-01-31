@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete Cobalt Strike Deep-Dive Roadmap - Master the C2 Framework">
+    <title>Cobalt Strike Roadmap - EthicalHackHub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .roadmap-hero {
+            padding: 10rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(139, 0, 139, 0.1) 0%, rgba(75, 0, 130, 0.05) 100%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(139, 0, 139, 0.1);
+            border: 1px solid rgba(139, 0, 139, 0.3);
+            border-radius: 2rem;
+            color: #8b008b;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #8b008b, #4b0082);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--color-text-secondary);
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #8b008b, #4b0082);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--color-text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .warning-note {
+            background: rgba(255, 165, 0, 0.1);
+            border-left: 4px solid #ff8c00;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0.5rem;
+        }
+
+        .warning-note strong {
+            color: #ff8c00;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .important-note {
+            background: rgba(139, 0, 139, 0.1);
+            border-left: 4px solid #8b008b;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0.5rem;
+        }
+
+        .important-note strong {
+            color: #8b008b;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .phase-section {
+            margin: 4rem 0;
+        }
+
+        .phase-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #8b008b;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .phase-card:hover {
+            transform: translateX(10px);
+            border-left-width: 6px;
+            box-shadow: 0 10px 30px rgba(139, 0, 139, 0.2);
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .phase-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #8b008b, #4b0082);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .phase-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        .phase-time {
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            background: rgba(139, 0, 139, 0.2);
+            border-radius: 1rem;
+            color: #8b008b;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .phase-description {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .subsection {
+            margin: 1.5rem 0;
+        }
+
+        .subsection-title {
+            color: #8b008b;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .topic-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .topic-list li {
+            padding: 0.5rem 0;
+            color: var(--color-text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .topic-list li::before {
+            content: '▸';
+            color: #8b008b;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .tools-section {
+            background: rgba(139, 0, 139, 0.05);
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tools-label {
+            color: #8b008b;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tools-label::before {
+            content: '🛠️';
+        }
+
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .tool-tag {
+            padding: 0.4rem 1rem;
+            background: rgba(139, 0, 139, 0.2);
+            border: 1px solid rgba(139, 0, 139, 0.3);
+            border-radius: 1rem;
+            color: var(--color-text-primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .mindset-box {
+            background: linear-gradient(135deg, rgba(139, 0, 139, 0.1), rgba(75, 0, 130, 0.05));
+            border: 2px solid rgba(139, 0, 139, 0.3);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .mindset-box p {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #8b008b;
+            font-weight: 600;
+        }
+
+        .goal-box {
+            background: rgba(139, 0, 139, 0.1);
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid #8b008b;
+            margin-top: 1rem;
+        }
+
+        .goal-box strong {
+            color: #8b008b;
+        }
+
+        .certification-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .cert-card {
+            background: rgba(139, 0, 139, 0.1);
+            border: 1px solid rgba(139, 0, 139, 0.3);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(139, 0, 139, 0.2);
+        }
+
+        .cert-name {
+            font-weight: 700;
+            color: #8b008b;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-stars {
+            color: #ffd700;
+            font-size: 1.2rem;
+        }
+
+        .practice-platforms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .platform-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(139, 0, 139, 0.3);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .platform-card:hover {
+            border-color: #8b008b;
+            box-shadow: 0 10px 20px rgba(139, 0, 139, 0.2);
+        }
+
+        .platform-name {
+            font-weight: 700;
+            color: #8b008b;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .timeline-section {
+            background: rgba(139, 0, 139, 0.05);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 3rem 0;
+        }
+
+        .timeline-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .timeline-table th,
+        .timeline-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(139, 0, 139, 0.2);
+        }
+
+        .timeline-table th {
+            color: #8b008b;
+            font-weight: 700;
+        }
+
+        .timeline-table td {
+            color: var(--color-text-secondary);
+        }
+
+        .daily-routine {
+            background: linear-gradient(135deg, rgba(139, 0, 139, 0.1), rgba(75, 0, 130, 0.05));
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 3rem 0;
+        }
+
+        .routine-items {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .routine-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid #8b008b;
+        }
+
+        .routine-time {
+            color: #8b008b;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+
+        .ai-prompt-section {
+            background: linear-gradient(135deg, rgba(139, 0, 139, 0.15), rgba(75, 0, 130, 0.1));
+            padding: 2.5rem;
+            border-radius: 1rem;
+            margin: 3rem 0;
+            border: 2px solid rgba(139, 0, 139, 0.3);
+        }
+
+        .prompt-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-top: 1.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--color-text-secondary);
+            white-space: pre-line;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            background: #8b008b;
+            color: white;
+            border: none;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: #9932cc;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .phase-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .phase-time {
+                margin-left: 0;
+            }
+
+            .prompt-box {
+                font-size: 0.85rem;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../learn.html" class="nav-link">Learn</a>
+                <a href="../roadmaps.html" class="nav-link active">Roadmaps</a>
+                <a href="../dashboard.html" class="nav-link">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='../login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="roadmap-hero">
+        <div class="container">
+            <div class="hero-badge">⚔️ C2 FRAMEWORK MASTERY</div>
+            <h1 class="hero-title">🔴 COBALT STRIKE DEEP-DIVE ROADMAP</h1>
+            <p class="hero-subtitle">
+                From zero → job-ready Red Team operator. This is exactly how real red teamers learn Cobalt Strike
+                (not YouTube-copy style).
+            </p>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">11</span>
+                    <span class="stat-label">Specialized Phases</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">4-6</span>
+                    <span class="stat-label">Months to Job-Ready</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">1+</span>
+                    <span class="stat-label">Year to Advanced</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <div class="warning-note">
+                <strong>⚠️ CRITICAL: Authorized Use Only</strong>
+                <p style="margin: 0; color: var(--color-text-secondary);">
+                    Cobalt Strike is for <strong>authorized red team engagements only</strong>.<br>
+                    Learning it = understanding adversary simulation, not illegal hacking.
+                </p>
+            </div>
+
+            <!-- PHASE 0 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🧠</span>
+                        <h2 class="phase-title">PHASE 0: Before Touching Cobalt Strike</h2>
+                        <span class="phase-time">1-2 weeks</span>
+                    </div>
+
+                    <p class="important-note">
+                        <strong>⚠️ Mandatory - If you skip this, Cobalt Strike will feel confusing</strong>
+                    </p>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">You MUST know:</h3>
+                        <ul class="topic-list">
+                            <li>Basic networking (HTTP/S, DNS)</li>
+                            <li>Windows internals</li>
+                            <li>Active Directory basics</li>
+                            <li>PowerShell fundamentals</li>
+                            <li>MITRE ATT&CK framework</li>
+                        </ul>
+                    </div>
+
+                    <div class="goal-box">
+                        <strong>📌 Goal:</strong> Understand what attackers do, not just tools.
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 1 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟢</span>
+                        <h2 class="phase-title">PHASE 1: Cobalt Strike Basics</h2>
+                        <span class="phase-time">1 week</span>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Learn:</h3>
+                        <ul class="topic-list">
+                            <li>What is Cobalt Strike?</li>
+                            <li><strong>Difference between:</strong>
+                                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                                    <li style="list-style: disc;">Beacon vs Payload</li>
+                                    <li style="list-style: disc;">Staged vs Stageless</li>
+                                    <li style="list-style: disc;">Team Server vs Client</li>
+                                </ul>
+                            </li>
+                            <li>Profiles & Malleable C2</li>
+                            <li>Listener types</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Hands-on:</h3>
+                        <ul class="topic-list">
+                            <li>Start Team Server</li>
+                            <li>Connect Client</li>
+                            <li>Create HTTP & HTTPS listener</li>
+                            <li>Generate basic payload</li>
+                        </ul>
+                    </div>
+
+                    <div class="goal-box">
+                        <strong>📌 Focus:</strong> UI & workflow, not exploitation yet.
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 2 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟡</span>
+                        <h2 class="phase-title">PHASE 2: Beacon Fundamentals</h2>
+                        <span class="phase-time">2 weeks</span>
+                    </div>
+
+                    <p class="important-note">
+                        <strong>⭐ CORE - This is the heart of Cobalt Strike</strong>
+                    </p>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Learn Beacon Deeply:</h3>
+                        <ul class="topic-list">
+                            <li>Beacon sleep & jitter</li>
+                            <li>Check-in behavior</li>
+                            <li>Tasks vs callbacks</li>
+                            <li><strong>Beacon types:</strong> HTTP, HTTPS, DNS, SMB</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Commands to Master:</h3>
+                        <ul class="topic-list">
+                            <li><code>shell</code> - Execute shell commands</li>
+                            <li><code>powershell</code> - Run PowerShell scripts</li>
+                            <li><code>execute-assembly</code> - Run .NET assemblies</li>
+                            <li><code>upload / download</code> - File transfer</li>
+                            <li><code>screenshot</code> - Capture screenshots</li>
+                            <li><code>keylogger</code> - Keystroke logging</li>
+                        </ul>
+                    </div>
+
+                    <div class="goal-box">
+                        <strong>📌 Goal:</strong> Control a compromised system quietly.
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 3 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟠</span>
+                        <h2 class="phase-title">PHASE 3: Payloads & Initial Access</h2>
+                        <span class="phase-time">2 weeks</span>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Payload Types:</h3>
+                        <ul class="topic-list">
+                            <li>EXE</li>
+                            <li>DLL</li>
+                            <li>HTA</li>
+                            <li>PowerShell</li>
+                            <li>VBA macro</li>
+                            <li>LNK</li>
+                            <li>Shellcode</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Initial Access Methods:</h3>
+                        <ul class="topic-list">
+                            <li>Phishing attachment</li>
+                            <li>Phishing link</li>
+                            <li>USB drop (lab only)</li>
+                            <li>Exploited service → Beacon</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">📚 Learn:</h3>
+                        <ul class="topic-list">
+                            <li>Payload encoding</li>
+                            <li>AMSI basics</li>
+                            <li>Macro execution flow</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 4 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🔵</span>
+                        <h2 class="phase-title">PHASE 4: Post-Exploitation</h2>
+                        <span class="phase-time">3 weeks</span>
+                    </div>
+
+                    <p class="important-note">
+                        <strong>⭐⭐ VERY IMPORTANT</strong>
+                    </p>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Learn:</h3>
+                        <ul class="topic-list">
+                            <li>Privilege escalation</li>
+                            <li>Token impersonation</li>
+                            <li>Credential harvesting</li>
+                            <li>Screenshot & clipboard</li>
+                            <li>Registry & file system abuse</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Key Features:</h3>
+                        <ul class="topic-list">
+                            <li>Credential Manager</li>
+                            <li>Hash dumping</li>
+                            <li>Mimikatz integration</li>
+                            <li>Browser data theft</li>
+                        </ul>
+                    </div>
+
+                    <div class="mindset-box">
+                        <p>📌 This phase turns access → control</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 5 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟣</span>
+                        <h2 class="phase-title">PHASE 5: Active Directory Attacks via Cobalt Strike</h2>
+                        <span class="phase-time">1 month</span>
+                    </div>
+
+                    <p class="important-note">
+                        <strong>⭐⭐⭐ MOST IMPORTANT FOR JOBS - 90% red team interviews focus here</strong>
+                    </p>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Attacks to Master:</h3>
+                        <ul class="topic-list">
+                            <li>Domain enumeration</li>
+                            <li>Kerberoasting</li>
+                            <li>AS-REP roasting</li>
+                            <li>Pass-the-Hash</li>
+                            <li>Pass-the-Ticket</li>
+                            <li>DCSync</li>
+                            <li>Golden Ticket</li>
+                        </ul>
+                    </div>
+
+                    <div class="tools-section">
+                        <div class="tools-label">Tools Inside CS</div>
+                        <div class="tools-list">
+                            <span class="tool-tag">PowerView</span>
+                            <span class="tool-tag">BloodHound</span>
+                            <span class="tool-tag">Mimikatz</span>
+                            <span class="tool-tag">Impacket scripts</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 6 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🔴</span>
+                        <h2 class="phase-title">PHASE 6: Lateral Movement & Pivoting</h2>
+                        <span class="phase-time">2 weeks</span>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Learn:</h3>
+                        <ul class="topic-list">
+                            <li>PsExec</li>
+                            <li>WMI</li>
+                            <li>SMB pivoting</li>
+                            <li>SOCKS proxy</li>
+                            <li>Port forwarding</li>
+                        </ul>
+                    </div>
+
+                    <div class="goal-box">
+                        <strong>📌 Goal:</strong> Move silently inside network.
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 7 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🧨</span>
+                        <h2 class="phase-title">PHASE 7: Evasion & OPSEC</h2>
+                        <span class="phase-time">1 month</span>
+                    </div>
+
+                    <p class="important-note">
+                        <strong>⭐⭐⭐ THIS MAKES YOU ELITE</strong>
+                    </p>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Learn:</h3>
+                        <ul class="topic-list">
+                            <li>AMSI bypass</li>
+                            <li>PowerShell obfuscation</li>
+                            <li>AV/EDR evasion</li>
+                            <li>Beacon detection avoidance</li>
+                            <li>Living-off-the-Land (LOLBins)</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Techniques:</h3>
+                        <ul class="topic-list">
+                            <li>Rename binaries</li>
+                            <li>Modify sleep/jitter</li>
+                            <li>Use legit Windows tools</li>
+                            <li>Avoid noisy commands</li>
+                        </ul>
+                    </div>
+
+                    <div class="mindset-box">
+                        <p>📌 Red team ≠ fast, red team = invisible</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 8 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟤</span>
+                        <h2 class="phase-title">PHASE 8: Malleable C2 Profiles</h2>
+                        <span class="phase-time">2-3 weeks</span>
+                    </div>
+
+                    <p class="important-note">
+                        <strong>⭐⭐⭐ CRITICAL - This decides whether EDR catches you or not</strong>
+                    </p>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Learn:</h3>
+                        <ul class="topic-list">
+                            <li>What is Malleable C2?</li>
+                            <li>HTTP headers shaping</li>
+                            <li>URI patterns</li>
+                            <li>Beacon metadata hiding</li>
+                            <li>Mimic real services (CDN, APIs)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 9 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟢</span>
+                        <h2 class="phase-title">PHASE 9: Persistence & Data Exfiltration</h2>
+                        <span class="phase-time">1-2 weeks</span>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Persistence:</h3>
+                        <ul class="topic-list">
+                            <li>Registry run keys</li>
+                            <li>Scheduled tasks</li>
+                            <li>Services</li>
+                            <li>Startup abuse</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Exfiltration:</h3>
+                        <ul class="topic-list">
+                            <li>HTTPS</li>
+                            <li>DNS tunneling</li>
+                            <li>Cloud storage abuse</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 10 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">📄</span>
+                        <h2 class="phase-title">PHASE 10: Red Team Reporting with Cobalt Strike</h2>
+                        <span class="phase-time">Ongoing</span>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Report Must Include:</h3>
+                        <ul class="topic-list">
+                            <li>Attack chain</li>
+                            <li>Timeline</li>
+                            <li>MITRE mapping</li>
+                            <li>Business impact</li>
+                            <li>Detection failures</li>
+                            <li>Recommendations</li>
+                        </ul>
+                    </div>
+
+                    <div class="mindset-box">
+                        <p>📌 Management doesn't care how cool your exploit was — they care about risk.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice Platforms -->
+            <div class="phase-section">
+                <h2 style="color: #8b008b; margin-bottom: 2rem; text-align: center;">🧪 PRACTICE LABS (MANDATORY)</h2>
+                <div class="practice-platforms">
+                    <div class="platform-card">
+                        <h3 class="platform-name">Hack The Box Pro Labs</h3>
+                        <p style="color: var(--color-text-secondary);">Advanced red team scenarios</p>
+                    </div>
+                    <div class="platform-card">
+                        <h3 class="platform-name">Active Directory Labs</h3>
+                        <p style="color: var(--color-text-secondary);">Custom AD test environments</p>
+                    </div>
+                    <div class="platform-card">
+                        <h3 class="platform-name">DetectionLab</h3>
+                        <p style="color: var(--color-text-secondary);">Blue vs Red practice</p>
+                    </div>
+                    <div class="platform-card">
+                        <h3 class="platform-name">TryHackMe Red Team</h3>
+                        <p style="color: var(--color-text-secondary);">Guided red team paths</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="phase-section">
+                <h2 style="color: #8b008b; margin-bottom: 2rem; text-align: center;">🎓 CERTS THAT MATCH THIS ROADMAP
+                </h2>
+                <div class="certification-grid">
+                    <div class="cert-card">
+                        <div class="cert-name">CRTO</div>
+                        <div class="cert-stars">⭐⭐⭐</div>
+                        <p style="color: var(--color-text-secondary); margin: 0.5rem 0 0; font-size: 0.9rem;">Certified
+                            Red Team Operator</p>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-name">OSCP</div>
+                        <p style="color: var(--color-text-secondary); margin: 0.5rem 0 0; font-size: 0.9rem;">Foundation
+                            Level</p>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-name">OSEP</div>
+                        <p style="color: var(--color-text-secondary); margin: 0.5rem 0 0; font-size: 0.9rem;">Evasion
+                            Techniques</p>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-name">CRTE</div>
+                        <p style="color: var(--color-text-secondary); margin: 0.5rem 0 0; font-size: 0.9rem;">AD Red
+                            Team Expert</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline-section">
+                <h2 style="color: #8b008b; margin-bottom: 1rem; text-align: center;">⏱️ REALISTIC TIMELINE</h2>
+                <table class="timeline-table">
+                    <thead>
+                        <tr>
+                            <th>Skill Level</th>
+                            <th>Time Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>CS Beginner</td>
+                            <td>1 month</td>
+                        </tr>
+                        <tr>
+                            <td>Job-ready Red Teamer</td>
+                            <td>4–6 months</td>
+                        </tr>
+                        <tr>
+                            <td>Advanced Operator</td>
+                            <td>1+ year</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Daily Routine -->
+            <div class="daily-routine">
+                <h2 style="color: #8b008b; margin-bottom: 1rem; text-align: center;">🔥 DAILY PRACTICE ROUTINE</h2>
+                <div class="routine-items">
+                    <div class="routine-item">
+                        <span class="routine-time">1 hour</span>
+                        <span style="color: var(--color-text-secondary);">Theory</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="routine-time">2 hours</span>
+                        <span style="color: var(--color-text-secondary);">Labs (HTB, AD environments)</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="routine-time">1 hour</span>
+                        <span style="color: var(--color-text-secondary);">OPSEC & evasion</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="routine-time">30 minutes</span>
+                        <span style="color: var(--color-text-secondary);">Report writing</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Prompt Section -->
+            <div class="ai-prompt-section">
+                <h2 style="color: #8b008b; margin-bottom: 1rem; text-align: center;">🤖 BONUS: AI PROMPT FOR COBALT
+                    STRIKE LEARNING</h2>
+                <p style="text-align: center; color: var(--color-text-secondary); margin-bottom: 1rem;">
+                    Copy-paste this prompt anytime to get expert guidance 👇
+                </p>
+                <div class="prompt-box">
+                    <button class="copy-btn" onclick="copyPrompt()">Copy Prompt</button>Act as a senior red team
+                    operator.
+
+                    Teach me Cobalt Strike topic: [TOPIC NAME].
+
+                    Include:
+                    1. Concept explanation
+                    2. Real-world attack scenario
+                    3. OPSEC considerations
+                    4. Step-by-step lab approach
+                    5. Common mistakes
+                    6. Detection methods
+                    7. How blue team catches this
+                    8. How red team evades it
+                    9. Interview questions
+                    10. Reporting tips
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="../roadmaps.html" class="btn btn-primary">← Back to All Roadmaps</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Your career path starts here</p>
+            </div>
+            <div class="footer-section">
+                <h4>Career Paths</h4>
+                <a href="../ethical-hacking/roadmap.html">Ethical Hacking</a>
+                <a href="../bug-bounty/roadmap.html">Bug Bounty Hunter</a>
+                <a href="../pentester/roadmap.html">Pentester</a>
+                <a href="../red-team/roadmap.html">Red Team</a>
+                <a href="../cobalt-strike/roadmap.html">Cobalt Strike</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="../disclaimer.html">Disclaimer</a>
+                <a href="../terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        function copyPrompt() {
+            const promptText = `Act as a senior red team operator.
+
+Teach me Cobalt Strike topic: [TOPIC NAME].
+
+Include:
+1. Concept explanation
+2. Real-world attack scenario
+3. OPSEC considerations
+4. Step-by-step lab approach
+5. Common mistakes
+6. Detection methods
+7. How blue team catches this
+8. How red team evades it
+9. Interview questions
+10. Reporting tips`;
+
+            navigator.clipboard.writeText(promptText).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied ✓';
+                btn.style.background = '#00e676';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '#8b008b';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+
+</html>

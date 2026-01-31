@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Manager - Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Monaco Editor (VS Code Editor) -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/editor/editor.main.min.css">
+    <style>
+        .file-manager-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1rem;
+            height: calc(100vh - 80px);
+            padding: 1rem;
+        }
+
+        .file-browser {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .file-editor {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .editor-header {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .editor-title {
+            color: #00e5ff;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .editor-content {
+            flex: 1;
+            position: relative;
+        }
+
+        #monaco-editor {
+            width: 100%;
+            height: 100%;
+        }
+
+        .file-item,
+        .folder-item {
+            padding: 0.5rem;
+            margin: 0.25rem 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .file-item:hover,
+        .folder-item:hover {
+            background: rgba(0, 229, 255, 0.1);
+        }
+
+        .file-item.active {
+            background: rgba(0, 229, 255, 0.2);
+            border-left: 3px solid #00e5ff;
+        }
+
+        .folder-item {
+            font-weight: 600;
+            color: #00e5ff;
+        }
+
+        .file-icon {
+            font-size: 1.25rem;
+        }
+
+        .breadcrumb {
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb-item {
+            color: #00e5ff;
+            cursor: pointer;
+        }
+
+        .breadcrumb-item:hover {
+            text-decoration: underline;
+        }
+
+        .toolbar {
+            padding: 0.75rem 1rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .empty-state h3 {
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="header-content">
+            <h1>🗂️ File Manager</h1>
+            <div class="header-actions">
+                <span id="currentUser"></span>
+                <button onclick="logout()" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- File Manager Container -->
+    <div class="file-manager-container">
+        <!-- File Browser (Left Sidebar) -->
+        <div class="file-browser">
+            <h3 style="color: #00e5ff; margin-bottom: 1rem;">📁 Files & Folders</h3>
+
+            <!-- Breadcrumb -->
+            <div class="breadcrumb" id="breadcrumb">
+                <span class="breadcrumb-item" onclick="navigateToPath('')">🏠 Root</span>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <button onclick="createNewFile()" class="btn btn-primary btn-small">📄 New File</button>
+                <button onclick="createNewFolder()" class="btn btn-secondary btn-small">📁 New Folder</button>
+                <button onclick="refreshFiles()" class="btn btn-secondary btn-small">🔄 Refresh</button>
+            </div>
+
+            <!-- File List -->
+            <div id="fileList">
+                <div class="empty-state">
+                    <h3>Loading...</h3>
+                    <p>Please wait</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- File Editor (Right Panel) -->
+        <div class="file-editor">
+            <div class="editor-header">
+                <div class="editor-title" id="editorTitle">No file selected</div>
+                <div class="editor-actions">
+                    <button onclick="saveFile()" class="btn btn-primary" id="saveBtn" disabled>💾 Save</button>
+                    <button onclick="closeFile()" class="btn btn-secondary" id="closeBtn" disabled>✖ Close</button>
+                </div>
+            </div>
+            <div class="editor-content">
+                <div id="monaco-editor"></div>
+                <div id="emptyEditor" class="empty-state">
+                    <h3>📝 No File Open</h3>
+                    <p>Select a file from the left sidebar to edit</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monaco Editor -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
+
+    <script>
+        let editor = null;
+        let currentFile = null;
+        let currentPath = '';
+        let monacoLoaded = false;
+
+        // Initialize Monaco Editor
+        require.config({ paths: { vs: 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs' } });
+
+        require(['vs/editor/editor.main'], function () {
+            editor = monaco.editor.create(document.getElementById('monaco-editor'), {
+                value: '',
+                language: 'html',
+                theme: 'vs-dark',
+                automaticLayout: true,
+                fontSize: 14,
+                minimap: { enabled: true },
+                scrollBeyondLastLine: false
+            });
+            monacoLoaded = true;
+            document.getElementById('emptyEditor').style.display = 'none';
+        });
+
+        // Load files on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadFiles('');
+        });
+
+        // Check authentication
+        function checkAuth() {
+            const token = localStorage.getItem('adminToken');
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const user = JSON.parse(localStorage.getItem('adminUser') || '{}');
+            document.getElementById('currentUser').textContent = user.username || 'Admin';
+        }
+
+        // Load files from directory
+        async function loadFiles(dir) {
+            try {
+                const token = localStorage.getItem('adminToken');
+                const response = await fetch(`/api/file-manager/browse?dir=${encodeURIComponent(dir)}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    currentPath = data.currentPath;
+                    displayFiles(data.folders, data.files);
+                    updateBreadcrumb(currentPath);
+                } else {
+                    alert('Failed to load files: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Load files error:', error);
+                alert('Failed to load files');
+            }
+        }
+
+        // Display files and folders
+        function displayFiles(folders, files) {
+            const fileList = document.getElementById('fileList');
+            fileList.innerHTML = '';
+
+            if (folders.length === 0 && files.length === 0) {
+                fileList.innerHTML = '<div class="empty-state"><h3>Empty Directory</h3><p>No files or folders</p></div>';
+                return;
+            }
+
+            // Display folders
+            folders.forEach(folder => {
+                const folderDiv = document.createElement('div');
+                folderDiv.className = 'folder-item';
+                folderDiv.innerHTML = `
+                    <span class="file-icon">📁</span>
+                    <span>${folder.name}</span>
+                `;
+                folderDiv.onclick = () => navigateToPath(folder.path);
+                fileList.appendChild(folderDiv);
+            });
+
+            // Display files
+            files.forEach(file => {
+                const fileDiv = document.createElement('div');
+                fileDiv.className = 'file-item';
+                const icon = getFileIcon(file.extension);
+                fileDiv.innerHTML = `
+                    <span class="file-icon">${icon}</span>
+                    <span>${file.name}</span>
+                `;
+                fileDiv.onclick = () => openFile(file.path);
+                fileList.appendChild(fileDiv);
+            });
+        }
+
+        // Get file icon based on extension
+        function getFileIcon(ext) {
+            const icons = {
+                '.html': '📄',
+                '.css': '🎨',
+                '.js': '⚡',
+                '.json': '📋',
+                '.md': '📝',
+                '.txt': '📃',
+                '.png': '🖼️',
+                '.jpg': '🖼️',
+                '.jpeg': '🖼️',
+                '.gif': '🖼️',
+                '.svg': '🎨',
+                '.pdf': '📕'
+            };
+            return icons[ext.toLowerCase()] || '📄';
+        }
+
+        // Navigate to path
+        function navigateToPath(path) {
+            loadFiles(path);
+        }
+
+        // Update breadcrumb
+        function updateBreadcrumb(path) {
+            const breadcrumb = document.getElementById('breadcrumb');
+            breadcrumb.innerHTML = '<span class="breadcrumb-item" onclick="navigateToPath(\'\')">🏠 Root</span>';
+
+            if (path) {
+                const parts = path.split('/').filter(p => p);
+                let currentPath = '';
+
+                parts.forEach((part, index) => {
+                    currentPath += (index > 0 ? '/' : '') + part;
+                    const pathCopy = currentPath;
+                    breadcrumb.innerHTML += ` <span style="color: #666;">/</span> <span class="breadcrumb-item" onclick="navigateToPath('${pathCopy}')">${part}</span>`;
+                });
+            }
+        }
+
+        // Open file in editor
+        async function openFile(filePath) {
+            try {
+                const token = localStorage.getItem('adminToken');
+                const response = await fetch(`/api/file-manager/read?file=${encodeURIComponent(filePath)}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    currentFile = filePath;
+
+                    // Set editor content
+                    if (editor) {
+                        editor.setValue(data.content);
+
+                        // Set language based on file extension
+                        const language = getLanguage(data.extension);
+                        monaco.editor.setModelLanguage(editor.getModel(), language);
+                    }
+
+                    // Update UI
+                    document.getElementById('editorTitle').textContent = filePath;
+                    document.getElementById('saveBtn').disabled = false;
+                    document.getElementById('closeBtn').disabled = false;
+                    document.getElementById('emptyEditor').style.display = 'none';
+
+                    // Highlight active file
+                    document.querySelectorAll('.file-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    event.target.closest('.file-item')?.classList.add('active');
+                } else {
+                    alert('Failed to open file: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Open file error:', error);
+                alert('Failed to open file');
+            }
+        }
+
+        // Get Monaco language from file extension
+        function getLanguage(ext) {
+            const languages = {
+                '.html': 'html',
+                '.css': 'css',
+                '.js': 'javascript',
+                '.json': 'json',
+                '.md': 'markdown',
+                '.txt': 'plaintext',
+                '.xml': 'xml',
+                '.sql': 'sql',
+                '.py': 'python',
+                '.php': 'php'
+            };
+            return languages[ext.toLowerCase()] || 'plaintext';
+        }
+
+        // Save file
+        async function saveFile() {
+            if (!currentFile || !editor) return;
+
+            try {
+                const token = localStorage.getItem('adminToken');
+                const content = editor.getValue();
+
+                const response = await fetch('/api/file-manager/write', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        file: currentFile,
+                        content: content
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert('✅ File saved successfully!');
+                } else {
+                    alert('Failed to save file: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Save file error:', error);
+                alert('Failed to save file');
+            }
+        }
+
+        // Close file
+        function closeFile() {
+            currentFile = null;
+            if (editor) {
+                editor.setValue('');
+            }
+            document.getElementById('editorTitle').textContent = 'No file selected';
+            document.getElementById('saveBtn').disabled = true;
+            document.getElementById('closeBtn').disabled = true;
+            document.getElementById('emptyEditor').style.display = 'flex';
+
+            document.querySelectorAll('.file-item').forEach(item => {
+                item.classList.remove('active');
+            });
+        }
+
+        // Create new file
+        async function createNewFile() {
+            const fileName = prompt('Enter file name (with extension):');
+            if (!fileName) return;
+
+            try {
+                const token = localStorage.getItem('adminToken');
+                const response = await fetch('/api/file-manager/create-file', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        dir: currentPath,
+                        fileName: fileName,
+                        content: ''
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert('✅ File created successfully!');
+                    refreshFiles();
+                } else {
+                    alert('Failed to create file: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Create file error:', error);
+                alert('Failed to create file');
+            }
+        }
+
+        // Create new folder
+        async function createNewFolder() {
+            const folderName = prompt('Enter folder name:');
+            if (!folderName) return;
+
+            try {
+                const token = localStorage.getItem('adminToken');
+                const response = await fetch('/api/file-manager/create-folder', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        dir: currentPath,
+                        folderName: folderName
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert('✅ Folder created successfully!');
+                    refreshFiles();
+                } else {
+                    alert('Failed to create folder: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Create folder error:', error);
+                alert('Failed to create folder');
+            }
+        }
+
+        // Refresh files
+        function refreshFiles() {
+            loadFiles(currentPath);
+        }
+
+        // Logout
+        function logout() {
+            localStorage.removeItem('adminToken');
+            localStorage.removeItem('adminUser');
+            window.location.href = 'login.html';
+        }
+
+        // Keyboard shortcuts
+        window.addEventListener('keydown', (e) => {
+            // Ctrl+S to save
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                if (currentFile) {
+                    saveFile();
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

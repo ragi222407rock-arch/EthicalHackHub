@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Bug Reporting - EthicalHackHub</title>
+    <meta name="description"
+        content="Learn how to write professional bug bounty reports that get accepted and paid - structure, PoC, impact assessment, and best practices.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .report-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #1a2e2e 60%, #1a1a2e 100%);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            position: relative;
+        }
+
+        .report-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10h40v40H10z' fill='%2300e5ff' fill-opacity='0.02'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .report-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #00e5ff, #00ff87, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .report-hero .subtitle {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .report-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), rgba(0, 255, 135, 0.1));
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .intro-box p {
+            color: #ccc;
+            line-height: 1.8;
+            margin: 0 0 1rem;
+        }
+
+        .intro-box p:last-child {
+            margin: 0;
+        }
+
+        .highlight-box {
+            background: rgba(0, 255, 135, 0.2);
+            color: #00ff87;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .comparison-item {
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .comparison-item.weak {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+        }
+
+        .comparison-item.strong {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+        }
+
+        .comparison-item h4 {
+            margin: 0 0 0.5rem;
+        }
+
+        .comparison-item.weak h4 {
+            color: #ff4757;
+        }
+
+        .comparison-item.strong h4 {
+            color: #00ff87;
+        }
+
+        .comparison-item p {
+            color: #aaa;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .qualities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .quality-item {
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #00e5ff;
+            font-weight: 500;
+        }
+
+        .section-card {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: rgba(0, 229, 255, 0.1);
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .section-header:hover {
+            background: rgba(0, 229, 255, 0.15);
+        }
+
+        .section-title {
+            color: #00e5ff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toggle-icon {
+            color: #666;
+            transition: transform 0.3s;
+        }
+
+        .section-card.open .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .section-card.open .section-content {
+            max-height: 4000px;
+        }
+
+        .section-body {
+            padding: 1.5rem;
+        }
+
+        .example-box {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .example-box h4 {
+            margin: 0 0 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .example-box.good h4 {
+            color: #00ff87;
+        }
+
+        .example-box.bad h4 {
+            color: #ff4757;
+        }
+
+        .example-box p {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.75rem;
+            border-radius: 6px;
+            color: #aaa;
+            margin: 0;
+            font-family: monospace;
+        }
+
+        .info-box {
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-box h4 {
+            color: #a855f7;
+            margin: 0 0 0.75rem;
+        }
+
+        .info-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+        }
+
+        .info-box li {
+            margin-bottom: 0.25rem;
+        }
+
+        .steps-list {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .steps-list h4 {
+            color: #feca57;
+            margin: 0 0 1rem;
+        }
+
+        .step-item {
+            background: rgba(254, 202, 87, 0.1);
+            border-left: 3px solid #feca57;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 4px;
+            color: #aaa;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-num {
+            color: #feca57;
+            font-weight: 700;
+            margin-right: 0.5rem;
+        }
+
+        .poc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .poc-item {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #00ff87;
+        }
+
+        .warning-box {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            margin-top: 1rem;
+        }
+
+        .warning-box p {
+            color: #ff4757;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .impact-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .impact-item {
+            background: rgba(255, 107, 107, 0.1);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #ff6b6b;
+            font-weight: 500;
+        }
+
+        .rejection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .rejection-item {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #ff4757;
+        }
+
+        .expectations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .expectation-item {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #00ff87;
+        }
+
+        .template-box {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #444;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .template-box h4 {
+            color: #00e5ff;
+            margin: 0 0 1rem;
+        }
+
+        .template-section {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .template-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .template-label {
+            color: #feca57;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .template-content {
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .tip-card {
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            color: #a855f7;
+        }
+
+        .ethical-box {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .ethical-box h4 {
+            color: #00ff87;
+            margin: 0 0 0.75rem;
+        }
+
+        .ethical-box ul {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: #aaa;
+        }
+
+        .final-note {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), rgba(0, 255, 135, 0.1));
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .final-note p {
+            color: #fff;
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        .final-note .highlight {
+            color: #00e5ff;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .report-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="bug-reporting.html" class="active">Bug Reporting</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="report-hero">
+        <h1>📝 Professional Bug Reporting</h1>
+        <p class="subtitle">Write Accepted-Quality Reports That Get Paid</p>
+    </section>
+
+    <div class="report-container">
+        <!-- Introduction -->
+        <div class="intro-box">
+            <p>🎯 <strong>Why Bug Reporting Matters</strong></p>
+            <p>In bug bounty, finding a vulnerability is only 50% of the work. The other 50% of success depends on the
+                quality of your bug report.</p>
+            <div class="highlight-box">💡 Weak report = Rejected bug | Strong report = Accepted + Paid 💰</div>
+        </div>
+
+        <!-- Comparison -->
+        <div class="comparison-grid">
+            <div class="comparison-item weak">
+                <h4>❌ Weak Report</h4>
+                <p>Rejected or marked as N/A</p>
+            </div>
+            <div class="comparison-item strong">
+                <h4>✅ Strong Report</h4>
+                <p>Accepted & Rewarded</p>
+            </div>
+        </div>
+
+        <!-- What Makes Professional -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🧠 What Makes a Professional Bug Report?</h3>
+        <div class="qualities-grid">
+            <div class="quality-item">✔ Clear</div>
+            <div class="quality-item">✔ Reproducible</div>
+            <div class="quality-item">✔ Impact-focused</div>
+            <div class="quality-item">✔ Easy to Understand</div>
+        </div>
+
+        <!-- Structure -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">📌 Structure of a High-Quality Bug Report</h3>
+
+        <!-- 1. Title -->
+        <div class="section-card open" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">1️⃣ Title (MOST IMPORTANT)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="info-box">
+                        <h4>Format:</h4>
+                        <p style="color: #aaa; margin: 0;">[Vulnerability Type] – Short Impact Description</p>
+                    </div>
+                    <div class="example-box good">
+                        <h4>✅ Good Example:</h4>
+                        <p>IDOR allows access to other users' invoices</p>
+                    </div>
+                    <div class="example-box bad">
+                        <h4>❌ Bad Example:</h4>
+                        <p>Security issue found</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Summary -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">2️⃣ Summary / Description</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <p style="color: #888; margin-bottom: 1rem;">Explain the issue in 2–3 simple lines:</p>
+                    <div class="info-box">
+                        <h4>Include:</h4>
+                        <ul>
+                            <li>What is the vulnerability?</li>
+                            <li>Where is it located?</li>
+                            <li>Why is it dangerous?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Affected Endpoint -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">3️⃣ Affected Endpoint / Component</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="info-box">
+                        <h4>Clearly mention:</h4>
+                        <ul>
+                            <li>URL / API endpoint</li>
+                            <li>Feature name</li>
+                            <li>Parameter involved</li>
+                        </ul>
+                    </div>
+                    <div class="example-box good">
+                        <h4>📌 Example:</h4>
+                        <p>POST /api/v1/user/update<br>Parameter: user_id</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Steps to Reproduce -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">4️⃣ Steps to Reproduce (CRITICAL)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <p style="color: #888; margin-bottom: 1rem;">Write steps like a tutorial, so the triager can
+                        reproduce easily.</p>
+                    <div class="steps-list">
+                        <h4>Example:</h4>
+                        <div class="step-item">
+                            <span class="step-num">1.</span>Login as normal user
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num">2.</span>Intercept request in Burp Suite
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num">3.</span>Change user_id=123 to user_id=124
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num">4.</span>Forward the request
+                        </div>
+                        <div class="step-item">
+                            <span class="step-num">5.</span>Observe unauthorized data access
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <div
+                            style="background: rgba(0, 255, 135, 0.1); padding: 0.5rem 1rem; border-radius: 6px; color: #00ff87;">
+                            ✔ Numbered steps</div>
+                        <div
+                            style="background: rgba(0, 255, 135, 0.1); padding: 0.5rem 1rem; border-radius: 6px; color: #00ff87;">
+                            ✔ No assumptions</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Proof of Concept -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">5️⃣ Proof of Concept (PoC)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <p style="color: #888; margin-bottom: 1rem;">Include:</p>
+                    <div class="poc-grid">
+                        <div class="poc-item">Screenshots</div>
+                        <div class="poc-item">Request/Response Logs</div>
+                        <div class="poc-item">Payloads (safe & minimal)</div>
+                        <div class="poc-item">Video (optional)</div>
+                    </div>
+                    <div class="warning-box">
+                        <p>❌ No destructive payloads</p>
+                    </div>
+                    <div class="warning-box">
+                        <p>❌ No real user data abuse</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Impact Assessment -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">6️⃣ Impact Assessment (MOST IGNORED)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <p style="color: #888; margin-bottom: 1rem;">Explain business impact, not just technical details.
+                    </p>
+                    <div class="impact-examples">
+                        <div class="impact-item">Account Takeover</div>
+                        <div class="impact-item">Data Leakage</div>
+                        <div class="impact-item">Financial Loss</div>
+                        <div class="impact-item">Privacy Violation</div>
+                        <div class="impact-item">Reputation Damage</div>
+                    </div>
+                    <p style="color: #feca57; margin-top: 1.5rem; text-align: center; font-weight: 600;">📌 Impact
+                        decides bounty amount!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Severity Justification -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">7️⃣ Severity Justification</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="info-box">
+                        <h4>Explain why severity is High / Medium / Low</h4>
+                        <ul>
+                            <li>Use platform guidelines</li>
+                            <li>Reference CVSS scoring</li>
+                            <li>Explain exploitability</li>
+                            <li>Mention affected users</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Suggested Remediation -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">8️⃣ Suggested Remediation (Bonus)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <p style="color: #888; margin-bottom: 1rem;">Not mandatory, but increases acceptance chances.</p>
+                    <div class="info-box">
+                        <h4>Examples:</h4>
+                        <ul>
+                            <li>Implement proper authorization checks</li>
+                            <li>Use parameterized queries</li>
+                            <li>Add CSRF tokens</li>
+                            <li>Validate file types on server-side</li>
+                            <li>Implement rate limiting</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Common Rejection Reasons -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🧪 Common Reasons for Rejection</h3>
+        <div class="rejection-grid">
+            <div class="rejection-item">❌ No Impact</div>
+            <div class="rejection-item">❌ Not Reproducible</div>
+            <div class="rejection-item">❌ Duplicate</div>
+            <div class="rejection-item">❌ Out of Scope</div>
+            <div class="rejection-item">❌ Poor Explanation</div>
+        </div>
+
+        <!-- Platform Expectations -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🐞 Bug Bounty Platform Expectations</h3>
+        <div class="expectations-grid">
+            <div class="expectation-item">✔ Clear English</div>
+            <div class="expectation-item">✔ Polite Communication</div>
+            <div class="expectation-item">✔ Follow Template</div>
+            <div class="expectation-item">✔ Provide Clarification</div>
+        </div>
+
+        <!-- Sample Template -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">📋 Sample Bug Report Template</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="template-box">
+                        <div class="template-section">
+                            <div class="template-label">Title:</div>
+                            <div class="template-content">[IDOR] Unauthorized access to user profile</div>
+                        </div>
+                        <div class="template-section">
+                            <div class="template-label">Summary:</div>
+                            <div class="template-content">An IDOR vulnerability allows attackers to access other users'
+                                profiles by modifying the user_id parameter in the profile update request.</div>
+                        </div>
+                        <div class="template-section">
+                            <div class="template-label">Affected Endpoint:</div>
+                            <div class="template-content">POST /api/v1/user/profile<br>Parameter: user_id</div>
+                        </div>
+                        <div class="template-section">
+                            <div class="template-label">Steps to Reproduce:</div>
+                            <div class="template-content">
+                                1. Login as a normal user (user_id=123)<br>
+                                2. Navigate to profile update page<br>
+                                3. Intercept the profile update request<br>
+                                4. Change user_id=123 to user_id=124<br>
+                                5. Forward the request<br>
+                                6. Observe access to another user's profile data
+                            </div>
+                        </div>
+                        <div class="template-section">
+                            <div class="template-label">Impact:</div>
+                            <div class="template-content">This vulnerability allows attackers to access and potentially
+                                modify sensitive user information, leading to privacy violations and potential account
+                                takeover.</div>
+                        </div>
+                        <div class="template-section">
+                            <div class="template-label">Suggested Fix:</div>
+                            <div class="template-content">Implement server-side authorization checks to ensure users can
+                                only access and modify their own resources.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pro Tips -->
+        <h3 style="color: #fff; margin: 2rem 0 1rem;">🏆 Pro Reporting Tips</h3>
+        <div class="tips-grid">
+            <div class="tip-card">Write like explaining to a developer</div>
+            <div class="tip-card">Keep it simple & structured</div>
+            <div class="tip-card">Always highlight impact</div>
+            <div class="tip-card">Be respectful in comments</div>
+        </div>
+
+        <!-- Ethical Guidelines -->
+        <div class="section-card" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">⚖️ Ethical Guidelines</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="ethical-box">
+                        <h4>⚖️ Always Remember:</h4>
+                        <ul>
+                            <li>✔ No data destruction</li>
+                            <li>✔ No mass exploitation</li>
+                            <li>✔ Stop testing after PoC</li>
+                            <li>✔ Respect user privacy</li>
+                            <li>✔ Follow responsible disclosure</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Note -->
+        <div class="final-note">
+            <p>📌 <span class="highlight">Good Report</span> =</p>
+            <p style="font-size: 1.5rem; margin-top: 0.5rem;"><span class="highlight">Fast Triage + Higher Bounty</span>
+            </p>
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Report Professionally! 📝</p>
+    </footer>
+
+    <script>
+        function toggleSection(section) {
+            if (event.target.tagName === 'A') return;
+            section.classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>

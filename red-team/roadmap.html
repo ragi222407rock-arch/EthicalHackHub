@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete Red Team Operator Roadmap - Elite Offensive Security Path">
+    <title>Red Team Roadmap - EthicalHackHub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .roadmap-hero {
+            padding: 10rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.1) 0%, rgba(139, 0, 0, 0.05) 100%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(220, 20, 60, 0.1);
+            border: 1px solid rgba(220, 20, 60, 0.3);
+            border-radius: 2rem;
+            color: #dc143c;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #dc143c, #8b0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--color-text-secondary);
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #dc143c, #8b0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--color-text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .important-note {
+            background: rgba(220, 20, 60, 0.1);
+            border-left: 4px solid #dc143c;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0.5rem;
+        }
+
+        .important-note strong {
+            color: #dc143c;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .phase-section {
+            margin: 4rem 0;
+        }
+
+        .phase-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #dc143c;
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .phase-card:hover {
+            transform: translateX(10px);
+            border-left-width: 6px;
+            box-shadow: 0 10px 30px rgba(220, 20, 60, 0.2);
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .phase-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #dc143c, #8b0000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .phase-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        .phase-time {
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            background: rgba(220, 20, 60, 0.2);
+            border-radius: 1rem;
+            color: #dc143c;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .phase-description {
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .subsection {
+            margin: 1.5rem 0;
+        }
+
+        .subsection-title {
+            color: #dc143c;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .topic-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .topic-list li {
+            padding: 0.5rem 0;
+            color: var(--color-text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .topic-list li::before {
+            content: '▸';
+            color: #dc143c;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .tools-section {
+            background: rgba(220, 20, 60, 0.05);
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tools-label {
+            color: #dc143c;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tools-label::before {
+            content: '🛠️';
+        }
+
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .tool-tag {
+            padding: 0.4rem 1rem;
+            background: rgba(220, 20, 60, 0.2);
+            border: 1px solid rgba(220, 20, 60, 0.3);
+            border-radius: 1rem;
+            color: var(--color-text-primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .mindset-box {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.1), rgba(139, 0, 0, 0.05));
+            border: 2px solid rgba(220, 20, 60, 0.3);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .mindset-box p {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #dc143c;
+            font-weight: 600;
+        }
+
+        .certification-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .cert-card {
+            background: rgba(220, 20, 60, 0.1);
+            border: 1px solid rgba(220, 20, 60, 0.3);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(220, 20, 60, 0.2);
+        }
+
+        .cert-name {
+            font-weight: 700;
+            color: #dc143c;
+            margin-bottom: 0.5rem;
+        }
+
+        .practice-platforms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .platform-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(220, 20, 60, 0.3);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .platform-card:hover {
+            border-color: #dc143c;
+            box-shadow: 0 10px 20px rgba(220, 20, 60, 0.2);
+        }
+
+        .platform-name {
+            font-weight: 700;
+            color: #dc143c;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .timeline-section {
+            background: rgba(220, 20, 60, 0.05);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 3rem 0;
+        }
+
+        .timeline-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .timeline-table th,
+        .timeline-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(220, 20, 60, 0.2);
+        }
+
+        .timeline-table th {
+            color: #dc143c;
+            font-weight: 700;
+        }
+
+        .timeline-table td {
+            color: var(--color-text-secondary);
+        }
+
+        .daily-routine {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.1), rgba(139, 0, 0, 0.05));
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 3rem 0;
+        }
+
+        .routine-items {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .routine-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid #dc143c;
+        }
+
+        .routine-time {
+            color: #dc143c;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+
+            .phase-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .phase-time {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../learn.html" class="nav-link">Learn</a>
+                <a href="../roadmaps.html" class="nav-link active">Roadmaps</a>
+                <a href="../dashboard.html" class="nav-link">Dashboard</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='../login.html'">Login</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="roadmap-hero">
+        <div class="container">
+            <div class="hero-badge">🎯 ELITE OFFENSIVE SECURITY</div>
+            <h1 class="hero-title">🔴 COMPLETE RED TEAM ROADMAP</h1>
+            <p class="hero-subtitle">
+                Realistic, job-oriented path showing exactly how professionals grow from pentester → elite red team
+                operator.
+                Think like an attacker, stay stealthy, and reach the crown jewels.
+            </p>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">8</span>
+                    <span class="stat-label">Advanced Phases</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">6-9</span>
+                    <span class="stat-label">Months to Junior RT</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2+</span>
+                    <span class="stat-label">Years to Senior RT</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <div class="important-note">
+                <strong>⚠️ CRITICAL UNDERSTANDING</strong>
+                <p style="margin: 0; color: var(--color-text-secondary);">
+                    Red Team ≠ Bug Bounty ≠ Normal Pentest<br>
+                    Red Team focuses on <strong>stealth, real attackers' techniques, evasion, persistence, and
+                        impact</strong>.
+                </p>
+            </div>
+
+            <!-- PHASE 0 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🧠</span>
+                        <h2 class="phase-title">PHASE 0: Red Team Mindset</h2>
+                        <span class="phase-time">1-2 weeks</span>
+                    </div>
+
+                    <p class="phase-description">
+                        You must think like an attacker, not a scanner. This is the foundation of everything.
+                    </p>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Learn:</h3>
+                        <ul class="topic-list">
+                            <li>What is Red Team vs Blue Team vs Purple Team</li>
+                            <li>Kill Chain & MITRE ATT&CK framework</li>
+                            <li>OPSEC (Operational Security)</li>
+                            <li>Staying stealthy (low noise, low logs)</li>
+                        </ul>
+                    </div>
+
+                    <div class="mindset-box">
+                        <p>"How can I stay hidden and still reach the crown jewels?"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 1 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟢</span>
+                        <h2 class="phase-title">PHASE 1: Strong Foundations</h2>
+                        <span class="phase-time">1-2 months</span>
+                    </div>
+
+                    <p class="phase-description">
+                        Non-negotiable core skills. Without these, you cannot progress.
+                    </p>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">1️⃣ Networking (Deep Level)</h3>
+                        <ul class="topic-list">
+                            <li>TCP/IP, DNS, SMB, LDAP, Kerberos</li>
+                            <li>HTTP/S internals</li>
+                            <li>Firewalls, IDS/IPS, EDR</li>
+                            <li>VPN & tunneling concepts</li>
+                        </ul>
+                        <div class="tools-section">
+                            <div class="tools-label">Tools</div>
+                            <div class="tools-list">
+                                <span class="tool-tag">Wireshark</span>
+                                <span class="tool-tag">tcpdump</span>
+                                <span class="tool-tag">nmap</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">2️⃣ OS Internals (Linux + Windows)</h3>
+                        <ul class="topic-list">
+                            <li><strong>Linux:</strong> Processes, cron, systemd, permissions, SUID, Bash scripting</li>
+                            <li><strong>Windows:</strong> Architecture, Registry, Services, Active Directory basics,
+                                PowerShell fundamentals</li>
+                        </ul>
+                        <div class="tools-section">
+                            <div class="tools-label">Tools</div>
+                            <div class="tools-list">
+                                <span class="tool-tag">PowerShell</span>
+                                <span class="tool-tag">Sysinternals</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">3️⃣ Programming (Red Team Level)</h3>
+                        <p style="color: var(--color-text-secondary); margin-bottom: 1rem;">
+                            You don't need to be a dev, but you must understand & modify payloads.
+                        </p>
+                        <ul class="topic-list">
+                            <li>PowerShell ⭐⭐⭐</li>
+                            <li>Python</li>
+                            <li>Bash</li>
+                            <li>C/C++ basics (payload understanding)</li>
+                            <li>JavaScript (for phishing & web payloads)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 2 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟡</span>
+                        <h2 class="phase-title">PHASE 2: Initial Access Techniques</h2>
+                        <span class="phase-time">1 month</span>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Attack Vectors:</h3>
+                        <ul class="topic-list">
+                            <li>Phishing (email, attachment, link)</li>
+                            <li>Credential harvesting</li>
+                            <li>Password spraying</li>
+                            <li>Public-facing app exploitation</li>
+                            <li>Malicious documents (macro, LNK)</li>
+                        </ul>
+                        <div class="tools-section">
+                            <div class="tools-label">Tools</div>
+                            <div class="tools-list">
+                                <span class="tool-tag">GoPhish</span>
+                                <span class="tool-tag">Evilginx</span>
+                                <span class="tool-tag">SET Toolkit</span>
+                                <span class="tool-tag">MSFvenom</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 3 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟠</span>
+                        <h2 class="phase-title">PHASE 3: Command & Control (C2) Frameworks</h2>
+                        <span class="phase-time">1 month</span>
+                    </div>
+
+                    <p class="important-note">
+                        <strong>⭐ CORE RED TEAM SKILL</strong>
+                    </p>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Learn:</h3>
+                        <ul class="topic-list">
+                            <li>How C2 works</li>
+                            <li>Beacons</li>
+                            <li>Payload staging</li>
+                            <li>Redirectors</li>
+                            <li>HTTPS/DNS C2</li>
+                        </ul>
+                        <div class="tools-section">
+                            <div class="tools-label">C2 Tools</div>
+                            <div class="tools-list">
+                                <span class="tool-tag">Cobalt Strike</span>
+                                <span class="tool-tag">Sliver</span>
+                                <span class="tool-tag">Mythic</span>
+                                <span class="tool-tag">Metasploit</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">📌 Focus on:</h3>
+                        <ul class="topic-list">
+                            <li>Beacon timing</li>
+                            <li>Jitter</li>
+                            <li>Sleep intervals</li>
+                            <li>OPSEC safe configs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 4 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🔵</span>
+                        <h2 class="phase-title">PHASE 4: Active Directory Attacks</h2>
+                        <span class="phase-time">2 months</span>
+                    </div>
+
+                    <p class="important-note">
+                        <strong>⭐⭐⭐ MOST IMPORTANT - 90% red team jobs focus here</strong>
+                    </p>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Learn Deeply:</h3>
+                        <ul class="topic-list">
+                            <li>AD architecture</li>
+                            <li>Kerberos attacks</li>
+                            <li>NTLM relay</li>
+                            <li>Pass-the-Hash</li>
+                            <li>Pass-the-Ticket</li>
+                            <li>DCSync</li>
+                            <li>Golden Ticket</li>
+                            <li>ACL abuse</li>
+                        </ul>
+                        <div class="tools-section">
+                            <div class="tools-label">Tools</div>
+                            <div class="tools-list">
+                                <span class="tool-tag">BloodHound</span>
+                                <span class="tool-tag">Mimikatz</span>
+                                <span class="tool-tag">Impacket</span>
+                                <span class="tool-tag">CrackMapExec</span>
+                                <span class="tool-tag">PowerView</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 5 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟣</span>
+                        <h2 class="phase-title">PHASE 5: Privilege Escalation & Lateral Movement</h2>
+                        <span class="phase-time">1 month</span>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Linux:</h3>
+                        <ul class="topic-list">
+                            <li>SUID abuse</li>
+                            <li>Kernel exploits</li>
+                            <li>Cron & path hijacking</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Windows:</h3>
+                        <ul class="topic-list">
+                            <li>Token impersonation</li>
+                            <li>Weak services</li>
+                            <li>Unquoted service paths</li>
+                            <li>UAC bypass</li>
+                        </ul>
+                        <div class="tools-section">
+                            <div class="tools-label">Tools</div>
+                            <div class="tools-list">
+                                <span class="tool-tag">LinPEAS</span>
+                                <span class="tool-tag">WinPEAS</span>
+                                <span class="tool-tag">Seatbelt</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 6 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🔴</span>
+                        <h2 class="phase-title">PHASE 6: Evasion & OPSEC</h2>
+                        <span class="phase-time">1-2 months</span>
+                    </div>
+
+                    <p class="important-note">
+                        <strong>⭐⭐⭐ THIS MAKES YOU A REAL RED TEAMER</strong>
+                    </p>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Learn:</h3>
+                        <ul class="topic-list">
+                            <li>AV & EDR evasion</li>
+                            <li>AMSI bypass</li>
+                            <li>PowerShell obfuscation</li>
+                            <li>Payload encryption</li>
+                            <li>Living-off-the-Land (LOLBins)</li>
+                        </ul>
+                        <div class="tools-section">
+                            <div class="tools-label">Tools</div>
+                            <div class="tools-list">
+                                <span class="tool-tag">SharpCollection</span>
+                                <span class="tool-tag">Donut</span>
+                                <span class="tool-tag">Obfuscation frameworks</span>
+                                <span class="tool-tag">Custom loaders</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 7 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟤</span>
+                        <h2 class="phase-title">PHASE 7: Persistence & Exfiltration</h2>
+                        <span class="phase-time">2-3 weeks</span>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Persistence:</h3>
+                        <ul class="topic-list">
+                            <li>Registry run keys</li>
+                            <li>Scheduled tasks</li>
+                            <li>Services</li>
+                            <li>Startup abuse</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Exfiltration:</h3>
+                        <ul class="topic-list">
+                            <li>DNS tunneling</li>
+                            <li>HTTPS exfil</li>
+                            <li>Cloud storage abuse</li>
+                        </ul>
+                        <div class="tools-section">
+                            <div class="tools-label">Tools</div>
+                            <div class="tools-list">
+                                <span class="tool-tag">Rclone</span>
+                                <span class="tool-tag">Custom scripts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 8 -->
+            <div class="phase-section">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">🟢</span>
+                        <h2 class="phase-title">PHASE 8: Red Team Reporting</h2>
+                        <span class="phase-time">Ongoing</span>
+                    </div>
+
+                    <p class="important-note">
+                        <strong>⭐ VERY IMPORTANT</strong>
+                    </p>
+
+                    <div class="subsection">
+                        <h3 class="subsection-title">Reports Include:</h3>
+                        <ul class="topic-list">
+                            <li>Executive summary</li>
+                            <li>Attack path diagram</li>
+                            <li>Business impact</li>
+                            <li>Detection gaps</li>
+                            <li>MITRE mapping</li>
+                            <li>Recommendations</li>
+                        </ul>
+                    </div>
+
+                    <div class="mindset-box">
+                        <p>📌 Red team reports are strategy-focused, not just vulnerabilities.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice Platforms -->
+            <div class="phase-section">
+                <h2 style="color: #dc143c; margin-bottom: 2rem; text-align: center;">🧪 PRACTICE PLATFORMS (MANDATORY)
+                </h2>
+                <div class="practice-platforms">
+                    <div class="platform-card">
+                        <h3 class="platform-name">Hack The Box</h3>
+                        <p style="color: var(--color-text-secondary);">Pro Labs for Red Team scenarios</p>
+                    </div>
+                    <div class="platform-card">
+                        <h3 class="platform-name">TryHackMe</h3>
+                        <p style="color: var(--color-text-secondary);">Red Team specific paths</p>
+                    </div>
+                    <div class="platform-card">
+                        <h3 class="platform-name">VulnHub</h3>
+                        <p style="color: var(--color-text-secondary);">Downloadable VMs for practice</p>
+                    </div>
+                    <div class="platform-card">
+                        <h3 class="platform-name">DetectionLab</h3>
+                        <p style="color: var(--color-text-secondary);">Blue vs Red practice environment</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="phase-section">
+                <h2 style="color: #dc143c; margin-bottom: 2rem; text-align: center;">🎓 CERTIFICATIONS (RED TEAM ORDER)
+                </h2>
+                <div class="certification-grid">
+                    <div class="cert-card">
+                        <div class="cert-name">eJPT / PNPT</div>
+                        <p style="color: var(--color-text-secondary); margin: 0; font-size: 0.9rem;">Entry Level</p>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-name">OSCP</div>
+                        <p style="color: var(--color-text-secondary); margin: 0; font-size: 0.9rem;">Foundation</p>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-name">CRTO</div>
+                        <p style="color: var(--color-text-secondary); margin: 0; font-size: 0.9rem;">Red Team Ops</p>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-name">OSEP</div>
+                        <p style="color: var(--color-text-secondary); margin: 0; font-size: 0.9rem;">Evasion</p>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-name">CRTE</div>
+                        <p style="color: var(--color-text-secondary); margin: 0; font-size: 0.9rem;">AD Expert</p>
+                    </div>
+                    <div class="cert-card">
+                        <div class="cert-name">RTO</div>
+                        <p style="color: var(--color-text-secondary); margin: 0; font-size: 0.9rem;">Red Team Operator
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline-section">
+                <h2 style="color: #dc143c; margin-bottom: 1rem; text-align: center;">⏱️ REALISTIC TIMELINE</h2>
+                <table class="timeline-table">
+                    <thead>
+                        <tr>
+                            <th>Level</th>
+                            <th>Time Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Pentester → Junior Red Team</td>
+                            <td>6–9 months</td>
+                        </tr>
+                        <tr>
+                            <td>Mid Red Team</td>
+                            <td>1–1.5 years</td>
+                        </tr>
+                        <tr>
+                            <td>Senior Red Team</td>
+                            <td>2+ years</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Daily Routine -->
+            <div class="daily-routine">
+                <h2 style="color: #dc143c; margin-bottom: 1rem; text-align: center;">🔥 DAILY RED TEAM ROUTINE</h2>
+                <div class="routine-items">
+                    <div class="routine-item">
+                        <span class="routine-time">1 hour</span>
+                        <span style="color: var(--color-text-secondary);">Theory (MITRE, blogs)</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="routine-time">2 hours</span>
+                        <span style="color: var(--color-text-secondary);">Labs (HTB, TryHackMe)</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="routine-time">1 hour</span>
+                        <span style="color: var(--color-text-secondary);">Tool practice</span>
+                    </div>
+                    <div class="routine-item">
+                        <span class="routine-time">30 minutes</span>
+                        <span style="color: var(--color-text-secondary);">OPSEC & evasion research</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <div style="text-align: center; margin-top: 4rem;">
+                <a href="../roadmaps.html" class="btn btn-primary">← Back to All Roadmaps</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Your career path starts here</p>
+            </div>
+            <div class="footer-section">
+                <h4>Career Paths</h4>
+                <a href="../ethical-hacking/roadmap.html">Ethical Hacking</a>
+                <a href="../bug-bounty/roadmap.html">Bug Bounty Hunter</a>
+                <a href="../pentester/roadmap.html">Pentester</a>
+                <a href="../red-team/roadmap.html">Red Team</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="../disclaimer.html">Disclaimer</a>
+                <a href="../terms.html">Terms</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

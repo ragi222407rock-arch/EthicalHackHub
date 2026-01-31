@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="30-Day Intermediate Ethical Hacking Course - Advanced Web Security & Bug Bounty">
+    <title>30-Day Intermediate Course - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .course-hero {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.15), transparent 50%);
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+        }
+
+        .week-section {
+            margin-bottom: 3rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .week-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--color-accent-purple);
+        }
+
+        .week-number {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+
+        .days-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .day-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .day-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--color-accent-purple);
+            transform: translateX(8px);
+        }
+
+        .day-card.completed {
+            border-color: var(--color-accent-green);
+            background: rgba(0, 255, 135, 0.05);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .day-number {
+            font-size: 0.875rem;
+            color: var(--color-accent-purple);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .day-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .day-status.locked {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--color-text-muted);
+        }
+
+        .day-status.available {
+            background: rgba(168, 85, 247, 0.15);
+            color: #a855f7;
+        }
+
+        .day-status.completed {
+            background: rgba(0, 255, 135, 0.15);
+            color: #00ff87;
+        }
+
+        .day-topics {
+            list-style: none;
+        }
+
+        .day-topics li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.9375rem;
+            color: var(--color-text-secondary);
+        }
+
+        .day-topics li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent-purple);
+        }
+
+        .legal-warning {
+            background: rgba(255, 193, 7, 0.05);
+            border-left: 4px solid #ffc107;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .legal-warning svg {
+            width: 24px;
+            height: 24px;
+            color: #ffc107;
+            flex-shrink: 0;
+        }
+
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .outcome-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .outcome-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .progress-overview {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(236, 72, 153, 0.1));
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .progress-stat {
+            text-align: center;
+        }
+
+        .progress-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .prerequisite-box {
+            background: rgba(0, 229, 255, 0.05);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span class="logo-text">EthicalHackHub</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="learn.html" class="nav-link active">Learn</a>
+                <a href="labs.html" class="nav-link">Labs</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+            </nav>
+            <button class="btn-login" onclick="window.location.href='dashboard.html'">Dashboard</button>
+        </div>
+    </header>
+
+    <!-- Course Hero -->
+    <section class="course-hero">
+        <div class="container">
+            <span class="level-badge intermediate">Intermediate Level</span>
+            <h1 class="gradient-text">30-Day Intermediate Ethical Hacking</h1>
+            <p class="hero-subtitle">Transform beginner knowledge into real-world security thinking & methodology</p>
+
+            <div class="course-meta">
+                <div class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" style="width: 20px; height: 20px;">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke="currentColor"
+                            stroke-width="2" />
+                    </svg>
+                    <span>30 Days</span>
+                </div>
+                <div class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" style="width: 20px; height: 20px;">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span>4 Weeks</span>
+                </div>
+                <div class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" style="width: 20px; height: 20px;">
+                        <path d="M9 2v4m6-4v4M4 11h16" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span>Practice Labs</span>
+                </div>
+                <div class="meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" style="width: 20px; height: 20px;">
+                        <path d="M12 15l-3 3v-13a2 2 0 012-2h2a2 2 0 012 2v13l-3-3z" stroke="currentColor"
+                            stroke-width="2" />
+                    </svg>
+                    <span>Certificate</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 4rem 0;">
+        <!-- Prerequisite Notice -->
+        <div class="prerequisite-box">
+            <h3 style="margin-bottom: 0.5rem;">📚 Prerequisites Required</h3>
+            <p style="margin-bottom: 0;">You should have completed the <a href="course-30day-beginner.html"
+                    style="color: var(--color-accent-cyan);">Beginner 30-Day Course</a> or have equivalent knowledge of
+                networking basics, Linux fundamentals, and OWASP concepts.</p>
+        </div>
+
+        <!-- Progress Overview -->
+        <div class="progress-overview">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Your Progress</h2>
+            <div class="progress-stats">
+                <div class="progress-stat">
+                    <div class="progress-number">0</div>
+                    <p>Days Completed</p>
+                </div>
+                <div class="progress-stat">
+                    <div class="progress-number">30</div>
+                    <p>Days Remaining</p>
+                </div>
+                <div class="progress-stat">
+                    <div class="progress-number">0%</div>
+                    <p>Course Progress</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legal Warning -->
+        <div class="legal-warning">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                    stroke="currentColor" stroke-width="2" />
+            </svg>
+            <div>
+                <h4 style="color: #ffc107; margin-bottom: 0.5rem;">⚠️ LABS ONLY - NO REAL TARGETS</h4>
+                <p><strong>Practice exclusively on provided safe labs.</strong> Testing on unauthorized systems is
+                    ILLEGAL. Strong disclaimers on every module. Focus on understanding, not exploitation shortcuts.</p>
+            </div>
+        </div>
+
+        <!-- Week 1 -->
+        <div class="week-section">
+            <div class="week-header">
+                <div class="week-number">1</div>
+                <div>
+                    <h2>Week 1: Advanced Networking & Linux</h2>
+                    <p style="color: var(--color-text-muted); margin-top: 0.5rem;">Deep dive into networking concepts
+                        and advanced Linux skills</p>
+                </div>
+            </div>
+
+            <div class="days-grid">
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 1</span>
+                        <span class="day-status available">📚 Start Now</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Deep Networking revision</li>
+                        <li>TCP 3-way handshake</li>
+                        <li>Packet flow understanding</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 2</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Subnetting (basic → practical view)</li>
+                        <li>Why hackers need subnet knowledge</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 3</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Firewalls & IDS/IPS (concept)</li>
+                        <li>How attackers bypass (theory)</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 4</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Linux advanced commands</li>
+                        <li>grep, find, locate, netstat, ss</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 5</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Processes & services</li>
+                        <li>ps, top, systemctl</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 6</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Bash basics (scripts concept)</li>
+                        <li>Why automation matters</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 7</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>WEEK 1 Revision + Practice</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Week 2 -->
+        <div class="week-section">
+            <div class="week-header">
+                <div class="week-number">2</div>
+                <div>
+                    <h2>Week 2: Web Application Security (CORE)</h2>
+                    <p style="color: var(--color-text-muted); margin-top: 0.5rem;">Master web vulnerabilities and OWASP
+                        Top 10 in depth</p>
+                </div>
+            </div>
+
+            <div class="days-grid">
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 8</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Web architecture (client → server → DB)</li>
+                        <li>Sessions & cookies</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 9</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Authentication vs Authorization</li>
+                        <li>Real-world auth issues</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 10</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>OWASP Top 10 – Deep Dive</li>
+                        <li>Risk & impact understanding</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 11</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>SQL Injection (detailed theory)</li>
+                        <li>Error-based vs logic-based</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 12</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>XSS (Stored, Reflected, DOM)</li>
+                        <li>Real-world examples</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 13</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>CSRF, IDOR explained</li>
+                        <li>Business logic flaws</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 14</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>WEEK 2 Safe Practice Labs (guided)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Week 3 -->
+        <div class="week-section">
+            <div class="week-header">
+                <div class="week-number">3</div>
+                <div>
+                    <h2>Week 3: Tools & Methodology</h2>
+                    <p style="color: var(--color-text-muted); margin-top: 0.5rem;">Professional tools, recon
+                        methodology, and reporting skills</p>
+                </div>
+            </div>
+
+            <div class="days-grid">
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 15</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Recon methodology (step-by-step)</li>
+                        <li>Passive vs Active recon (legal)</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 16</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Nmap deep understanding</li>
+                        <li>Scan types (conceptual)</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 17</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Burp Suite (Intermediate)</li>
+                        <li>Repeater, Intruder (theory + demo)</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 18</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Content discovery concepts</li>
+                        <li>Parameters & endpoints</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 19</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Vulnerability validation</li>
+                        <li>False positive vs real bug</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 20</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Reporting mindset</li>
+                        <li>Severity calculation (CVSS intro)</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 21</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>WEEK 3 Practice + Tool Flow</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Week 4 -->
+        <div class="week-section">
+            <div class="week-header">
+                <div class="week-number">4</div>
+                <div>
+                    <h2>Week 4: Bug Bounty & Real-World Skills</h2>
+                    <p style="color: var(--color-text-muted); margin-top: 0.5rem;">Bug bounty mindset, professional
+                        reporting, and career paths</p>
+                </div>
+            </div>
+
+            <div class="days-grid">
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 22</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Bug Bounty mindset</li>
+                        <li>How hackers think (legally)</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 23</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Bug Bounty platforms</li>
+                        <li>Scope & rules importance</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 24</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Recon workflow (complete)</li>
+                        <li>Target understanding</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 25</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Writing professional bug reports</li>
+                        <li>What companies expect</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 26</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Case studies (sanitized)</li>
+                        <li>Why some bugs get paid</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 27</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Common beginner mistakes</li>
+                        <li>How to avoid account bans</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 28</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Career paths (Pentester, SOC, BB)</li>
+                        <li>Skill vs certificate reality</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 29</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Interview-level questions</li>
+                        <li>Scenario-based thinking</li>
+                    </ul>
+                </div>
+
+                <div class="day-card">
+                    <div class="day-header">
+                        <span class="day-number">Day 30</span>
+                        <span class="day-status locked">🔒 Locked</span>
+                    </div>
+                    <ul class="day-topics">
+                        <li>Final assessment</li>
+                        <li>Intermediate Certificate</li>
+                        <li>Advanced roadmap overview</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Outcomes -->
+        <section style="margin-top: 4rem;">
+            <h2 class="section-title gradient-text" style="text-align: center;">After Intermediate Level, You Can:</h2>
+            <div class="outcomes-grid">
+                <div class="outcome-card">
+                    <div class="outcome-icon">🌐</div>
+                    <h4>Understand Web Apps Deeply</h4>
+                    <p>Know web architecture, sessions, auth flows</p>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">🔍</div>
+                    <h4>Identify Vulnerabilities</h4>
+                    <p>Recognize common security flaws in web apps</p>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">🛠️</div>
+                    <h4>Use Tools with Methodology</h4>
+                    <p>Apply proper recon and testing workflows</p>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">📝</div>
+                    <h4>Write Professional Reports</h4>
+                    <p>Create bug reports companies actually accept</p>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">🎯</div>
+                    <h4>Ready for Bug Bounty</h4>
+                    <p>Move towards advanced bug bounty hunting</p>
+                </div>
+                <div class="outcome-card">
+                    <div class="outcome-icon">🎓</div>
+                    <h4>Career Prepared</h4>
+                    <p>Understand pentesting & SOC career paths</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <div
+            style="text-align: center; margin-top: 4rem; padding: 3rem; background: rgba(255, 255, 255, 0.03); border-radius: 1rem;">
+            <h2>Ready for Intermediate Level?</h2>
+            <p style="color: var(--color-text-secondary); margin: 1rem 0 2rem;">Take your skills to the next level with
+                practical methodology</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="btn btn-primary btn-large" onclick="window.location.href='register.html'">Enroll
+                    Now</button>
+                <button class="btn btn-secondary btn-large"
+                    onclick="window.location.href='course-30day-beginner.html'">View Beginner Course</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>EthicalHackHub</h4>
+                <p>Legal & ethical cybersecurity education</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="learn.html">Courses</a>
+                <a href="labs.html">Labs</a>
+                <a href="pricing.html">Pricing</a>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="terms.html">Terms</a>
+                <a href="privacy-policy.html">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EthicalHackHub. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

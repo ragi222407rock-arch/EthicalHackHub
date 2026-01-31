@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burp Suite Cheatsheet - EthicalHackHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .burp-hero {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 30%, #2e1a0a 70%, #1a1a2e 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .burp-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #ff6b35, #f7931e, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+        }
+
+        .burp-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .quick-nav a {
+            padding: 0.625rem 1.25rem;
+            background: rgba(255, 107, 53, 0.1);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 20px;
+            color: #ff6b35;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .quick-nav a:hover {
+            background: rgba(255, 107, 53, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .section {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 1px solid #333;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: rgba(255, 107, 53, 0.1);
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header:hover {
+            background: rgba(255, 107, 53, 0.15);
+        }
+
+        .section-title {
+            color: #ff6b35;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toggle-icon {
+            color: #666;
+            transition: transform 0.3s;
+        }
+
+        .section.open .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .section.open .section-content {
+            max-height: 5000px;
+        }
+
+        .section-body {
+            padding: 1.5rem;
+        }
+
+        .shortcut-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .shortcut-item {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .shortcut-keys {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .key {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: #000;
+            padding: 0.375rem 0.625rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: monospace;
+        }
+
+        .shortcut-desc {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .feature-card {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .feature-card h4 {
+            color: #ff6b35;
+            margin: 0 0 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .feature-card p {
+            color: #888;
+            margin: 0 0 0.75rem;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .feature-card ul {
+            color: #aaa;
+            padding-left: 1.25rem;
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        .feature-card li {
+            margin-bottom: 0.375rem;
+        }
+
+        .tip-box {
+            background: rgba(0, 255, 135, 0.1);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .tip-box h4 {
+            color: #00ff87;
+            margin: 0 0 0.5rem;
+        }
+
+        .tip-box p {
+            color: #aaa;
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        .intruder-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .intruder-table th,
+        .intruder-table td {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .intruder-table th {
+            color: #ff6b35;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .intruder-table td {
+            color: #aaa;
+        }
+
+        .intruder-table code {
+            background: rgba(255, 107, 53, 0.1);
+            color: #ff6b35;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .extension-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .extension-card {
+            background: #0d1117;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .extension-card h4 {
+            color: #00e5ff;
+            margin: 0 0 0.5rem;
+        }
+
+        .extension-card p {
+            color: #888;
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        .extension-tag {
+            display: inline-block;
+            background: rgba(254, 202, 87, 0.2);
+            color: #feca57;
+            padding: 0.125rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .burp-hero h1 {
+                font-size: 2rem;
+            }
+
+            .shortcut-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">🔥 EthicalHackHub</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="burp-cheatsheet.html" class="active">Burp Suite</a>
+                <a href="login.html" class="btn-login">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="burp-hero">
+        <h1>🔶 Burp Suite Cheatsheet</h1>
+        <p style="color: #aaa; max-width: 600px; margin: 0 auto;">Complete reference for the #1 web security testing
+            tool.</p>
+    </section>
+
+    <div class="burp-container">
+        <!-- Quick Navigation -->
+        <div class="quick-nav">
+            <a href="#shortcuts">⌨️ Shortcuts</a>
+            <a href="#proxy">🔀 Proxy</a>
+            <a href="#repeater">🔁 Repeater</a>
+            <a href="#intruder">💣 Intruder</a>
+            <a href="#scanner">🔍 Scanner</a>
+            <a href="#extensions">🧩 Extensions</a>
+        </div>
+
+        <!-- Keyboard Shortcuts -->
+        <div class="section open" id="shortcuts" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">⌨️ Keyboard Shortcuts</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="shortcut-grid">
+                        <div class="shortcut-item">
+                            <div class="shortcut-keys"><span class="key">Ctrl</span><span class="key">R</span></div>
+                            <span class="shortcut-desc">Send to Repeater</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <div class="shortcut-keys"><span class="key">Ctrl</span><span class="key">I</span></div>
+                            <span class="shortcut-desc">Send to Intruder</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <div class="shortcut-keys"><span class="key">Ctrl</span><span class="key">S</span></div>
+                            <span class="shortcut-desc">Send to Scanner</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <div class="shortcut-keys"><span class="key">Ctrl</span><span class="key">U</span></div>
+                            <span class="shortcut-desc">URL Encode selection</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <div class="shortcut-keys"><span class="key">Ctrl</span><span class="key">Shift</span><span
+                                    class="key">U</span></div>
+                            <span class="shortcut-desc">URL Decode selection</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <div class="shortcut-keys"><span class="key">Ctrl</span><span class="key">B</span></div>
+                            <span class="shortcut-desc">Base64 Encode</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <div class="shortcut-keys"><span class="key">Ctrl</span><span class="key">Shift</span><span
+                                    class="key">B</span></div>
+                            <span class="shortcut-desc">Base64 Decode</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <div class="shortcut-keys"><span class="key">Ctrl</span><span class="key">Space</span></div>
+                            <span class="shortcut-desc">Send request (Repeater)</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <div class="shortcut-keys"><span class="key">Ctrl</span><span class="key">+</span></div>
+                            <span class="shortcut-desc">Increase font size</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <div class="shortcut-keys"><span class="key">Ctrl</span><span class="key">-</span></div>
+                            <span class="shortcut-desc">Decrease font size</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <div class="shortcut-keys"><span class="key">Ctrl</span><span class="key">F</span></div>
+                            <span class="shortcut-desc">Find in response</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <div class="shortcut-keys"><span class="key">Ctrl</span><span class="key">T</span></div>
+                            <span class="shortcut-desc">New tab (Repeater)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Proxy -->
+        <div class="section" id="proxy" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🔀 Proxy</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h4>📥 Intercept</h4>
+                            <p>Capture and modify HTTP/HTTPS requests in real-time.</p>
+                            <ul>
+                                <li>Toggle intercept: <code>Intercept is on/off</code></li>
+                                <li>Forward: Send request to server</li>
+                                <li>Drop: Discard request</li>
+                                <li>Action: Send to other tools</li>
+                            </ul>
+                        </div>
+                        <div class="feature-card">
+                            <h4>📜 HTTP History</h4>
+                            <p>View all proxied requests and responses.</p>
+                            <ul>
+                                <li>Filter by MIME type, status code</li>
+                                <li>Search in requests/responses</li>
+                                <li>Highlight interesting items</li>
+                                <li>Add comments and colors</li>
+                            </ul>
+                        </div>
+                        <div class="feature-card">
+                            <h4>⚙️ Options</h4>
+                            <p>Configure proxy listeners and behaviors.</p>
+                            <ul>
+                                <li>Default: 127.0.0.1:8080</li>
+                                <li>Install CA certificate for HTTPS</li>
+                                <li>Match and Replace rules</li>
+                                <li>Response modification</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tip-box">
+                        <h4>💡 Pro Tip: Browser Setup</h4>
+                        <p>Use FoxyProxy extension to quickly switch between Burp proxy (127.0.0.1:8080) and direct
+                            connection.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Repeater -->
+        <div class="section" id="repeater" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🔁 Repeater</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h4>🎯 Manual Testing</h4>
+                            <p>Send individual requests and analyze responses.</p>
+                            <ul>
+                                <li>Modify any part of request</li>
+                                <li>View response in real-time</li>
+                                <li>Compare responses</li>
+                                <li>Follow redirects (optional)</li>
+                            </ul>
+                        </div>
+                        <div class="feature-card">
+                            <h4>🔧 Common Uses</h4>
+                            <ul>
+                                <li>SQL Injection testing</li>
+                                <li>XSS payload testing</li>
+                                <li>Authentication bypass</li>
+                                <li>Parameter manipulation</li>
+                                <li>Header injection</li>
+                                <li>Rate limit testing</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="tip-box">
+                        <h4>💡 Workflow Tip</h4>
+                        <p>Right-click on any request → Send to Repeater → Modify and test → If vulnerable, document the
+                            PoC!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Intruder -->
+        <div class="section" id="intruder" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">💣 Intruder</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <h4 style="color: #ff6b35; margin-bottom: 1rem;">Attack Types</h4>
+                    <table class="intruder-table">
+                        <tr>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Use Case</th>
+                        </tr>
+                        <tr>
+                            <td><code>Sniper</code></td>
+                            <td>Single payload set, one position at a time</td>
+                            <td>Fuzzing single parameter</td>
+                        </tr>
+                        <tr>
+                            <td><code>Battering Ram</code></td>
+                            <td>Single payload, all positions simultaneously</td>
+                            <td>Same value in multiple places</td>
+                        </tr>
+                        <tr>
+                            <td><code>Pitchfork</code></td>
+                            <td>Multiple payload sets, parallel iteration</td>
+                            <td>Username:Password pairs</td>
+                        </tr>
+                        <tr>
+                            <td><code>Cluster Bomb</code></td>
+                            <td>Multiple payload sets, all combinations</td>
+                            <td>Brute force credentials</td>
+                        </tr>
+                    </table>
+
+                    <h4 style="color: #ff6b35; margin: 1.5rem 0 1rem;">Payload Types</h4>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h4>📝 Simple List</h4>
+                            <p>Custom wordlist or paste values</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>🔢 Numbers</h4>
+                            <p>Sequential or random numbers</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>🔤 Brute Forcer</h4>
+                            <p>Character set permutations</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>📅 Dates</h4>
+                            <p>Date format variations</p>
+                        </div>
+                    </div>
+
+                    <div class="tip-box">
+                        <h4>💡 Identifying Vulnerabilities</h4>
+                        <p>Sort by response length, status code, or response time to identify anomalies. Different
+                            response = potential vulnerability!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scanner -->
+        <div class="section" id="scanner" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🔍 Scanner (Pro Only)</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h4>🤖 Active Scan</h4>
+                            <p>Automatically test for vulnerabilities.</p>
+                            <ul>
+                                <li>SQL Injection</li>
+                                <li>Cross-Site Scripting (XSS)</li>
+                                <li>Command Injection</li>
+                                <li>Path Traversal</li>
+                                <li>XXE, SSRF, and more</li>
+                            </ul>
+                        </div>
+                        <div class="feature-card">
+                            <h4>👁️ Passive Scan</h4>
+                            <p>Analyze traffic without active testing.</p>
+                            <ul>
+                                <li>Missing security headers</li>
+                                <li>Information disclosure</li>
+                                <li>Cookie issues</li>
+                                <li>Cacheable responses</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Extensions -->
+        <div class="section" id="extensions" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🧩 Must-Have Extensions</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <div class="extension-grid">
+                        <div class="extension-card">
+                            <h4>Logger++</h4>
+                            <p>Advanced logging with filtering and export</p>
+                            <span class="extension-tag">Essential</span>
+                        </div>
+                        <div class="extension-card">
+                            <h4>Autorize</h4>
+                            <p>Automatic authorization testing (IDOR)</p>
+                            <span class="extension-tag">Bug Bounty</span>
+                        </div>
+                        <div class="extension-card">
+                            <h4>Param Miner</h4>
+                            <p>Find hidden parameters and headers</p>
+                            <span class="extension-tag">Recon</span>
+                        </div>
+                        <div class="extension-card">
+                            <h4>Turbo Intruder</h4>
+                            <p>Extremely fast HTTP requests</p>
+                            <span class="extension-tag">Performance</span>
+                        </div>
+                        <div class="extension-card">
+                            <h4>Hackvertor</h4>
+                            <p>Tag-based encoding and decoding</p>
+                            <span class="extension-tag">Encoding</span>
+                        </div>
+                        <div class="extension-card">
+                            <h4>JSON Web Tokens</h4>
+                            <p>Decode and manipulate JWTs</p>
+                            <span class="extension-tag">Auth</span>
+                        </div>
+                        <div class="extension-card">
+                            <h4>Active Scan++</h4>
+                            <p>Extended active scanning checks</p>
+                            <span class="extension-tag">Scanner</span>
+                        </div>
+                        <div class="extension-card">
+                            <h4>JS Link Finder</h4>
+                            <p>Extract endpoints from JavaScript</p>
+                            <span class="extension-tag">Recon</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Match & Replace Rules -->
+        <div class="section" onclick="toggleSection(this)">
+            <div class="section-header">
+                <span class="section-title">🔄 Common Match & Replace Rules</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="section-body">
+                    <table class="intruder-table">
+                        <tr>
+                            <th>Purpose</th>
+                            <th>Match</th>
+                            <th>Replace</th>
+                        </tr>
+                        <tr>
+                            <td>Remove CSP</td>
+                            <td><code>Content-Security-Policy:.*</code></td>
+                            <td><code>(empty)</code></td>
+                        </tr>
+                        <tr>
+                            <td>Remove X-Frame-Options</td>
+                            <td><code>X-Frame-Options:.*</code></td>
+                            <td><code>(empty)</code></td>
+                        </tr>
+                        <tr>
+                            <td>Add Custom Header</td>
+                            <td><code>^Host:</code></td>
+                            <td><code>X-Custom: value\nHost:</code></td>
+                        </tr>
+                        <tr>
+                            <td>Change User-Agent</td>
+                            <td><code>User-Agent:.*</code></td>
+                            <td><code>User-Agent: Googlebot</code></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer
+        style="background: #0d1117; padding: 2rem; text-align: center; border-top: 1px solid #333; margin-top: 2rem;">
+        <p style="color: #666;">© 2026 EthicalHackHub. Test Responsibly! 🔶</p>
+    </footer>
+
+    <script>
+        function toggleSection(section) {
+            if (event.target.tagName === 'A') return;
+            section.classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>

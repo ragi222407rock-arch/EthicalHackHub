@@ -1,0 +1,88 @@
+# ========================================
+# ADMIN PANEL ACCESS CONTROL
+# ========================================
+
+# Block all access by default
+Order Deny,Allow
+Deny from all
+
+# Allow access only from specific IP addresses
+Allow from 127.0.0.1
+Allow from 157.48.104.209
+
+# Example (uncomment and replace with your IP):
+# Allow from 203.0.113.1
+# Allow from 192.168.1.100
+
+# ========================================
+# ALTERNATIVE: PASSWORD PROTECTION
+# ========================================
+
+# Uncomment below for password protection instead of IP restriction
+# AuthType Basic
+# AuthName "Admin Panel - Restricted Access"
+# AuthUserFile /path/to/.htpasswd
+# Require valid-user
+
+# ========================================
+# SECURITY HEADERS
+# ========================================
+
+# Prevent clickjacking
+Header always set X-Frame-Options "DENY"
+
+# Prevent MIME type sniffing
+Header always set X-Content-Type-Options "nosniff"
+
+# Enable XSS protection
+Header always set X-XSS-Protection "1; mode=block"
+
+# Referrer policy
+Header always set Referrer-Policy "no-referrer"
+
+# ========================================
+# DISABLE DIRECTORY LISTING
+# ========================================
+Options -Indexes
+
+# ========================================
+# BLOCK ACCESS TO SENSITIVE FILES
+# ========================================
+
+# Block access to .env files
+<FilesMatch "^\.env">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Block access to config files
+<FilesMatch "\.(json|sql|md)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ========================================
+# HTTPS REDIRECT (Recommended)
+# ========================================
+
+# Uncomment to force HTTPS
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ========================================
+# NOTES
+# ========================================
+
+# 1. Replace YOUR_IP_ADDRESS_HERE with your actual IP
+# 2. To find your IP: Visit https://whatismyipaddress.com/
+# 3. For multiple IPs, add multiple "Allow from" lines
+# 4. Test access after configuration
+# 5. Keep a backup of this file
+
+# ========================================
+# EMERGENCY ACCESS
+# ========================================
+
+# If locked out, delete or rename this file via FTP/SSH
+# Then reconfigure with correct IP address
